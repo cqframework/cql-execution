@@ -8,6 +8,7 @@ export const ELM_DECIMAL_TYPE = '{urn:hl7-org:elm-types:r1}Decimal';
 export const ELM_INTEGER_TYPE = '{urn:hl7-org:elm-types:r1}Integer';
 export const ELM_LONG_TYPE = '{urn:hl7-org:elm-types:r1}Long';
 export const ELM_QUANTITY_TYPE = '{urn:hl7-org:elm-types:r1}Quantity';
+export const ELM_RATIO_TYPE = '{urn:hl7-org:elm-types:r1}Ratio';
 export const ELM_STRING_TYPE = '{urn:hl7-org:elm-types:r1}String';
 export const ELM_TIME_TYPE = '{urn:hl7-org:elm-types:r1}Time';
 
