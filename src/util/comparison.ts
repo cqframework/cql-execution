@@ -154,6 +154,29 @@ function compareEveryItemInArrays(array1: any[], array2: any[], comparisonFuncti
   );
 }
 
+// Lists are equal if they have the same number of elements and, in order, the elements are equal
+// using equality semantics, "with the exception that null elements are considered equal"
+// (https://cql.hl7.org/09-b-cqlreference.html#equal, since CQL 1.4). The element results are
+// combined as a conjunction, so a known difference gives false even if another element gives null.
+function listsAreEqual(a: any[], b: any[]): boolean | null {
+  if (a.length !== b.length) {
+    return false;
+  }
+  let unknown = false;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] == null && b[i] == null) {
+      continue;
+    }
+    const result = equals(a[i], b[i]);
+    if (result === false) {
+      return false;
+    } else if (result == null) {
+      unknown = true;
+    }
+  }
+  return unknown ? null : true;
+}
+
 function compareObjects(a: any, b: any, comparisonFunction: any) {
   if (!classesEqual(a, b)) {
     return false;
@@ -255,15 +278,7 @@ export function equals(a: any, b: any) {
       // Compare the components of the regular expression
       return ['source', 'global', 'ignoreCase', 'multiline'].every(p => a[p] === b[p]);
     case '[object Array]':
-      if (
-        a.indexOf(null) >= 0 ||
-        a.indexOf(undefined) >= 0 ||
-        b.indexOf(null) >= 0 ||
-        b.indexOf(undefined) >= 0
-      ) {
-        return null;
-      }
-      return compareEveryItemInArrays(a, b, equals);
+      return listsAreEqual(a, b);
     case '[object Object]':
       return compareObjects(a, b, equals);
     case '[object Function]':
