@@ -597,6 +597,26 @@ describe('Equivalent', () => {
         );
     });
   });
+
+  it('should be false for 3.5 cm2 ~ 3.5 cm (spec example QuantityEquivalentIsFalse)', async function () {
+    (await this.quantityEquivalentIsFalse.exec(this.ctx)).should.be.false();
+  });
+
+  it('should be false for 1 g ~ 1 m', async function () {
+    (await this.quantityIncompatibleUnitsEquivalent.exec(this.ctx)).should.be.false();
+  });
+
+  it('should be true for 1 g !~ 1 m', async function () {
+    (await this.quantityIncompatibleUnitsNotEquivalent.exec(this.ctx)).should.be.true();
+  });
+
+  it('should be true for 100 cm ~ 1 m', async function () {
+    (await this.quantityConvertibleUnitsEquivalent.exec(this.ctx)).should.be.true();
+  });
+
+  it('should be false for tuples whose quantities have incompatible units', async function () {
+    (await this.tupleQuantityIncompatibleUnitsEquivalent.exec(this.ctx)).should.be.false();
+  });
 });
 
 describe('Less', () => {
