@@ -83,14 +83,38 @@ describe('Ratio', () => {
     ratio1.equals(ratio2).should.equal(true);
   });
 
-  it('should return true for equal ratios with different numerators and denominators', () => {
+  it('should return false for ratios with the same quotient but different numerators and denominators', () => {
     const numerator1 = new Quantity(33.3333, 'mm');
     const denominator1 = new Quantity(66.6666, 'mm');
     const numerator2 = new Quantity(10.1, 'mm');
     const denominator2 = new Quantity(20.2, 'mm');
     const ratio1 = new Ratio(numerator1, denominator1);
     const ratio2 = new Ratio(numerator2, denominator2);
+    ratio1.equals(ratio2).should.equal(false);
+  });
+
+  it('should return false for 1:8 = 2:16 (spec example RatioEqualIsFalse)', () => {
+    const ratio1 = new Ratio(new Quantity(1), new Quantity(8));
+    const ratio2 = new Ratio(new Quantity(2), new Quantity(16));
+    ratio1.equals(ratio2).should.equal(false);
+  });
+
+  it('should return true for 1:8 = 1:8 (spec example RatioEqualIsTrue)', () => {
+    const ratio1 = new Ratio(new Quantity(1), new Quantity(8));
+    const ratio2 = new Ratio(new Quantity(1), new Quantity(8));
     ratio1.equals(ratio2).should.equal(true);
+  });
+
+  it('should return null for ratios whose numerators have incompatible units', () => {
+    const ratio1 = new Ratio(new Quantity(1, 'mg'), new Quantity(8, 'mL'));
+    const ratio2 = new Ratio(new Quantity(1, 'm'), new Quantity(8, 'mL'));
+    should(ratio1.equals(ratio2)).be.null();
+  });
+
+  it('should return true for 1:100 ~ 10:1000 (spec example)', () => {
+    const ratio1 = new Ratio(new Quantity(1), new Quantity(100));
+    const ratio2 = new Ratio(new Quantity(10), new Quantity(1000));
+    ratio1.equivalent(ratio2).should.equal(true);
   });
 
   it('should return true for equivalent ratios with different numerators and denominators', () => {
