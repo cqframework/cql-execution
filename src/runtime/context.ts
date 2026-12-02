@@ -25,6 +25,10 @@ import {
 import { typeIsArray } from '../util/util';
 import { MessageListener, NullMessageListener } from './messageListeners';
 
+function isTimeValue(val: any): boolean {
+  return typeof val.isTime === 'function' && val.isTime() === true;
+}
+
 export class Context {
   // Public Constructor args
   parent: any;
@@ -544,8 +548,4 @@ export class UnfilteredContext extends Context {
     // should this compact null values before return ?
     return Object.values(this.results.patientResults).map((pr: any) => pr[identifier]);
   }
-}
-
-function isTimeValue(val: any): boolean {
-  return typeof val.isTime === 'function' && val.isTime() === true;
 }
