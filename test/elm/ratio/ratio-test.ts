@@ -111,6 +111,25 @@ describe('Ratio', () => {
     should(ratio1.equals(ratio2)).be.null();
   });
 
+  it('should return null for ratios whose denominators have incompatible units', () => {
+    const ratio1 = new Ratio(new Quantity(1, 'mg'), new Quantity(8, 'mL'));
+    const ratio2 = new Ratio(new Quantity(1, 'mg'), new Quantity(8, 'm'));
+    should(ratio1.equals(ratio2)).be.null();
+  });
+
+  it('should return true for equivalent ratios with a zero denominator that are equal', () => {
+    const ratio1 = new Ratio(new Quantity(1), new Quantity(0));
+    const ratio2 = new Ratio(new Quantity(1), new Quantity(0));
+    ratio1.equals(ratio2).should.equal(true);
+    ratio1.equivalent(ratio2).should.equal(true);
+  });
+
+  it('should return false for 1:0 ~ 2:0, which are not equal and have no quotient to compare', () => {
+    const ratio1 = new Ratio(new Quantity(1), new Quantity(0));
+    const ratio2 = new Ratio(new Quantity(2), new Quantity(0));
+    ratio1.equivalent(ratio2).should.equal(false);
+  });
+
   it('should return true for 1:100 ~ 10:1000 (spec example)', () => {
     const ratio1 = new Ratio(new Quantity(1), new Quantity(100));
     const ratio2 = new Ratio(new Quantity(10), new Quantity(1000));

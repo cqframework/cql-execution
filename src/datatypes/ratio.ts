@@ -44,6 +44,10 @@ export class Ratio {
     // Ratios are equivalent when they represent the same ratio, so 1:100 ~ 10:1000 is true
     // (https://cql.hl7.org/09-b-cqlreference.html#equivalent).
     if (other != null && other.isRatio) {
+      // Equal ratios are equivalent, even when there's no quotient to compare (e.g. 1:0 ~ 1:0)
+      if (this.equals(other) === true) {
+        return true;
+      }
       const divided_this = this.numerator.dividedBy(this.denominator);
       const divided_other = other.numerator.dividedBy(other.denominator);
       const equal = divided_this?.equals(divided_other);
