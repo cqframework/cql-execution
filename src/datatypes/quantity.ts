@@ -5,8 +5,15 @@ import {
   convertUnit,
   normalizeUnitsWhenPossible,
   getProductOfUnits,
-  getQuotientOfUnits
+  getQuotientOfUnits,
+  singularCQLDateUnit
 } from '../util/units';
+
+// Whether two units are the same without any conversion: the same string, neither has one (null,
+// undefined or ''), or the singular and plural of a CQL calendar duration unit (day and days).
+function sameUnitWithoutConversion(unit1: any, unit2: any) {
+  return singularCQLDateUnit(unit1 || null) === singularCQLDateUnit(unit2 || null);
+}
 
 export class Quantity {
   public readonly value: Decimal;
@@ -114,8 +121,7 @@ export class Quantity {
   // conversion (e.g. 100 'cm' ~ 1 'm') and using decimal equivalent semantics for the value."
   // (https://cql.hl7.org/09-b-cqlreference.html#equivalent)
   equivalent(other: any): boolean {
-    if (other != null && other.isQuantity && (this.unit || null) === (other.unit || null)) {
-      // same unit, or neither has one (null, undefined or '')
+    if (other != null && other.isQuantity && sameUnitWithoutConversion(this.unit, other.unit)) {
       return this.value.equivalent(other.value);
     }
     // TODO: Quantities with different units are compared exactly, as Equal compares them.

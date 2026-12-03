@@ -213,6 +213,12 @@ describe('Quantity', () => {
       new Quantity(1, 'g').equivalent(new Quantity('1.6', 'g')).should.be.false();
     });
 
+    it('should treat the singular and plural of a calendar duration unit as the same unit', () => {
+      new Quantity('1.0', 'day').equivalent(new Quantity('1.04', 'days')).should.be.true();
+      new Quantity('1.0', 'years').equivalent(new Quantity('1.04', 'year')).should.be.true();
+      new Quantity(1, 'day').equivalent(new Quantity('1.6', 'days')).should.be.false();
+    });
+
     it('should convert quantities with different units', () => {
       new Quantity(100, 'cm').equivalent(new Quantity(1, 'm')).should.be.true();
     });

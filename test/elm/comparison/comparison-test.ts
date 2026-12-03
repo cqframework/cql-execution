@@ -631,6 +631,10 @@ describe('Equivalent', () => {
     (await this.quantityDecimalRoundsUp.exec(this.ctx)).should.be.false();
   });
 
+  it('should be true for 1.0 day ~ 1.04 days', async function () {
+    (await this.quantityDecimalEquivalentCalendarPlural.exec(this.ctx)).should.be.true();
+  });
+
   it('should be true for lists of equivalent quantities', async function () {
     (await this.listQuantityDecimalEquivalent.exec(this.ctx)).should.be.true();
   });

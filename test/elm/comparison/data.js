@@ -13193,6 +13193,7 @@ define QuantityDecimalEquivalent: 1.0 'g' ~ 1.04 'g'
 define QuantityDecimalEquivalentReversed: 1.04 'g' ~ 1.0 'g'
 define QuantityDecimalNotEquivalent: 1.0 'g' !~ 1.04 'g'
 define QuantityDecimalRoundsUp: 1 'g' ~ 1.6 'g'
+define QuantityDecimalEquivalentCalendarPlural: 1.0 day ~ 1.04 days
 define ListQuantityDecimalEquivalent: { 1.0 'g' } ~ { 1.04 'g' }
 define IntervalQuantityDecimalEquivalent: Interval[1.0 'g', 2.0 'g'] ~ Interval[1.04 'g', 2.04 'g']
 */
@@ -13231,7 +13232,7 @@ module.exports['Equivalent'] = {
       "type" : "Annotation",
       "t" : [ ],
       "s" : {
-        "r" : "2017",
+        "r" : "2025",
         "s" : [ {
           "value" : [ "", "library TestSnippet version '1'" ]
         } ]
@@ -24057,7 +24058,7 @@ module.exports['Equivalent'] = {
       }, {
         "localId" : "2001",
         "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
-        "name" : "ListQuantityDecimalEquivalent",
+        "name" : "QuantityDecimalEquivalentCalendarPlural",
         "context" : "Patient",
         "accessLevel" : "Public",
         "annotation" : [ {
@@ -24066,15 +24067,78 @@ module.exports['Equivalent'] = {
           "s" : {
             "r" : "2001",
             "s" : [ {
-              "value" : [ "", "define ", "ListQuantityDecimalEquivalent", ": " ]
+              "value" : [ "", "define ", "QuantityDecimalEquivalentCalendarPlural", ": " ]
             }, {
               "r" : "2002",
               "s" : [ {
                 "r" : "2003",
                 "s" : [ {
+                  "value" : [ "1.0 ", "day" ]
+                } ]
+              }, {
+                "value" : [ " ", "~", " " ]
+              }, {
+                "r" : "2004",
+                "s" : [ {
+                  "value" : [ "1.04 ", "days" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Equivalent",
+          "localId" : "2002",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "2005",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "2006",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Quantity",
+            "localId" : "2003",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1.0,
+            "unit" : "day",
+            "annotation" : [ ]
+          }, {
+            "type" : "Quantity",
+            "localId" : "2004",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1.04,
+            "unit" : "days",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "2009",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "ListQuantityDecimalEquivalent",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "2009",
+            "s" : [ {
+              "value" : [ "", "define ", "ListQuantityDecimalEquivalent", ": " ]
+            }, {
+              "r" : "2010",
+              "s" : [ {
+                "r" : "2011",
+                "s" : [ {
                   "value" : [ "{ " ]
                 }, {
-                  "r" : "2004",
+                  "r" : "2012",
                   "s" : [ {
                     "value" : [ "1.0 ", "'g'" ]
                   } ]
@@ -24084,11 +24148,11 @@ module.exports['Equivalent'] = {
               }, {
                 "value" : [ " ", "~", " " ]
               }, {
-                "r" : "2007",
+                "r" : "2015",
                 "s" : [ {
                   "value" : [ "{ " ]
                 }, {
-                  "r" : "2008",
+                  "r" : "2016",
                   "s" : [ {
                     "value" : [ "1.04 ", "'g'" ]
                   } ]
@@ -24101,48 +24165,48 @@ module.exports['Equivalent'] = {
         } ],
         "expression" : {
           "type" : "Equivalent",
-          "localId" : "2002",
+          "localId" : "2010",
           "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
           "annotation" : [ ],
           "signature" : [ {
             "type" : "ListTypeSpecifier",
-            "localId" : "2011",
+            "localId" : "2019",
             "annotation" : [ ],
             "elementType" : {
               "type" : "NamedTypeSpecifier",
-              "localId" : "2012",
+              "localId" : "2020",
               "name" : "{urn:hl7-org:elm-types:r1}Quantity",
               "annotation" : [ ]
             }
           }, {
             "type" : "ListTypeSpecifier",
-            "localId" : "2013",
+            "localId" : "2021",
             "annotation" : [ ],
             "elementType" : {
               "type" : "NamedTypeSpecifier",
-              "localId" : "2014",
+              "localId" : "2022",
               "name" : "{urn:hl7-org:elm-types:r1}Quantity",
               "annotation" : [ ]
             }
           } ],
           "operand" : [ {
             "type" : "List",
-            "localId" : "2003",
+            "localId" : "2011",
             "annotation" : [ ],
             "resultTypeSpecifier" : {
               "type" : "ListTypeSpecifier",
-              "localId" : "2005",
+              "localId" : "2013",
               "annotation" : [ ],
               "elementType" : {
                 "type" : "NamedTypeSpecifier",
-                "localId" : "2006",
+                "localId" : "2014",
                 "name" : "{urn:hl7-org:elm-types:r1}Quantity",
                 "annotation" : [ ]
               }
             },
             "element" : [ {
               "type" : "Quantity",
-              "localId" : "2004",
+              "localId" : "2012",
               "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
               "value" : 1.0,
               "unit" : "g",
@@ -24150,22 +24214,22 @@ module.exports['Equivalent'] = {
             } ]
           }, {
             "type" : "List",
-            "localId" : "2007",
+            "localId" : "2015",
             "annotation" : [ ],
             "resultTypeSpecifier" : {
               "type" : "ListTypeSpecifier",
-              "localId" : "2009",
+              "localId" : "2017",
               "annotation" : [ ],
               "elementType" : {
                 "type" : "NamedTypeSpecifier",
-                "localId" : "2010",
+                "localId" : "2018",
                 "name" : "{urn:hl7-org:elm-types:r1}Quantity",
                 "annotation" : [ ]
               }
             },
             "element" : [ {
               "type" : "Quantity",
-              "localId" : "2008",
+              "localId" : "2016",
               "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
               "value" : 1.04,
               "unit" : "g",
@@ -24174,7 +24238,7 @@ module.exports['Equivalent'] = {
           } ]
         }
       }, {
-        "localId" : "2017",
+        "localId" : "2025",
         "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
         "name" : "IntervalQuantityDecimalEquivalent",
         "context" : "Patient",
@@ -24183,24 +24247,24 @@ module.exports['Equivalent'] = {
           "type" : "Annotation",
           "t" : [ ],
           "s" : {
-            "r" : "2017",
+            "r" : "2025",
             "s" : [ {
               "value" : [ "", "define ", "IntervalQuantityDecimalEquivalent", ": " ]
             }, {
-              "r" : "2018",
+              "r" : "2026",
               "s" : [ {
-                "r" : "2021",
+                "r" : "2029",
                 "s" : [ {
                   "value" : [ "Interval[" ]
                 }, {
-                  "r" : "2019",
+                  "r" : "2027",
                   "s" : [ {
                     "value" : [ "1.0 ", "'g'" ]
                   } ]
                 }, {
                   "value" : [ ", " ]
                 }, {
-                  "r" : "2020",
+                  "r" : "2028",
                   "s" : [ {
                     "value" : [ "2.0 ", "'g'" ]
                   } ]
@@ -24210,18 +24274,18 @@ module.exports['Equivalent'] = {
               }, {
                 "value" : [ " ", "~", " " ]
               }, {
-                "r" : "2026",
+                "r" : "2034",
                 "s" : [ {
                   "value" : [ "Interval[" ]
                 }, {
-                  "r" : "2024",
+                  "r" : "2032",
                   "s" : [ {
                     "value" : [ "1.04 ", "'g'" ]
                   } ]
                 }, {
                   "value" : [ ", " ]
                 }, {
-                  "r" : "2025",
+                  "r" : "2033",
                   "s" : [ {
                     "value" : [ "2.04 ", "'g'" ]
                   } ]
@@ -24234,50 +24298,50 @@ module.exports['Equivalent'] = {
         } ],
         "expression" : {
           "type" : "Equivalent",
-          "localId" : "2018",
+          "localId" : "2026",
           "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
           "annotation" : [ ],
           "signature" : [ {
             "type" : "IntervalTypeSpecifier",
-            "localId" : "2029",
+            "localId" : "2037",
             "annotation" : [ ],
             "pointType" : {
               "type" : "NamedTypeSpecifier",
-              "localId" : "2030",
+              "localId" : "2038",
               "name" : "{urn:hl7-org:elm-types:r1}Quantity",
               "annotation" : [ ]
             }
           }, {
             "type" : "IntervalTypeSpecifier",
-            "localId" : "2031",
+            "localId" : "2039",
             "annotation" : [ ],
             "pointType" : {
               "type" : "NamedTypeSpecifier",
-              "localId" : "2032",
+              "localId" : "2040",
               "name" : "{urn:hl7-org:elm-types:r1}Quantity",
               "annotation" : [ ]
             }
           } ],
           "operand" : [ {
             "type" : "Interval",
-            "localId" : "2021",
+            "localId" : "2029",
             "lowClosed" : true,
             "highClosed" : true,
             "annotation" : [ ],
             "resultTypeSpecifier" : {
               "type" : "IntervalTypeSpecifier",
-              "localId" : "2022",
+              "localId" : "2030",
               "annotation" : [ ],
               "pointType" : {
                 "type" : "NamedTypeSpecifier",
-                "localId" : "2023",
+                "localId" : "2031",
                 "name" : "{urn:hl7-org:elm-types:r1}Quantity",
                 "annotation" : [ ]
               }
             },
             "low" : {
               "type" : "Quantity",
-              "localId" : "2019",
+              "localId" : "2027",
               "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
               "value" : 1.0,
               "unit" : "g",
@@ -24285,7 +24349,7 @@ module.exports['Equivalent'] = {
             },
             "high" : {
               "type" : "Quantity",
-              "localId" : "2020",
+              "localId" : "2028",
               "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
               "value" : 2.0,
               "unit" : "g",
@@ -24293,24 +24357,24 @@ module.exports['Equivalent'] = {
             }
           }, {
             "type" : "Interval",
-            "localId" : "2026",
+            "localId" : "2034",
             "lowClosed" : true,
             "highClosed" : true,
             "annotation" : [ ],
             "resultTypeSpecifier" : {
               "type" : "IntervalTypeSpecifier",
-              "localId" : "2027",
+              "localId" : "2035",
               "annotation" : [ ],
               "pointType" : {
                 "type" : "NamedTypeSpecifier",
-                "localId" : "2028",
+                "localId" : "2036",
                 "name" : "{urn:hl7-org:elm-types:r1}Quantity",
                 "annotation" : [ ]
               }
             },
             "low" : {
               "type" : "Quantity",
-              "localId" : "2024",
+              "localId" : "2032",
               "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
               "value" : 1.04,
               "unit" : "g",
@@ -24318,7 +24382,7 @@ module.exports['Equivalent'] = {
             },
             "high" : {
               "type" : "Quantity",
-              "localId" : "2025",
+              "localId" : "2033",
               "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
               "value" : 2.04,
               "unit" : "g",

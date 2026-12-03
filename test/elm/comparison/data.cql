@@ -181,6 +181,7 @@ define QuantityDecimalEquivalent: 1.0 'g' ~ 1.04 'g'
 define QuantityDecimalEquivalentReversed: 1.04 'g' ~ 1.0 'g'
 define QuantityDecimalNotEquivalent: 1.0 'g' !~ 1.04 'g'
 define QuantityDecimalRoundsUp: 1 'g' ~ 1.6 'g'
+define QuantityDecimalEquivalentCalendarPlural: 1.0 day ~ 1.04 days
 define ListQuantityDecimalEquivalent: { 1.0 'g' } ~ { 1.04 'g' }
 define IntervalQuantityDecimalEquivalent: Interval[1.0 'g', 2.0 'g'] ~ Interval[1.04 'g', 2.04 'g']
 
