@@ -110,6 +110,21 @@ export class Quantity {
     }
   }
 
+  // "For quantities, equivalent means the values are the same quantity when considering unit
+  // conversion (e.g. 100 'cm' ~ 1 'm') and using decimal equivalent semantics for the value."
+  // (https://cql.hl7.org/09-b-cqlreference.html#equivalent)
+  equivalent(other: any): boolean {
+    if (other != null && other.isQuantity && (this.unit || null) === (other.unit || null)) {
+      // same unit, or neither has one (null, undefined or '')
+      return this.value.equivalent(other.value);
+    }
+    // TODO: Quantities with different units are compared exactly, as Equal compares them.
+    //  Rounding after unit conversion would make 1 year ~ 400 days true (400 days is 1.1 years,
+    //  which rounds to 1), so it waits on calendar duration semantics (see equals).
+    // Equivalence is never null, so quantities whose units can't be compared are not equivalent.
+    return this.equals(other) ?? false;
+  }
+
   convertUnit(toUnit: any) {
     const value = convertUnit(this.value, this.unit, toUnit);
     // Need to pass through constructor again to catch invalid units

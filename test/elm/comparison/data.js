@@ -13189,6 +13189,12 @@ define QuantityIncompatibleUnitsEquivalent: 1 'g' ~ 1 'm'
 define QuantityIncompatibleUnitsNotEquivalent: 1 'g' !~ 1 'm'
 define QuantityConvertibleUnitsEquivalent: 100 'cm' ~ 1 'm'
 define TupleQuantityIncompatibleUnitsEquivalent: Tuple { a: 1 'g' } ~ Tuple { a: 1 'm' }
+define QuantityDecimalEquivalent: 1.0 'g' ~ 1.04 'g'
+define QuantityDecimalEquivalentReversed: 1.04 'g' ~ 1.0 'g'
+define QuantityDecimalNotEquivalent: 1.0 'g' !~ 1.04 'g'
+define QuantityDecimalRoundsUp: 1 'g' ~ 1.6 'g'
+define ListQuantityDecimalEquivalent: { 1.0 'g' } ~ { 1.04 'g' }
+define IntervalQuantityDecimalEquivalent: Interval[1.0 'g', 2.0 'g'] ~ Interval[1.04 'g', 2.04 'g']
 */
 
 module.exports['Equivalent'] = {
@@ -13225,7 +13231,7 @@ module.exports['Equivalent'] = {
       "type" : "Annotation",
       "t" : [ ],
       "s" : {
-        "r" : "1947",
+        "r" : "2017",
         "s" : [ {
           "value" : [ "", "library TestSnippet version '1'" ]
         } ]
@@ -23782,6 +23788,542 @@ module.exports['Equivalent'] = {
                 "annotation" : [ ]
               }
             } ]
+          } ]
+        }
+      }, {
+        "localId" : "1967",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "QuantityDecimalEquivalent",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "1967",
+            "s" : [ {
+              "value" : [ "", "define ", "QuantityDecimalEquivalent", ": " ]
+            }, {
+              "r" : "1968",
+              "s" : [ {
+                "r" : "1969",
+                "s" : [ {
+                  "value" : [ "1.0 ", "'g'" ]
+                } ]
+              }, {
+                "value" : [ " ", "~", " " ]
+              }, {
+                "r" : "1970",
+                "s" : [ {
+                  "value" : [ "1.04 ", "'g'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Equivalent",
+          "localId" : "1968",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1971",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1972",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Quantity",
+            "localId" : "1969",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1.0,
+            "unit" : "g",
+            "annotation" : [ ]
+          }, {
+            "type" : "Quantity",
+            "localId" : "1970",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1.04,
+            "unit" : "g",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "1975",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "QuantityDecimalEquivalentReversed",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "1975",
+            "s" : [ {
+              "value" : [ "", "define ", "QuantityDecimalEquivalentReversed", ": " ]
+            }, {
+              "r" : "1976",
+              "s" : [ {
+                "r" : "1977",
+                "s" : [ {
+                  "value" : [ "1.04 ", "'g'" ]
+                } ]
+              }, {
+                "value" : [ " ", "~", " " ]
+              }, {
+                "r" : "1978",
+                "s" : [ {
+                  "value" : [ "1.0 ", "'g'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Equivalent",
+          "localId" : "1976",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1979",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1980",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Quantity",
+            "localId" : "1977",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1.04,
+            "unit" : "g",
+            "annotation" : [ ]
+          }, {
+            "type" : "Quantity",
+            "localId" : "1978",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1.0,
+            "unit" : "g",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "1983",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "QuantityDecimalNotEquivalent",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "1983",
+            "s" : [ {
+              "value" : [ "", "define ", "QuantityDecimalNotEquivalent", ": " ]
+            }, {
+              "r" : "1989",
+              "s" : [ {
+                "r" : "1985",
+                "s" : [ {
+                  "value" : [ "1.0 ", "'g'" ]
+                } ]
+              }, {
+                "value" : [ " ", "!~", " " ]
+              }, {
+                "r" : "1986",
+                "s" : [ {
+                  "value" : [ "1.04 ", "'g'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Not",
+          "localId" : "1989",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1990",
+            "name" : "{urn:hl7-org:elm-types:r1}Boolean",
+            "annotation" : [ ]
+          } ],
+          "operand" : {
+            "type" : "Equivalent",
+            "localId" : "1984",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+            "annotation" : [ ],
+            "signature" : [ {
+              "type" : "NamedTypeSpecifier",
+              "localId" : "1987",
+              "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "annotation" : [ ]
+            }, {
+              "type" : "NamedTypeSpecifier",
+              "localId" : "1988",
+              "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "annotation" : [ ]
+            } ],
+            "operand" : [ {
+              "type" : "Quantity",
+              "localId" : "1985",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 1.0,
+              "unit" : "g",
+              "annotation" : [ ]
+            }, {
+              "type" : "Quantity",
+              "localId" : "1986",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 1.04,
+              "unit" : "g",
+              "annotation" : [ ]
+            } ]
+          }
+        }
+      }, {
+        "localId" : "1993",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "QuantityDecimalRoundsUp",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "1993",
+            "s" : [ {
+              "value" : [ "", "define ", "QuantityDecimalRoundsUp", ": " ]
+            }, {
+              "r" : "1994",
+              "s" : [ {
+                "r" : "1995",
+                "s" : [ {
+                  "value" : [ "1 ", "'g'" ]
+                } ]
+              }, {
+                "value" : [ " ", "~", " " ]
+              }, {
+                "r" : "1996",
+                "s" : [ {
+                  "value" : [ "1.6 ", "'g'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Equivalent",
+          "localId" : "1994",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1997",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1998",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Quantity",
+            "localId" : "1995",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "g",
+            "annotation" : [ ]
+          }, {
+            "type" : "Quantity",
+            "localId" : "1996",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1.6,
+            "unit" : "g",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "2001",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "ListQuantityDecimalEquivalent",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "2001",
+            "s" : [ {
+              "value" : [ "", "define ", "ListQuantityDecimalEquivalent", ": " ]
+            }, {
+              "r" : "2002",
+              "s" : [ {
+                "r" : "2003",
+                "s" : [ {
+                  "value" : [ "{ " ]
+                }, {
+                  "r" : "2004",
+                  "s" : [ {
+                    "value" : [ "1.0 ", "'g'" ]
+                  } ]
+                }, {
+                  "value" : [ " }" ]
+                } ]
+              }, {
+                "value" : [ " ", "~", " " ]
+              }, {
+                "r" : "2007",
+                "s" : [ {
+                  "value" : [ "{ " ]
+                }, {
+                  "r" : "2008",
+                  "s" : [ {
+                    "value" : [ "1.04 ", "'g'" ]
+                  } ]
+                }, {
+                  "value" : [ " }" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Equivalent",
+          "localId" : "2002",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "ListTypeSpecifier",
+            "localId" : "2011",
+            "annotation" : [ ],
+            "elementType" : {
+              "type" : "NamedTypeSpecifier",
+              "localId" : "2012",
+              "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "ListTypeSpecifier",
+            "localId" : "2013",
+            "annotation" : [ ],
+            "elementType" : {
+              "type" : "NamedTypeSpecifier",
+              "localId" : "2014",
+              "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "annotation" : [ ]
+            }
+          } ],
+          "operand" : [ {
+            "type" : "List",
+            "localId" : "2003",
+            "annotation" : [ ],
+            "resultTypeSpecifier" : {
+              "type" : "ListTypeSpecifier",
+              "localId" : "2005",
+              "annotation" : [ ],
+              "elementType" : {
+                "type" : "NamedTypeSpecifier",
+                "localId" : "2006",
+                "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+                "annotation" : [ ]
+              }
+            },
+            "element" : [ {
+              "type" : "Quantity",
+              "localId" : "2004",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 1.0,
+              "unit" : "g",
+              "annotation" : [ ]
+            } ]
+          }, {
+            "type" : "List",
+            "localId" : "2007",
+            "annotation" : [ ],
+            "resultTypeSpecifier" : {
+              "type" : "ListTypeSpecifier",
+              "localId" : "2009",
+              "annotation" : [ ],
+              "elementType" : {
+                "type" : "NamedTypeSpecifier",
+                "localId" : "2010",
+                "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+                "annotation" : [ ]
+              }
+            },
+            "element" : [ {
+              "type" : "Quantity",
+              "localId" : "2008",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 1.04,
+              "unit" : "g",
+              "annotation" : [ ]
+            } ]
+          } ]
+        }
+      }, {
+        "localId" : "2017",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "IntervalQuantityDecimalEquivalent",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "2017",
+            "s" : [ {
+              "value" : [ "", "define ", "IntervalQuantityDecimalEquivalent", ": " ]
+            }, {
+              "r" : "2018",
+              "s" : [ {
+                "r" : "2021",
+                "s" : [ {
+                  "value" : [ "Interval[" ]
+                }, {
+                  "r" : "2019",
+                  "s" : [ {
+                    "value" : [ "1.0 ", "'g'" ]
+                  } ]
+                }, {
+                  "value" : [ ", " ]
+                }, {
+                  "r" : "2020",
+                  "s" : [ {
+                    "value" : [ "2.0 ", "'g'" ]
+                  } ]
+                }, {
+                  "value" : [ "]" ]
+                } ]
+              }, {
+                "value" : [ " ", "~", " " ]
+              }, {
+                "r" : "2026",
+                "s" : [ {
+                  "value" : [ "Interval[" ]
+                }, {
+                  "r" : "2024",
+                  "s" : [ {
+                    "value" : [ "1.04 ", "'g'" ]
+                  } ]
+                }, {
+                  "value" : [ ", " ]
+                }, {
+                  "r" : "2025",
+                  "s" : [ {
+                    "value" : [ "2.04 ", "'g'" ]
+                  } ]
+                }, {
+                  "value" : [ "]" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Equivalent",
+          "localId" : "2018",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "IntervalTypeSpecifier",
+            "localId" : "2029",
+            "annotation" : [ ],
+            "pointType" : {
+              "type" : "NamedTypeSpecifier",
+              "localId" : "2030",
+              "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "IntervalTypeSpecifier",
+            "localId" : "2031",
+            "annotation" : [ ],
+            "pointType" : {
+              "type" : "NamedTypeSpecifier",
+              "localId" : "2032",
+              "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "annotation" : [ ]
+            }
+          } ],
+          "operand" : [ {
+            "type" : "Interval",
+            "localId" : "2021",
+            "lowClosed" : true,
+            "highClosed" : true,
+            "annotation" : [ ],
+            "resultTypeSpecifier" : {
+              "type" : "IntervalTypeSpecifier",
+              "localId" : "2022",
+              "annotation" : [ ],
+              "pointType" : {
+                "type" : "NamedTypeSpecifier",
+                "localId" : "2023",
+                "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+                "annotation" : [ ]
+              }
+            },
+            "low" : {
+              "type" : "Quantity",
+              "localId" : "2019",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 1.0,
+              "unit" : "g",
+              "annotation" : [ ]
+            },
+            "high" : {
+              "type" : "Quantity",
+              "localId" : "2020",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 2.0,
+              "unit" : "g",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Interval",
+            "localId" : "2026",
+            "lowClosed" : true,
+            "highClosed" : true,
+            "annotation" : [ ],
+            "resultTypeSpecifier" : {
+              "type" : "IntervalTypeSpecifier",
+              "localId" : "2027",
+              "annotation" : [ ],
+              "pointType" : {
+                "type" : "NamedTypeSpecifier",
+                "localId" : "2028",
+                "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+                "annotation" : [ ]
+              }
+            },
+            "low" : {
+              "type" : "Quantity",
+              "localId" : "2024",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 1.04,
+              "unit" : "g",
+              "annotation" : [ ]
+            },
+            "high" : {
+              "type" : "Quantity",
+              "localId" : "2025",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 2.04,
+              "unit" : "g",
+              "annotation" : [ ]
+            }
           } ]
         }
       } ]

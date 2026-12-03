@@ -205,4 +205,36 @@ describe('Quantity', () => {
       });
     })(unit);
   }
+
+  describe('equivalent', () => {
+    it('should compare the values with decimal equivalence', () => {
+      new Quantity('1.0', 'g').equivalent(new Quantity('1.04', 'g')).should.be.true();
+      new Quantity('1.04', 'g').equivalent(new Quantity('1.0', 'g')).should.be.true();
+      new Quantity(1, 'g').equivalent(new Quantity('1.6', 'g')).should.be.false();
+    });
+
+    it('should convert quantities with different units', () => {
+      new Quantity(100, 'cm').equivalent(new Quantity(1, 'm')).should.be.true();
+    });
+
+    it('should be false for units that cannot be compared', () => {
+      new Quantity(1, 'g').equivalent(new Quantity(1, 'm')).should.be.false();
+    });
+
+    it('should be false when only one quantity has a unit', () => {
+      new Quantity(1, 'g').equivalent(new Quantity(1)).should.be.false();
+      new Quantity(1).equivalent(new Quantity(1, 'g')).should.be.false();
+    });
+
+    it('should be true for quantities without units that are equivalent', () => {
+      new Quantity('1.0').equivalent(new Quantity('1.04')).should.be.true();
+      new Quantity('1.0', null).equivalent(new Quantity('1.04')).should.be.true();
+      new Quantity('1.0', '').equivalent(new Quantity('1.04', null)).should.be.true();
+    });
+
+    it('should be false for null and for values that are not quantities', () => {
+      new Quantity(1, 'g').equivalent(null).should.be.false();
+      new Quantity(1, 'g').equivalent(1).should.be.false();
+    });
+  });
 });

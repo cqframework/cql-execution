@@ -617,6 +617,27 @@ describe('Equivalent', () => {
   it('should be false for tuples whose quantities have incompatible units', async function () {
     (await this.tupleQuantityIncompatibleUnitsEquivalent.exec(this.ctx)).should.be.false();
   });
+
+  it('should be true for 1.0 g ~ 1.04 g, using decimal equivalence for the values', async function () {
+    (await this.quantityDecimalEquivalent.exec(this.ctx)).should.be.true();
+    (await this.quantityDecimalEquivalentReversed.exec(this.ctx)).should.be.true();
+  });
+
+  it('should be false for 1.0 g !~ 1.04 g', async function () {
+    (await this.quantityDecimalNotEquivalent.exec(this.ctx)).should.be.false();
+  });
+
+  it('should be false for 1 g ~ 1.6 g, which rounds to 2 g', async function () {
+    (await this.quantityDecimalRoundsUp.exec(this.ctx)).should.be.false();
+  });
+
+  it('should be true for lists of equivalent quantities', async function () {
+    (await this.listQuantityDecimalEquivalent.exec(this.ctx)).should.be.true();
+  });
+
+  it('should be true for intervals of equivalent quantities', async function () {
+    (await this.intervalQuantityDecimalEquivalent.exec(this.ctx)).should.be.true();
+  });
 });
 
 describe('Less', () => {
