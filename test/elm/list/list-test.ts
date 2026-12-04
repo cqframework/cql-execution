@@ -841,6 +841,41 @@ describe('Flatten', () => {
   it('should return null for a null list', async function () {
     should(await this.nullValue.exec(this.ctx)).be.null();
   });
+
+  it('should skip a null list at the end', async function () {
+    (await this.nullListLast.exec(this.ctx)).should.eql([1, 2]);
+  });
+
+  it('should skip a null list at the start', async function () {
+    (await this.nullListFirst.exec(this.ctx)).should.eql([1, 2]);
+  });
+
+  it('should skip a null list in the middle', async function () {
+    (await this.nullListMiddle.exec(this.ctx)).should.eql([1, 2]);
+  });
+
+  it('should return an empty list when every list is null', async function () {
+    (await this.allNullLists.exec(this.ctx)).should.eql([]);
+  });
+
+  it('should keep null elements of the lists', async function () {
+    (await this.nullElementsKept.exec(this.ctx)).should.eql([1, null, null, 2]);
+  });
+
+  it('should add nothing for an empty list', async function () {
+    (await this.emptyList.exec(this.ctx)).should.eql([1, 2]);
+  });
+
+  it('should flatten only one level and skip a null list', async function () {
+    (await this.nullListOfLists.exec(this.ctx)).should.eql([[1]]);
+  });
+
+  it('should keep an element that is not a list', async function () {
+    // Type-checked CQL can't produce this, so give the operator the list directly.
+    const flatten = Object.create(this.listOfLists);
+    flatten.execArgs = async () => [[1], 5, null, [2]];
+    (await flatten.exec(this.ctx)).should.eql([1, 5, 2]);
+  });
 });
 
 describe('Distinct', () => {
