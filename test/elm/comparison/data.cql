@@ -172,6 +172,18 @@ define DateAndDateTimeUncertainFalse: Date(2000, 3, 13) ~ DateTime(2000, 3, 13, 
 define DateTimeAndDateTrue: DateTime(2000, 3, 13) ~ Date(2000, 3, 13)
 define DateTimeAndDateNotEqual: DateTime(2000, 3, 12) ~ Date(2000, 3, 13)
 define DateTimeAndDateUncertainFalse: DateTime(2000, 3, 13, 2, 4, 23) ~ Date(2000, 3, 13)
+define QuantityEquivalentIsFalse: 3.5 'cm2' ~ 3.5 'cm'
+define QuantityIncompatibleUnitsEquivalent: 1 'g' ~ 1 'm'
+define QuantityIncompatibleUnitsNotEquivalent: 1 'g' !~ 1 'm'
+define QuantityConvertibleUnitsEquivalent: 100 'cm' ~ 1 'm'
+define TupleQuantityIncompatibleUnitsEquivalent: Tuple { a: 1 'g' } ~ Tuple { a: 1 'm' }
+define QuantityDecimalEquivalent: 1.0 'g' ~ 1.04 'g'
+define QuantityDecimalEquivalentReversed: 1.04 'g' ~ 1.0 'g'
+define QuantityDecimalNotEquivalent: 1.0 'g' !~ 1.04 'g'
+define QuantityDecimalRoundsUp: 1 'g' ~ 1.6 'g'
+define QuantityDecimalEquivalentCalendarPlural: 1.0 day ~ 1.04 days
+define ListQuantityDecimalEquivalent: { 1.0 'g' } ~ { 1.04 'g' }
+define IntervalQuantityDecimalEquivalent: Interval[1.0 'g', 2.0 'g'] ~ Interval[1.04 'g', 2.04 'g']
 
 // @Test: Less
 define AGtB_Int: 5 < 4

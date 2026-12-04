@@ -597,6 +597,51 @@ describe('Equivalent', () => {
         );
     });
   });
+
+  it('should be false for 3.5 cm2 ~ 3.5 cm (spec example QuantityEquivalentIsFalse)', async function () {
+    (await this.quantityEquivalentIsFalse.exec(this.ctx)).should.be.false();
+  });
+
+  it('should be false for 1 g ~ 1 m', async function () {
+    (await this.quantityIncompatibleUnitsEquivalent.exec(this.ctx)).should.be.false();
+  });
+
+  it('should be true for 1 g !~ 1 m', async function () {
+    (await this.quantityIncompatibleUnitsNotEquivalent.exec(this.ctx)).should.be.true();
+  });
+
+  it('should be true for 100 cm ~ 1 m', async function () {
+    (await this.quantityConvertibleUnitsEquivalent.exec(this.ctx)).should.be.true();
+  });
+
+  it('should be false for tuples whose quantities have incompatible units', async function () {
+    (await this.tupleQuantityIncompatibleUnitsEquivalent.exec(this.ctx)).should.be.false();
+  });
+
+  it('should be true for 1.0 g ~ 1.04 g, using decimal equivalence for the values', async function () {
+    (await this.quantityDecimalEquivalent.exec(this.ctx)).should.be.true();
+    (await this.quantityDecimalEquivalentReversed.exec(this.ctx)).should.be.true();
+  });
+
+  it('should be false for 1.0 g !~ 1.04 g', async function () {
+    (await this.quantityDecimalNotEquivalent.exec(this.ctx)).should.be.false();
+  });
+
+  it('should be false for 1 g ~ 1.6 g, which rounds to 2 g', async function () {
+    (await this.quantityDecimalRoundsUp.exec(this.ctx)).should.be.false();
+  });
+
+  it('should be true for 1.0 day ~ 1.04 days', async function () {
+    (await this.quantityDecimalEquivalentCalendarPlural.exec(this.ctx)).should.be.true();
+  });
+
+  it('should be true for lists of equivalent quantities', async function () {
+    (await this.listQuantityDecimalEquivalent.exec(this.ctx)).should.be.true();
+  });
+
+  it('should be true for intervals of equivalent quantities', async function () {
+    (await this.intervalQuantityDecimalEquivalent.exec(this.ctx)).should.be.true();
+  });
 });
 
 describe('Less', () => {
