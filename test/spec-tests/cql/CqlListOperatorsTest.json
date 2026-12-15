@@ -11,9 +11,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 365,
+        "startLine": 363,
         "startChar": 36,
-        "endLine": 365,
+        "endLine": 363,
         "endChar": 37,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -23,9 +23,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 369,
+        "startLine": 367,
         "startChar": 36,
-        "endLine": 369,
+        "endLine": 367,
         "endChar": 38,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -35,9 +35,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 373,
+        "startLine": 371,
         "startChar": 36,
-        "endLine": 373,
+        "endLine": 371,
         "endChar": 38,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -47,9 +47,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 377,
+        "startLine": 375,
         "startChar": 97,
-        "endLine": 377,
+        "endLine": 375,
         "endChar": 119,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -59,9 +59,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 381,
+        "startLine": 379,
         "startChar": 97,
-        "endLine": 381,
+        "endLine": 379,
         "endChar": 119,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -71,9 +71,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 393,
+        "startLine": 391,
         "startChar": 48,
-        "endLine": 393,
+        "endLine": 391,
         "endChar": 50,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -83,9 +83,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 397,
+        "startLine": 395,
         "startChar": 42,
-        "endLine": 397,
+        "endLine": 395,
         "endChar": 61,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -95,9 +95,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 412,
+        "startLine": 410,
         "startChar": 17,
-        "endLine": 412,
+        "endLine": 410,
         "endChar": 18,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -107,9 +107,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 416,
+        "startLine": 414,
         "startChar": 17,
-        "endLine": 416,
+        "endLine": 414,
         "endChar": 21,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -119,9 +119,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 420,
+        "startLine": 418,
         "startChar": 17,
-        "endLine": 420,
+        "endLine": 418,
         "endChar": 21,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -131,9 +131,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 424,
+        "startLine": 422,
         "startChar": 17,
-        "endLine": 424,
+        "endLine": 422,
         "endChar": 40,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -143,9 +143,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 428,
+        "startLine": 426,
         "startChar": 17,
-        "endLine": 428,
+        "endLine": 426,
         "endChar": 39,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -155,9 +155,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 440,
+        "startLine": 438,
         "startChar": 17,
-        "endLine": 440,
+        "endLine": 438,
         "endChar": 37,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -167,9 +167,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 444,
+        "startLine": 442,
         "startChar": 17,
-        "endLine": 444,
+        "endLine": 442,
         "endChar": 31,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -179,9 +179,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 818,
+        "startLine": 816,
         "startChar": 45,
-        "endLine": 818,
+        "endLine": 816,
         "endChar": 46,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -191,9 +191,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 822,
+        "startLine": 820,
         "startChar": 45,
-        "endLine": 822,
+        "endLine": 820,
         "endChar": 47,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -203,9 +203,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 826,
+        "startLine": 824,
         "startChar": 45,
-        "endLine": 826,
+        "endLine": 824,
         "endChar": 47,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -215,9 +215,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 830,
+        "startLine": 828,
         "startChar": 106,
-        "endLine": 830,
+        "endLine": 828,
         "endChar": 152,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -227,9 +227,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 834,
+        "startLine": 832,
         "startChar": 106,
-        "endLine": 834,
+        "endLine": 832,
         "endChar": 175,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -239,9 +239,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 838,
+        "startLine": 836,
         "startChar": 86,
-        "endLine": 838,
+        "endLine": 836,
         "endChar": 119,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -251,9 +251,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 842,
+        "startLine": 840,
         "startChar": 86,
-        "endLine": 842,
+        "endLine": 840,
         "endChar": 135,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -263,9 +263,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 846,
+        "startLine": 844,
         "startChar": 57,
-        "endLine": 846,
+        "endLine": 844,
         "endChar": 59,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -275,9 +275,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 861,
+        "startLine": 859,
         "startChar": 17,
-        "endLine": 861,
+        "endLine": 859,
         "endChar": 18,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -287,9 +287,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 865,
+        "startLine": 863,
         "startChar": 17,
-        "endLine": 865,
+        "endLine": 863,
         "endChar": 19,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -299,9 +299,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 869,
+        "startLine": 867,
         "startChar": 17,
-        "endLine": 869,
+        "endLine": 867,
         "endChar": 19,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -311,9 +311,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 873,
+        "startLine": 871,
         "startChar": 17,
-        "endLine": 873,
+        "endLine": 871,
         "endChar": 63,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -323,9 +323,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 877,
+        "startLine": 875,
         "startChar": 17,
-        "endLine": 877,
+        "endLine": 875,
         "endChar": 86,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -335,9 +335,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 881,
+        "startLine": 879,
         "startChar": 17,
-        "endLine": 881,
+        "endLine": 879,
         "endChar": 50,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -347,9 +347,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 885,
+        "startLine": 883,
         "startChar": 17,
-        "endLine": 885,
+        "endLine": 883,
         "endChar": 66,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -359,9 +359,9 @@
         "type": "CqlToElmError",
         "libraryId": "CqlListOperatorsTest",
         "libraryVersion": "1.4.0",
-        "startLine": 889,
+        "startLine": 887,
         "startChar": 17,
-        "endLine": 889,
+        "endLine": 887,
         "endChar": 31,
         "message": "List-valued expression was demoted to a singleton.",
         "errorType": "semantic",
@@ -6913,11 +6913,20 @@
                   "annotation": [],
                   "element": [
                     {
-                      "name": "skipped",
+                      "name": "expression",
                       "annotation": [],
                       "elementType": {
                         "type": "NamedTypeSpecifier",
-                        "name": "{urn:hl7-org:elm-types:r1}String",
+                        "name": "{urn:hl7-org:elm-types:r1}Boolean",
+                        "annotation": []
+                      }
+                    },
+                    {
+                      "name": "output",
+                      "annotation": [],
+                      "elementType": {
+                        "type": "NamedTypeSpecifier",
+                        "name": "{urn:hl7-org:elm-types:r1}Boolean",
                         "annotation": []
                       }
                     }
@@ -7361,11 +7370,20 @@
                     "annotation": [],
                     "element": [
                       {
-                        "name": "skipped",
+                        "name": "expression",
                         "annotation": [],
                         "elementType": {
                           "type": "NamedTypeSpecifier",
-                          "name": "{urn:hl7-org:elm-types:r1}String",
+                          "name": "{urn:hl7-org:elm-types:r1}Boolean",
+                          "annotation": []
+                        }
+                      },
+                      {
+                        "name": "output",
+                        "annotation": [],
+                        "elementType": {
+                          "type": "NamedTypeSpecifier",
+                          "name": "{urn:hl7-org:elm-types:r1}Boolean",
                           "annotation": []
                         }
                       }
@@ -7805,11 +7823,20 @@
                     "annotation": [],
                     "element": [
                       {
-                        "name": "skipped",
+                        "name": "expression",
                         "annotation": [],
                         "elementType": {
                           "type": "NamedTypeSpecifier",
-                          "name": "{urn:hl7-org:elm-types:r1}String",
+                          "name": "{urn:hl7-org:elm-types:r1}Boolean",
+                          "annotation": []
+                        }
+                      },
+                      {
+                        "name": "output",
+                        "annotation": [],
+                        "elementType": {
+                          "type": "NamedTypeSpecifier",
+                          "name": "{urn:hl7-org:elm-types:r1}Boolean",
                           "annotation": []
                         }
                       }
@@ -7817,12 +7844,63 @@
                   },
                   "element": [
                     {
-                      "name": "skipped",
+                      "name": "expression",
+                      "value": {
+                        "type": "Equal",
+                        "resultTypeName": "{urn:hl7-org:elm-types:r1}Boolean",
+                        "annotation": [],
+                        "signature": [],
+                        "operand": [
+                          {
+                            "type": "List",
+                            "annotation": [],
+                            "resultTypeSpecifier": {
+                              "type": "ListTypeSpecifier",
+                              "annotation": [],
+                              "elementType": {
+                                "type": "NamedTypeSpecifier",
+                                "name": "{urn:hl7-org:elm-types:r1}Any",
+                                "annotation": []
+                              }
+                            },
+                            "element": [
+                              {
+                                "type": "Null",
+                                "resultTypeName": "{urn:hl7-org:elm-types:r1}Any",
+                                "annotation": []
+                              }
+                            ]
+                          },
+                          {
+                            "type": "List",
+                            "annotation": [],
+                            "resultTypeSpecifier": {
+                              "type": "ListTypeSpecifier",
+                              "annotation": [],
+                              "elementType": {
+                                "type": "NamedTypeSpecifier",
+                                "name": "{urn:hl7-org:elm-types:r1}Any",
+                                "annotation": []
+                              }
+                            },
+                            "element": [
+                              {
+                                "type": "Null",
+                                "resultTypeName": "{urn:hl7-org:elm-types:r1}Any",
+                                "annotation": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "output",
                       "value": {
                         "type": "Literal",
-                        "resultTypeName": "{urn:hl7-org:elm-types:r1}String",
-                        "valueType": "{urn:hl7-org:elm-types:r1}String",
-                        "value": "Wrong output: According to spec, if either list contains a null, the result is null",
+                        "resultTypeName": "{urn:hl7-org:elm-types:r1}Boolean",
+                        "valueType": "{urn:hl7-org:elm-types:r1}Boolean",
+                        "value": "true",
                         "annotation": []
                       }
                     }
@@ -7900,11 +7978,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "1548",
+                                "localId": "1558",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "1549",
+                                  "localId": "1559",
                                   "name": "{urn:hl7-org:elm-types:r1}String",
                                   "annotation": []
                                 }
@@ -8040,11 +8118,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "1571",
+                                "localId": "1581",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "1572",
+                                  "localId": "1582",
                                   "name": "{urn:hl7-org:elm-types:r1}String",
                                   "annotation": []
                                 }
@@ -8491,11 +8569,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "1662",
+                                "localId": "1672",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "1663",
+                                  "localId": "1673",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -8563,11 +8641,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "1675",
+                                "localId": "1685",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "1676",
+                                  "localId": "1686",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -8689,11 +8767,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "1696",
+                                "localId": "1706",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "1697",
+                                  "localId": "1707",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -8761,11 +8839,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "1712",
+                                "localId": "1722",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "1713",
+                                  "localId": "1723",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -8887,11 +8965,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "1733",
+                                "localId": "1743",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "1734",
+                                  "localId": "1744",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -8959,11 +9037,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "1749",
+                                "localId": "1759",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "1750",
+                                  "localId": "1760",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -16116,11 +16194,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "3217",
+                                "localId": "3231",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "3218",
+                                  "localId": "3232",
                                   "name": "{urn:hl7-org:elm-types:r1}Integer",
                                   "annotation": []
                                 }
@@ -19056,11 +19134,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "3750",
+                                "localId": "3764",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "3751",
+                                  "localId": "3765",
                                   "name": "{urn:hl7-org:elm-types:r1}Integer",
                                   "annotation": []
                                 }
@@ -19207,11 +19285,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "3781",
+                                "localId": "3795",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "3782",
+                                  "localId": "3796",
                                   "name": "{urn:hl7-org:elm-types:r1}String",
                                   "annotation": []
                                 }
@@ -21206,11 +21284,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "4189",
+                                "localId": "4203",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "4190",
+                                  "localId": "4204",
                                   "name": "{urn:hl7-org:elm-types:r1}Integer",
                                   "annotation": []
                                 }
@@ -21357,11 +21435,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "4220",
+                                "localId": "4234",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "4221",
+                                  "localId": "4235",
                                   "name": "{urn:hl7-org:elm-types:r1}String",
                                   "annotation": []
                                 }
@@ -21866,11 +21944,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "4377",
+                                "localId": "4391",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "4378",
+                                  "localId": "4392",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -27612,11 +27690,11 @@
                             "annotation": [],
                             "resultTypeSpecifier": {
                               "type": "ListTypeSpecifier",
-                              "localId": "5493",
+                              "localId": "5507",
                               "annotation": [],
                               "elementType": {
                                 "type": "NamedTypeSpecifier",
-                                "localId": "5494",
+                                "localId": "5508",
                                 "name": "{urn:hl7-org:elm-types:r1}Any",
                                 "annotation": []
                               }
@@ -28760,11 +28838,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "5674",
+                                "localId": "5688",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "5675",
+                                  "localId": "5689",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -28832,11 +28910,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "5687",
+                                "localId": "5701",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "5688",
+                                  "localId": "5702",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -28958,11 +29036,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "5708",
+                                "localId": "5722",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "5709",
+                                  "localId": "5723",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -29030,11 +29108,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "5724",
+                                "localId": "5738",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "5725",
+                                  "localId": "5739",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -29156,11 +29234,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "5745",
+                                "localId": "5759",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "5746",
+                                  "localId": "5760",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -29228,11 +29306,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "5761",
+                                "localId": "5775",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "5762",
+                                  "localId": "5776",
                                   "name": "{urn:hl7-org:elm-types:r1}Any",
                                   "annotation": []
                                 }
@@ -31682,11 +31760,11 @@
                                 "annotation": [],
                                 "resultTypeSpecifier": {
                                   "type": "ListTypeSpecifier",
-                                  "localId": "6262",
+                                  "localId": "6276",
                                   "annotation": [],
                                   "elementType": {
                                     "type": "NamedTypeSpecifier",
-                                    "localId": "6263",
+                                    "localId": "6277",
                                     "name": "{urn:hl7-org:elm-types:r1}Any",
                                     "annotation": []
                                   }
@@ -31754,11 +31832,11 @@
                                 "annotation": [],
                                 "resultTypeSpecifier": {
                                   "type": "ListTypeSpecifier",
-                                  "localId": "6275",
+                                  "localId": "6289",
                                   "annotation": [],
                                   "elementType": {
                                     "type": "NamedTypeSpecifier",
-                                    "localId": "6276",
+                                    "localId": "6290",
                                     "name": "{urn:hl7-org:elm-types:r1}Any",
                                     "annotation": []
                                   }
@@ -31886,11 +31964,11 @@
                                 "annotation": [],
                                 "resultTypeSpecifier": {
                                   "type": "ListTypeSpecifier",
-                                  "localId": "6297",
+                                  "localId": "6311",
                                   "annotation": [],
                                   "elementType": {
                                     "type": "NamedTypeSpecifier",
-                                    "localId": "6298",
+                                    "localId": "6312",
                                     "name": "{urn:hl7-org:elm-types:r1}Any",
                                     "annotation": []
                                   }
@@ -31958,11 +32036,11 @@
                                 "annotation": [],
                                 "resultTypeSpecifier": {
                                   "type": "ListTypeSpecifier",
-                                  "localId": "6313",
+                                  "localId": "6327",
                                   "annotation": [],
                                   "elementType": {
                                     "type": "NamedTypeSpecifier",
-                                    "localId": "6314",
+                                    "localId": "6328",
                                     "name": "{urn:hl7-org:elm-types:r1}Any",
                                     "annotation": []
                                   }
@@ -32090,11 +32168,11 @@
                                 "annotation": [],
                                 "resultTypeSpecifier": {
                                   "type": "ListTypeSpecifier",
-                                  "localId": "6335",
+                                  "localId": "6349",
                                   "annotation": [],
                                   "elementType": {
                                     "type": "NamedTypeSpecifier",
-                                    "localId": "6336",
+                                    "localId": "6350",
                                     "name": "{urn:hl7-org:elm-types:r1}Any",
                                     "annotation": []
                                   }
@@ -32162,11 +32240,11 @@
                                 "annotation": [],
                                 "resultTypeSpecifier": {
                                   "type": "ListTypeSpecifier",
-                                  "localId": "6351",
+                                  "localId": "6365",
                                   "annotation": [],
                                   "elementType": {
                                     "type": "NamedTypeSpecifier",
-                                    "localId": "6352",
+                                    "localId": "6366",
                                     "name": "{urn:hl7-org:elm-types:r1}Any",
                                     "annotation": []
                                   }
@@ -34314,11 +34392,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "6711",
+                                "localId": "6725",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "6712",
+                                  "localId": "6726",
                                   "name": "{urn:hl7-org:elm-types:r1}String",
                                   "annotation": []
                                 }
@@ -36711,11 +36789,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "7210",
+                                "localId": "7224",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "7211",
+                                  "localId": "7225",
                                   "name": "{urn:hl7-org:elm-types:r1}String",
                                   "annotation": []
                                 }
@@ -40357,11 +40435,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "7988",
+                                "localId": "8002",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "7989",
+                                  "localId": "8003",
                                   "name": "{urn:hl7-org:elm-types:r1}Integer",
                                   "annotation": []
                                 }
@@ -42559,11 +42637,11 @@
                               "annotation": [],
                               "resultTypeSpecifier": {
                                 "type": "ListTypeSpecifier",
-                                "localId": "8436",
+                                "localId": "8450",
                                 "annotation": [],
                                 "elementType": {
                                   "type": "NamedTypeSpecifier",
-                                  "localId": "8437",
+                                  "localId": "8451",
                                   "name": "{urn:hl7-org:elm-types:r1}String",
                                   "annotation": []
                                 }

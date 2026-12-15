@@ -108,18 +108,36 @@ describe('Equal', () => {
     (await this.unequalTupleList.exec(this.ctx)).should.be.false();
   });
 
-  describe('should return null', () => {
-    it('when first list has a null element', async function () {
-      should(await this.firstListHasNull.exec(this.ctx)).be.null();
-    });
+  it('should return false when the first list has an extra null element', async function () {
+    (await this.firstListHasNull.exec(this.ctx)).should.be.false();
+  });
 
-    it('when second list has a null element', async function () {
-      should(await this.secondListHasNull.exec(this.ctx)).be.null();
-    });
+  it('should return false when the second list has an extra null element', async function () {
+    (await this.secondListHasNull.exec(this.ctx)).should.be.false();
+  });
 
-    it('when both lists have only null elements', async function () {
-      should(await this.bothListsHaveNull.exec(this.ctx)).be.null();
-    });
+  it('should consider null elements equal when both lists have only null elements', async function () {
+    (await this.bothListsHaveNull.exec(this.ctx)).should.be.true();
+  });
+
+  it('should consider null elements equal for { null, 1, 2, 3 } = { null, 1, 2, 3 }', async function () {
+    (await this.listEqualIsTrue.exec(this.ctx)).should.be.true();
+  });
+
+  it('should return false for { 1, null } = { 2, null }', async function () {
+    (await this.nullElementsDifferentValues.exec(this.ctx)).should.be.false();
+  });
+
+  it('should return null for { 1, null } = { 1, 2 }', async function () {
+    should(await this.nullElementAndValue.exec(this.ctx)).be.null();
+  });
+
+  it('should return null when an element comparison is null', async function () {
+    should(await this.elementEqualIsNull.exec(this.ctx)).be.null();
+  });
+
+  it('should return false when one element comparison is null and another is false', async function () {
+    (await this.elementNullAndElementFalse.exec(this.ctx)).should.be.false();
   });
 });
 
@@ -162,6 +180,10 @@ describe('NotEqual', () => {
 
   it('should identify unequal lists of tuples', async function () {
     (await this.unequalTupleList.exec(this.ctx)).should.be.true();
+  });
+
+  it('should return false for { null, 1, 2, 3 } != { null, 1, 2, 3 }', async function () {
+    (await this.listWithNullsNotEqual.exec(this.ctx)).should.be.false();
   });
 });
 
@@ -500,6 +522,10 @@ describe('Contains', () => {
 
   it('should return false if list is null', async function () {
     (await this.inNull.exec(this.ctx)).should.be.false();
+  });
+
+  it('should find a list containing a null element in a list of lists', async function () {
+    (await this.listWithNullIsIn.exec(this.ctx)).should.be.true();
   });
 });
 

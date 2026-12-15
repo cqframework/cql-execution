@@ -30,6 +30,11 @@ define UnequalTupleList: List<Any>{ Tuple{a: 1, b: Tuple{c: 1}}, Tuple{x: 'y', z
 define FirstListHasNull: {'hello', 'world', (null as String)} = {'hello', 'world'}
 define SecondListHasNull: {'hello', 'world'} = {'hello', 'world', (null as String)}
 define BothListsHaveNull: List<Integer>{(null as Integer)} = List<Integer>{(null as Integer)}
+define ListEqualIsTrue: { null, 1, 2, 3 } = { null, 1, 2, 3 }
+define NullElementsDifferentValues: { 1, null } = { 2, null }
+define NullElementAndValue: { 1, null } = { 1, 2 }
+define ElementEqualIsNull: { 1 'g' } = { 1 'm' }
+define ElementNullAndElementFalse: { 1 'g', 1 } = { 1 'm', 2 }
 
 // @Test: NotEqual
 define EqualIntList: {1, 2, 3} != {1, 2, 3}
@@ -42,6 +47,7 @@ define EqualStringList: {'hello', 'world'} != {'hello', 'world'}
 define UnequalStringList: {'hello', 'world'} != {'foo', 'bar'}
 define EqualTupleList: List<Any>{ Tuple{a: 1, b: Tuple{c: 1}}, Tuple{x: 'y', z: 2} } != List<Any>{ Tuple{a: 1, b: Tuple{c: 1}}, Tuple{x: 'y', z: 2} }
 define UnequalTupleList: List<Any>{ Tuple{a: 1, b: Tuple{c: 1}}, Tuple{x: 'y', z: 2} } != List<Any>{ Tuple{a: 1, b: Tuple{c: -1}}, Tuple{x: 'y', z: 2} }
+define ListWithNullsNotEqual: { null, 1, 2, 3 } != { null, 1, 2, 3 }
 
 // @Test: Union
 define OneToTen: {1, 2, 3, 4, 5} union {6, 7, 8, 9, 10}
@@ -130,6 +136,7 @@ define TupleIsNotIn: {Tuple{a:1, b:'d'}, Tuple{a:2, b:'d'}, Tuple{a:2, b:'c'}} c
 define InNull: (null as List<Integer>) contains 1
 define NullIn: {1, 2, null, 3} contains null
 define NullNotIn: {1, 2, 3} contains null
+define ListWithNullIsIn: { { 1, null } } contains { 1, null }
 
 // @Test: Includes
 define IsIncluded: {1, 2, 3, 4, 5} includes {2, 3, 4}

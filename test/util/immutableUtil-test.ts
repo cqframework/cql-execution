@@ -367,8 +367,8 @@ describe('ImmutableUtil Tests', () => {
     const ic2 = toNormalizedKey(c2);
     const ic3 = toNormalizedKey(c3);
 
-    // Classic behavior
-    should(equals(c1, c2)).be.null();
+    // Equal considers two null elements equal, but comparing null with 2 is still unknown
+    should(equals(c1, c2)).be.true();
     should(equals(c1, c3)).be.null();
 
     // The classic behavior is incorrect for List except, intersect, and distinct operations
