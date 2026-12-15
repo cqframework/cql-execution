@@ -3,8 +3,25 @@ import { Exception } from '../datatypes/exception';
 import { Library } from '../elm/library';
 import { PatientObject, RetrieveDetails, TerminologyProvider } from '../types';
 import { Parameter } from '../types/runtime.types';
+import {
+  ELM_ANY_TYPE,
+  ELM_BOOLEAN_TYPE,
+  ELM_DECIMAL_TYPE,
+  ELM_INTEGER_TYPE,
+  ELM_STRING_TYPE,
+  ELM_CONCEPT_TYPE,
+  ELM_DATETIME_TYPE,
+  ELM_DATE_TYPE,
+  ELM_QUANTITY_TYPE,
+  ELM_RATIO_TYPE,
+  ELM_TIME_TYPE
+} from '../util/elmTypes';
 import { typeIsArray } from '../util/util';
 import { MessageListener, NullMessageListener } from './messageListeners';
+
+function isTimeValue(val: any): boolean {
+  return typeof val.isTime === 'function' && val.isTime() === true;
+}
 
 export class Context {
   // Public Constructor args
@@ -306,7 +323,7 @@ export class Context {
 
   matchesIntervalTypeSpecifier(val: any, spec: any): boolean {
     return (
-      val.isInterval &&
+      val.isInterval === true &&
       (val.low == null || this.matchesTypeSpecifier(val.low, spec.pointType)) &&
       (val.high == null || this.matchesTypeSpecifier(val.high, spec.pointType))
     );
@@ -320,27 +337,36 @@ export class Context {
     if (val == null) {
       return true;
     }
+    // Each check must return true or false: Is returns false when the value isn't of the type, not
+    // null (https://cql.hl7.org/09-b-cqlreference.html#is).
     switch (spec.name) {
-      case '{urn:hl7-org:elm-types:r1}Boolean':
+      case ELM_ANY_TYPE:
+        // "all types derive from Any, including list, interval, and structured types"
+        // (https://cql.hl7.org/09-b-cqlreference.html#any)
+        return true;
+      case ELM_BOOLEAN_TYPE:
         return typeof val === 'boolean';
-      case '{urn:hl7-org:elm-types:r1}Decimal':
+      case ELM_DECIMAL_TYPE:
         return typeof val === 'number';
-      case '{urn:hl7-org:elm-types:r1}Integer':
-        return typeof val === 'number' && Math.floor(val) === val;
-      case '{urn:hl7-org:elm-types:r1}String':
+      case ELM_INTEGER_TYPE:
+        return typeof val === 'number' && Number.isInteger(val);
+      case ELM_STRING_TYPE:
         return typeof val === 'string';
-      case '{urn:hl7-org:elm-types:r1}Concept':
-        return val && val.isConcept;
+      case ELM_CONCEPT_TYPE:
+        return val.isConcept === true;
       case '{urn:hl7-org:elm-types:r1}Code':
-        return val && val.isCode;
-      case '{urn:hl7-org:elm-types:r1}DateTime':
-        return val && val.isDateTime;
-      case '{urn:hl7-org:elm-types:r1}Date':
-        return val && val.isDate;
-      case '{urn:hl7-org:elm-types:r1}Quantity':
-        return val && val.isQuantity;
-      case '{urn:hl7-org:elm-types:r1}Time':
-        return val && val.isTime && val.isTime();
+        return val.isCode === true;
+      case ELM_DATETIME_TYPE:
+        // A Time is represented as a DateTime on 0000-01-01, but it isn't a DateTime
+        return val.isDateTime === true && !isTimeValue(val);
+      case ELM_DATE_TYPE:
+        return val.isDate === true;
+      case ELM_QUANTITY_TYPE:
+        return val.isQuantity === true;
+      case ELM_RATIO_TYPE:
+        return val.isRatio === true;
+      case ELM_TIME_TYPE:
+        return isTimeValue(val);
       default:
         // Use the data model's implementation of _is, if it is available
         if (typeof val._is === 'function') {
