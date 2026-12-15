@@ -153,6 +153,12 @@ export function convertToCQLDateUnit(unit: any) {
   return dateUnit;
 }
 
+// The singular spelling of a CQL calendar duration unit (e.g., days -> day), or the unit as-is
+// if it isn't one. Unlike convertToCQLDateUnit, UCUM units such as 'd' are not changed.
+export function singularCQLDateUnit(unit: any) {
+  return typeof unit === 'string' && unit in CQL_TO_UCUM_DATE_UNITS ? unit.replace(/s$/, '') : unit;
+}
+
 export function compareUnits(unit1: any, unit2: any) {
   try {
     const c = convertUnit(Decimal.from(1), unit1, unit2);
