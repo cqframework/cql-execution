@@ -104,9 +104,12 @@ export function equivalent(a: any, b: any) {
     return codesAreEquivalent(a, b);
   }
 
-  // Quantity equivalence is the same as Quantity equality
+  // Quantity equivalence uses Quantity equality, except that equivalence is never null:
+  // "The equivalent (~) operator returns true if the arguments are equivalent in value, or if they
+  // are both null; and false otherwise" (https://cql.hl7.org/09-b-cqlreference.html#equivalent).
+  // So quantities whose units can't be compared, such as 3.5 'cm2' ~ 3.5 'cm', are false.
   if (a.isQuantity) {
-    return a.equals(b);
+    return a.equals(b) ?? false;
   }
 
   // Use overloaded 'equivalent' function if it is available
