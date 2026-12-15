@@ -53,8 +53,11 @@ define ALtB_Quantity_diff: 5 'm' = 5 'km'
 define AGtB_Quantity_incompatible: 5 'Cel' = 4 'm'
 define AEqB_Quantity_incompatible: 5 'Cel' = 5 'm'
 define ALtB_Quantity_incompatible: 5 'Cel' = 40 'm'
-define EqRatios: 10 'mg' : 2 'dL' = 15 'mg' : 3 'dL'
+define EqRatios: 10 'mg' : 2 'dL' = 10 'mg' : 2 'dL'
 define UneqRatios: 10 'mg' : 2 'dL' = 15 'mg' : 4 'dL'
+define SameQuotientRatios: 10 'mg' : 2 'dL' = 15 'mg' : 3 'dL'
+define RatioEqualIsTrue: 1:8 = 1:8
+define RatioEqualIsFalse: 1:8 = 2:16
 */
 
 module.exports['Equal'] = {
@@ -69,7 +72,7 @@ module.exports['Equal'] = {
       "type" : "Annotation",
       "t" : [ ],
       "s" : {
-        "r" : "1383",
+        "r" : "1423",
         "s" : [ {
           "value" : [ "", "library TestSnippet version '1'" ]
         } ]
@@ -6593,14 +6596,14 @@ module.exports['Equal'] = {
                 "s" : [ {
                   "r" : "1376",
                   "s" : [ {
-                    "value" : [ "15 ", "'mg'" ]
+                    "value" : [ "10 ", "'mg'" ]
                   } ]
                 }, {
                   "value" : [ " : " ]
                 }, {
                   "r" : "1377",
                   "s" : [ {
-                    "value" : [ "3 ", "'dL'" ]
+                    "value" : [ "2 ", "'dL'" ]
                   } ]
                 } ]
               } ]
@@ -6650,14 +6653,14 @@ module.exports['Equal'] = {
             "numerator" : {
               "localId" : "1376",
               "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
-              "value" : 15,
+              "value" : 10,
               "unit" : "mg",
               "annotation" : [ ]
             },
             "denominator" : {
               "localId" : "1377",
               "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
-              "value" : 3,
+              "value" : 2,
               "unit" : "dL",
               "annotation" : [ ]
             }
@@ -6766,6 +6769,283 @@ module.exports['Equal'] = {
               "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
               "value" : 4,
               "unit" : "dL",
+              "annotation" : [ ]
+            }
+          } ]
+        }
+      }, {
+        "localId" : "1395",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "SameQuotientRatios",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "1395",
+            "s" : [ {
+              "value" : [ "", "define ", "SameQuotientRatios", ": " ]
+            }, {
+              "r" : "1396",
+              "s" : [ {
+                "r" : "1399",
+                "s" : [ {
+                  "r" : "1397",
+                  "s" : [ {
+                    "value" : [ "10 ", "'mg'" ]
+                  } ]
+                }, {
+                  "value" : [ " : " ]
+                }, {
+                  "r" : "1398",
+                  "s" : [ {
+                    "value" : [ "2 ", "'dL'" ]
+                  } ]
+                } ]
+              }, {
+                "value" : [ " ", "=", " " ]
+              }, {
+                "r" : "1402",
+                "s" : [ {
+                  "r" : "1400",
+                  "s" : [ {
+                    "value" : [ "15 ", "'mg'" ]
+                  } ]
+                }, {
+                  "value" : [ " : " ]
+                }, {
+                  "r" : "1401",
+                  "s" : [ {
+                    "value" : [ "3 ", "'dL'" ]
+                  } ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Equal",
+          "localId" : "1396",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1403",
+            "name" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1404",
+            "name" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Ratio",
+            "localId" : "1399",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ],
+            "numerator" : {
+              "localId" : "1397",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 10,
+              "unit" : "mg",
+              "annotation" : [ ]
+            },
+            "denominator" : {
+              "localId" : "1398",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 2,
+              "unit" : "dL",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Ratio",
+            "localId" : "1402",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ],
+            "numerator" : {
+              "localId" : "1400",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 15,
+              "unit" : "mg",
+              "annotation" : [ ]
+            },
+            "denominator" : {
+              "localId" : "1401",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 3,
+              "unit" : "dL",
+              "annotation" : [ ]
+            }
+          } ]
+        }
+      }, {
+        "localId" : "1407",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "RatioEqualIsTrue",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "1407",
+            "s" : [ {
+              "value" : [ "", "define ", "RatioEqualIsTrue", ": " ]
+            }, {
+              "r" : "1408",
+              "s" : [ {
+                "r" : "1413",
+                "s" : [ {
+                  "r" : "1409",
+                  "value" : [ "1", ":", "8" ]
+                } ]
+              }, {
+                "value" : [ " ", "=", " " ]
+              }, {
+                "r" : "1418",
+                "s" : [ {
+                  "r" : "1414",
+                  "value" : [ "1", ":", "8" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Equal",
+          "localId" : "1408",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1419",
+            "name" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1420",
+            "name" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Ratio",
+            "localId" : "1413",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ],
+            "numerator" : {
+              "localId" : "1410",
+              "value" : 1,
+              "unit" : "1",
+              "annotation" : [ ]
+            },
+            "denominator" : {
+              "localId" : "1412",
+              "value" : 8,
+              "unit" : "1",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Ratio",
+            "localId" : "1418",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ],
+            "numerator" : {
+              "localId" : "1415",
+              "value" : 1,
+              "unit" : "1",
+              "annotation" : [ ]
+            },
+            "denominator" : {
+              "localId" : "1417",
+              "value" : 8,
+              "unit" : "1",
+              "annotation" : [ ]
+            }
+          } ]
+        }
+      }, {
+        "localId" : "1423",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "RatioEqualIsFalse",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "1423",
+            "s" : [ {
+              "value" : [ "", "define ", "RatioEqualIsFalse", ": " ]
+            }, {
+              "r" : "1424",
+              "s" : [ {
+                "r" : "1429",
+                "s" : [ {
+                  "r" : "1425",
+                  "value" : [ "1", ":", "8" ]
+                } ]
+              }, {
+                "value" : [ " ", "=", " " ]
+              }, {
+                "r" : "1434",
+                "s" : [ {
+                  "r" : "1430",
+                  "value" : [ "2", ":", "16" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Equal",
+          "localId" : "1424",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1435",
+            "name" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "1436",
+            "name" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Ratio",
+            "localId" : "1429",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ],
+            "numerator" : {
+              "localId" : "1426",
+              "value" : 1,
+              "unit" : "1",
+              "annotation" : [ ]
+            },
+            "denominator" : {
+              "localId" : "1428",
+              "value" : 8,
+              "unit" : "1",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Ratio",
+            "localId" : "1434",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Ratio",
+            "annotation" : [ ],
+            "numerator" : {
+              "localId" : "1431",
+              "value" : 2,
+              "unit" : "1",
+              "annotation" : [ ]
+            },
+            "denominator" : {
+              "localId" : "1433",
+              "value" : 16,
+              "unit" : "1",
               "annotation" : [ ]
             }
           } ]

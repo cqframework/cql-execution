@@ -40,8 +40,11 @@ define ALtB_Quantity_diff: 5 'm' = 5 'km'
 define AGtB_Quantity_incompatible: 5 'Cel' = 4 'm'
 define AEqB_Quantity_incompatible: 5 'Cel' = 5 'm'
 define ALtB_Quantity_incompatible: 5 'Cel' = 40 'm'
-define EqRatios: 10 'mg' : 2 'dL' = 15 'mg' : 3 'dL'
+define EqRatios: 10 'mg' : 2 'dL' = 10 'mg' : 2 'dL'
 define UneqRatios: 10 'mg' : 2 'dL' = 15 'mg' : 4 'dL'
+define SameQuotientRatios: 10 'mg' : 2 'dL' = 15 'mg' : 3 'dL'
+define RatioEqualIsTrue: 1:8 = 1:8
+define RatioEqualIsFalse: 1:8 = 2:16
 
 // @Test: NotEqual
 define AGtB_Int: 5 != 4
