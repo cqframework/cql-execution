@@ -226,6 +226,13 @@ define NullNotIn: {1, 2, 3} properly includes null
 // @Test: Flatten
 define ListOfLists: flatten { {1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {9, 8, 7, 6, 5}, {4}, {3, 2, 1} }
 define NullValue: flatten null
+define NullListLast: flatten { {1, 2}, null as List<Integer> }
+define NullListFirst: flatten { null as List<Integer>, {1, 2} }
+define NullListMiddle: flatten { {1}, null as List<Integer>, {2} }
+define AllNullLists: flatten { null as List<Integer>, null as List<Integer> }
+define NullElementsKept: flatten { {1, null}, null as List<Integer>, {null, 2} }
+define EmptyList: flatten { {1, 2}, {} as List<Integer> }
+define NullListOfLists: flatten { { {1} }, null as List<List<Integer>> }
 
 // @Test: Distinct
 define LotsOfDups: distinct {1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 4, 3, 2, 1}
