@@ -18,6 +18,33 @@ describe('IsSystemType', () => {
     (await this.fiveIsString.exec(this.ctx)).should.be.false();
     (await this.stringFiveIsInteger.exec(this.ctx)).should.be.false();
   });
+
+  it('should consider lists and intervals to be Any', async function () {
+    (await this.emptyListIsAny.exec(this.ctx)).should.be.true();
+    (await this.listIsAny.exec(this.ctx)).should.be.true();
+    (await this.intervalIsAny.exec(this.ctx)).should.be.true();
+  });
+
+  it('should return false, not null, for values that are not Decimal, Date, Quantity, Code or Concept', async function () {
+    (await this.integerIsDecimal.exec(this.ctx)).should.be.false();
+    (await this.stringIsDecimal.exec(this.ctx)).should.be.false();
+    (await this.integerIsDate.exec(this.ctx)).should.be.false();
+    (await this.integerIsQuantity.exec(this.ctx)).should.be.false();
+    (await this.integerIsCode.exec(this.ctx)).should.be.false();
+    (await this.integerIsConcept.exec(this.ctx)).should.be.false();
+  });
+
+  it('should match Ratio only for ratios', async function () {
+    (await this.integerIsRatio.exec(this.ctx)).should.be.false();
+    (await this.ratioIsRatio.exec(this.ctx)).should.be.true();
+  });
+
+  it('should distinguish Time from DateTime', async function () {
+    (await this.timeIsTime.exec(this.ctx)).should.be.true();
+    (await this.timeIsDateTime.exec(this.ctx)).should.be.false();
+    (await this.dateTimeIsDateTime.exec(this.ctx)).should.be.true();
+    (await this.dateTimeIsTime.exec(this.ctx)).should.be.false();
+  });
 });
 
 describe('IsListType', () => {
@@ -45,6 +72,12 @@ describe('IsIntervalType', () => {
 
   it('should correctly reject non-matching types', async function () {
     (await this.intervalOfDecimalsIsIntervalOfIntegers.exec(this.ctx)).should.be.false();
+  });
+
+  it('should return false, not null, for non-matching point types and non-intervals', async function () {
+    (await this.intervalOfIntegersIsIntervalOfTimes.exec(this.ctx)).should.be.false();
+    (await this.intervalOfIntegersIsIntervalOfDecimals.exec(this.ctx)).should.be.false();
+    (await this.integerIsIntervalOfIntegers.exec(this.ctx)).should.be.false();
   });
 });
 
