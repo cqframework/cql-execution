@@ -479,9 +479,11 @@ export class Context {
 
   createInstance(classType: string, obj: any) {
     for (const creator of this.getInstanceCreators()) {
-      const instance = creator.createInstance(classType, obj);
-      if (instance != null) {
-        return instance;
+      if (creator.canCreate(classType)) {
+        const instance = creator.createInstance(classType, obj);
+        if (instance != null) {
+          return instance;
+        }
       }
     }
 
