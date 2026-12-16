@@ -4,7 +4,6 @@ import { UnfilteredContext, PatientContext } from './context';
 import { DateTime } from '../datatypes/datetime';
 import { Parameter } from '../types/runtime.types';
 import { InstanceCreator, DataProvider, TerminologyProvider } from '../types';
-import { SystemInstanceCreator } from './systemInstanceCreator';
 
 export class Executor {
   constructor(
@@ -117,7 +116,6 @@ export class Executor {
 
   private getInstanceCreators(patientSource: DataProvider) {
     const instanceCreators = new Set(this.instanceCreators);
-    instanceCreators.add(new SystemInstanceCreator());
     if (typeof patientSource.getInstanceCreator === 'function') {
       instanceCreators.add(patientSource.getInstanceCreator());
     }
