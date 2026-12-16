@@ -1,5 +1,4 @@
 import * as DT from './datatypes/datatypes';
-import { SystemInstanceCreator } from './runtime/systemInstanceCreator';
 import {
   InstanceCreator,
   DataProvider,
@@ -168,6 +167,27 @@ export class PatientSource implements DataProvider {
   }
 
   getInstanceCreator(): InstanceCreator {
-    return new SystemInstanceCreator();
+    return new SimpleInstanceCreator();
+  }
+}
+
+const SIMPLE_CLASS_TYPES = [
+  '{https://github.com/cqframework/cql-execution/simple}Record',
+  '{https://github.com/cqframework/cql-execution/simple}Patient',
+  '{https://github.com/cqframework/cql-execution/simple}Encounter',
+  '{https://github.com/cqframework/cql-execution/simple}Condition',
+  '{https://github.com/cqframework/cql-execution/simple}Medication'
+];
+
+class SimpleInstanceCreator implements InstanceCreator {
+  canCreate(classType: string): boolean {
+    return SIMPLE_CLASS_TYPES.includes(classType);
+  }
+  createInstance(classType: string, fieldValues: any) {
+    if (!this.canCreate(classType)) {
+      return null;
+    }
+
+    return classType.endsWith('Patient') ? new Patient(fieldValues) : new Record(fieldValues);
   }
 }
