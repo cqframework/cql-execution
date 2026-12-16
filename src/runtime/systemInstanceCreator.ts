@@ -9,29 +9,26 @@ import {
   ELM_RATIO_TYPE
 } from '../util/elmTypes';
 
-export class SystemInstanceCreator implements InstanceCreator {
+const TYPE_MAPPINGS: Record<string, (obj: any) => any> = {
+  [ELM_QUANTITY_TYPE]: obj => new Quantity(obj.value, obj.unit),
+  [ELM_CODE_TYPE]: obj => new Code(obj.code, obj.system, obj.version, obj.display),
+  [ELM_CONCEPT_TYPE]: obj => new Concept(obj.codes, obj.display),
+  [ELM_CODESYSTEM_TYPE]: obj => new CodeSystem(obj.id, obj.version, obj.name),
+  [ELM_VALUESET_TYPE]: obj => new CQLValueSet(obj.id, obj.version, obj.name, obj.codesystems),
+  [ELM_RATIO_TYPE]: obj => new Ratio(obj.numerator, obj.denominator)
+};
+
+class SystemInstanceCreator implements InstanceCreator {
   canCreate(classType: string): boolean {
-    return classType.startsWith('{urn:hl7-org:elm-types:r1}');
+    return TYPE_MAPPINGS.hasOwnProperty(classType);
   }
   createInstance(classType: string, obj: any) {
     if (!this.canCreate(classType)) {
       return null;
     }
-    switch (classType) {
-      case ELM_QUANTITY_TYPE:
-        return new Quantity(obj.value, obj.unit);
-      case ELM_CODE_TYPE:
-        return new Code(obj.code, obj.system, obj.version, obj.display);
-      case ELM_CONCEPT_TYPE:
-        return new Concept(obj.codes, obj.display);
-      case ELM_CODESYSTEM_TYPE:
-        return new CodeSystem(obj.id, obj.version, obj.name);
-      case ELM_VALUESET_TYPE:
-        return new CQLValueSet(obj.id, obj.version, obj.name, obj.codesystems);
-      case ELM_RATIO_TYPE:
-        return new Ratio(obj.numerator, obj.denominator);
-      default:
-        return obj;
-    }
+    return TYPE_MAPPINGS[classType].apply(null, [obj]);
   }
 }
+
+// Singleton instance, just to make deduplication cleaner in JS Set()
+export const SYSTEM_INSTANCE_CREATOR = new SystemInstanceCreator();
