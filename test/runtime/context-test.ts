@@ -69,6 +69,13 @@ describe('Context', () => {
 
       should(instance).equal(fields);
       should(instance._is).be.a.Function();
+
+      should(instance._is({ name: '{urn:test}Record' })).be.true();
+      should(instance._is({ name: '{urn:hl7-org:elm-types:r1}Any' })).be.true();
+
+      should(instance._is({ name: '{urn:test2}Record' })).be.false();
+      should(instance._is({ name: '{urn:hl7-org:elm-types:r1}Record' })).be.false();
+      should(instance._is({ name: '{urn:test}SingleRecord' })).be.false();
     });
   });
 });
