@@ -28,7 +28,7 @@ import {
 } from '../util/elmTypes';
 import { typeIsArray } from '../util/util';
 import { MessageListener, NullMessageListener } from './messageListeners';
-import { SystemInstanceCreator } from './systemInstanceCreator';
+import { SYSTEM_INSTANCE_CREATOR } from './systemInstanceCreator';
 
 function isTimeValue(val: any): boolean {
   return typeof val.isTime === 'function' && val.isTime() === true;
@@ -171,14 +171,21 @@ export class Context {
   }
 
   getInstanceCreators(): InstanceCreator[] {
-    if (this.instanceCreators == null) {
-      if (this.parent instanceof Context) {
-        this.instanceCreators = this.parent.getInstanceCreators();
-      } else {
-        this.instanceCreators = [new SystemInstanceCreator()];
-      }
+    const instanceCreators = new Set<InstanceCreator>();
+    // Ensure the SystemInstanceCreator is always first. Note that Set does preserve insertion order
+    instanceCreators.add(SYSTEM_INSTANCE_CREATOR);
+
+    // Then add our own defined instance creators
+    if (this.instanceCreators != null) {
+      this.instanceCreators.forEach(ic => instanceCreators.add(ic));
     }
-    return this.instanceCreators;
+
+    // But add our parent's as well, to fall back to just in case
+    if (this.parent instanceof Context) {
+      this.parent.getInstanceCreators().forEach(ic => instanceCreators.add(ic));
+    }
+
+    return Array.from(instanceCreators);
   }
 
   getValueSet(name: string, library: any) {
