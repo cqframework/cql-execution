@@ -10,12 +10,12 @@ import {
 import { ExpandValueSet, InValueSet } from '../../src/elm/clinical';
 import { Library } from '../../src/elm/library';
 import { Context } from '../../src/runtime/context';
-import { SystemInstanceCreator } from '../../src/runtime/systemInstanceCreator';
+import { SYSTEM_INSTANCE_CREATOR } from '../../src/runtime/systemInstanceCreator';
 import { ELM_CODESYSTEM_TYPE, ELM_VALUESET_TYPE, ELM_RATIO_TYPE } from '../../src/util/elmTypes';
 const simpleELMWithVersion = require('./fixtures/SimpleLibraryWithVersion.json');
 
 describe('SystemInstanceCreator', () => {
-  const creator = new SystemInstanceCreator();
+  const creator = SYSTEM_INSTANCE_CREATOR;
 
   it('should construct a CodeSystem with its metadata', () => {
     const system = creator.createInstance(ELM_CODESYSTEM_TYPE, {
@@ -81,10 +81,10 @@ describe('SystemInstanceCreator', () => {
     );
   });
 
-  it('should decline other namespaces and preserve unknown System types', () => {
+  it('should return null for other namespaces and unknown System types', () => {
     const fields = { id: 'test' };
     should(creator.createInstance('{urn:test}CodeSystem', fields)).be.null();
-    should(creator.createInstance('{urn:hl7-org:elm-types:r1}Unknown', fields)).equal(fields);
+    should(creator.createInstance('{urn:hl7-org:elm-types:r1}Unknown', fields)).be.null();
   });
 
   it('should support terminology operations on constructed value sets', async () => {
