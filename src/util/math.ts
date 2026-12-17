@@ -22,7 +22,11 @@ import {
   ELM_QUANTITY_TYPE
 } from './elmTypes';
 import { MAX_INT_VALUE, MAX_LONG_VALUE, MIN_INT_VALUE, MIN_LONG_VALUE } from './limits';
-import { convertToCQLDateUnit, normalizeUnitsWhenPossible } from './units';
+import {
+  convertToCQLDateUnit,
+  isDefiniteDurationAboveWeeks,
+  normalizeUnitsWhenPossible
+} from './units';
 
 export function overflowsOrUnderflows(value: any): boolean {
   if (value == null) {
@@ -150,6 +154,11 @@ export function add(a: any, b: any): any {
     return overflowsOrUnderflows(sum) ? null : new Quantity(sum, aUnit);
   }
   if (b?.isQuantity && (a?.isDate || a?.isDateTime || (a?.isTime && a.isTime()))) {
+    if (isDefiniteDurationAboveWeeks(b.unit)) {
+      throw new Error(
+        `Date and time arithmetic can't use the definite-duration unit '${b.unit}'; use the calendar duration ${convertToCQLDateUnit(b.unit)} instead`
+      );
+    }
     const unit = convertToCQLDateUnit(b.unit) || b.unit;
     const sum = a.copy().add(b.value, unit);
     return overflowsOrUnderflows(sum) ? null : sum;

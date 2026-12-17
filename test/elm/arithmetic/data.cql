@@ -13,6 +13,14 @@ define UncertaintySixToEighteen: months between DateTime(2005) and DateTime(2006
 define AddUncertainties: UncertaintyZeroToTwelve + UncertaintySixToEighteen
 define AddUncertaintyAndNumber: UncertaintyZeroToTwelve + 5
 define AddNumberAndUncertainty: 10 + UncertaintyZeroToTwelve
+define AddUCUMMonthToDate: @2014-01-01 + 1 'mo'
+define AddUCUMGregorianMonthToDate: @2014-01-01 + 1 'mo_g'
+define AddUCUMJulianYearToDate: @2014-01-01 + 1 'a_j'
+define AddUCUMYearToDateTime: @2014-01-01T10:00 + 1 'a'
+define AddUCUMYearToTime: @T10:00 + 1 'a'
+define AddUCUMWeekToDate: @2014-01-01 + 1 'wk'
+define AddUCUMDayToDateTime: @2014-01-01T10:00 + 1 'd'
+define AddCalendarMonthToDate: @2014-01-01 + 1 month
 
 // @Test: Subtract
 define Ten: 10
@@ -28,6 +36,10 @@ define UncertaintySixToEighteen: months between DateTime(2005) and DateTime(2006
 define SubtractUncertainties: UncertaintySixToEighteen - UncertaintyZeroToTwelve
 define SubtractNumberFromUncertainty: UncertaintySixToEighteen - 5
 define SubtractUncertaintyFromNumber: 10 - UncertaintySixToEighteen
+define SubtractUCUMMonthFromDate: @2014-01-01 - 1 'mo'
+define SubtractUCUMYearFromDateTime: @2014-01-01T10:00 - 1 'a'
+define SubtractUCUMWeekFromDate: @2014-01-01 - 1 'wk'
+define SubtractCalendarYearFromDate: @2014-01-01 - 1 year
 
 // @Test: Multiply
 define Ten: 10

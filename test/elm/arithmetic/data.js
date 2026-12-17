@@ -26,6 +26,14 @@ define UncertaintySixToEighteen: months between DateTime(2005) and DateTime(2006
 define AddUncertainties: UncertaintyZeroToTwelve + UncertaintySixToEighteen
 define AddUncertaintyAndNumber: UncertaintyZeroToTwelve + 5
 define AddNumberAndUncertainty: 10 + UncertaintyZeroToTwelve
+define AddUCUMMonthToDate: @2014-01-01 + 1 'mo'
+define AddUCUMGregorianMonthToDate: @2014-01-01 + 1 'mo_g'
+define AddUCUMJulianYearToDate: @2014-01-01 + 1 'a_j'
+define AddUCUMYearToDateTime: @2014-01-01T10:00 + 1 'a'
+define AddUCUMYearToTime: @T10:00 + 1 'a'
+define AddUCUMWeekToDate: @2014-01-01 + 1 'wk'
+define AddUCUMDayToDateTime: @2014-01-01T10:00 + 1 'd'
+define AddCalendarMonthToDate: @2014-01-01 + 1 month
 */
 
 module.exports['Add'] = {
@@ -40,7 +48,7 @@ module.exports['Add'] = {
       "type" : "Annotation",
       "t" : [ ],
       "s" : {
-        "r" : "379",
+        "r" : "471",
         "s" : [ {
           "value" : [ "", "library TestSnippet version '1'" ]
         } ]
@@ -1218,6 +1226,659 @@ module.exports['Add'] = {
             "annotation" : [ ]
           } ]
         }
+      }, {
+        "localId" : "387",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+        "name" : "AddUCUMMonthToDate",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "387",
+            "s" : [ {
+              "value" : [ "", "define ", "AddUCUMMonthToDate", ": " ]
+            }, {
+              "r" : "388",
+              "s" : [ {
+                "r" : "393",
+                "value" : [ "@2014-01-01", " + " ]
+              }, {
+                "r" : "394",
+                "s" : [ {
+                  "value" : [ "1 ", "'mo'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Add",
+          "localId" : "388",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "395",
+            "name" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "396",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Date",
+            "localId" : "393",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "year" : {
+              "type" : "Literal",
+              "localId" : "390",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "2014",
+              "annotation" : [ ]
+            },
+            "month" : {
+              "type" : "Literal",
+              "localId" : "391",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "day" : {
+              "type" : "Literal",
+              "localId" : "392",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "394",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "mo",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "399",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+        "name" : "AddUCUMGregorianMonthToDate",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "399",
+            "s" : [ {
+              "value" : [ "", "define ", "AddUCUMGregorianMonthToDate", ": " ]
+            }, {
+              "r" : "400",
+              "s" : [ {
+                "r" : "405",
+                "value" : [ "@2014-01-01", " + " ]
+              }, {
+                "r" : "406",
+                "s" : [ {
+                  "value" : [ "1 ", "'mo_g'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Add",
+          "localId" : "400",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "407",
+            "name" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "408",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Date",
+            "localId" : "405",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "year" : {
+              "type" : "Literal",
+              "localId" : "402",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "2014",
+              "annotation" : [ ]
+            },
+            "month" : {
+              "type" : "Literal",
+              "localId" : "403",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "day" : {
+              "type" : "Literal",
+              "localId" : "404",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "406",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "mo_g",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "411",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+        "name" : "AddUCUMJulianYearToDate",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "411",
+            "s" : [ {
+              "value" : [ "", "define ", "AddUCUMJulianYearToDate", ": " ]
+            }, {
+              "r" : "412",
+              "s" : [ {
+                "r" : "417",
+                "value" : [ "@2014-01-01", " + " ]
+              }, {
+                "r" : "418",
+                "s" : [ {
+                  "value" : [ "1 ", "'a_j'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Add",
+          "localId" : "412",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "419",
+            "name" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "420",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Date",
+            "localId" : "417",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "year" : {
+              "type" : "Literal",
+              "localId" : "414",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "2014",
+              "annotation" : [ ]
+            },
+            "month" : {
+              "type" : "Literal",
+              "localId" : "415",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "day" : {
+              "type" : "Literal",
+              "localId" : "416",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "418",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "a_j",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "423",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}DateTime",
+        "name" : "AddUCUMYearToDateTime",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "423",
+            "s" : [ {
+              "value" : [ "", "define ", "AddUCUMYearToDateTime", ": " ]
+            }, {
+              "r" : "424",
+              "s" : [ {
+                "r" : "425",
+                "value" : [ "@2014-01-01T10:00", " + " ]
+              }, {
+                "r" : "431",
+                "s" : [ {
+                  "value" : [ "1 ", "'a'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Add",
+          "localId" : "424",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}DateTime",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "432",
+            "name" : "{urn:hl7-org:elm-types:r1}DateTime",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "433",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "DateTime",
+            "localId" : "425",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}DateTime",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "year" : {
+              "type" : "Literal",
+              "localId" : "426",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "2014",
+              "annotation" : [ ]
+            },
+            "month" : {
+              "type" : "Literal",
+              "localId" : "427",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "day" : {
+              "type" : "Literal",
+              "localId" : "428",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "hour" : {
+              "type" : "Literal",
+              "localId" : "429",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "10",
+              "annotation" : [ ]
+            },
+            "minute" : {
+              "type" : "Literal",
+              "localId" : "430",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "0",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "431",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "a",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "436",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Time",
+        "name" : "AddUCUMYearToTime",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "436",
+            "s" : [ {
+              "value" : [ "", "define ", "AddUCUMYearToTime", ": " ]
+            }, {
+              "r" : "437",
+              "s" : [ {
+                "r" : "438",
+                "value" : [ "@T10:00", " + " ]
+              }, {
+                "r" : "441",
+                "s" : [ {
+                  "value" : [ "1 ", "'a'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Add",
+          "localId" : "437",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Time",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "442",
+            "name" : "{urn:hl7-org:elm-types:r1}Time",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "443",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Time",
+            "localId" : "438",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Time",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "hour" : {
+              "type" : "Literal",
+              "localId" : "439",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "10",
+              "annotation" : [ ]
+            },
+            "minute" : {
+              "type" : "Literal",
+              "localId" : "440",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "0",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "441",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "a",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "446",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+        "name" : "AddUCUMWeekToDate",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "446",
+            "s" : [ {
+              "value" : [ "", "define ", "AddUCUMWeekToDate", ": " ]
+            }, {
+              "r" : "447",
+              "s" : [ {
+                "r" : "452",
+                "value" : [ "@2014-01-01", " + " ]
+              }, {
+                "r" : "453",
+                "s" : [ {
+                  "value" : [ "1 ", "'wk'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Add",
+          "localId" : "447",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "454",
+            "name" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "455",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Date",
+            "localId" : "452",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "year" : {
+              "type" : "Literal",
+              "localId" : "449",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "2014",
+              "annotation" : [ ]
+            },
+            "month" : {
+              "type" : "Literal",
+              "localId" : "450",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "day" : {
+              "type" : "Literal",
+              "localId" : "451",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "453",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "wk",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "458",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}DateTime",
+        "name" : "AddUCUMDayToDateTime",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "458",
+            "s" : [ {
+              "value" : [ "", "define ", "AddUCUMDayToDateTime", ": " ]
+            }, {
+              "r" : "459",
+              "s" : [ {
+                "r" : "460",
+                "value" : [ "@2014-01-01T10:00", " + " ]
+              }, {
+                "r" : "466",
+                "s" : [ {
+                  "value" : [ "1 ", "'d'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Add",
+          "localId" : "459",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}DateTime",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "467",
+            "name" : "{urn:hl7-org:elm-types:r1}DateTime",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "468",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "DateTime",
+            "localId" : "460",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}DateTime",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "year" : {
+              "type" : "Literal",
+              "localId" : "461",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "2014",
+              "annotation" : [ ]
+            },
+            "month" : {
+              "type" : "Literal",
+              "localId" : "462",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "day" : {
+              "type" : "Literal",
+              "localId" : "463",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "hour" : {
+              "type" : "Literal",
+              "localId" : "464",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "10",
+              "annotation" : [ ]
+            },
+            "minute" : {
+              "type" : "Literal",
+              "localId" : "465",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "0",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "466",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "d",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "471",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+        "name" : "AddCalendarMonthToDate",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "471",
+            "s" : [ {
+              "value" : [ "", "define ", "AddCalendarMonthToDate", ": " ]
+            }, {
+              "r" : "472",
+              "s" : [ {
+                "r" : "477",
+                "value" : [ "@2014-01-01", " + " ]
+              }, {
+                "r" : "478",
+                "s" : [ {
+                  "value" : [ "1 ", "month" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Add",
+          "localId" : "472",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "479",
+            "name" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "480",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Date",
+            "localId" : "477",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "year" : {
+              "type" : "Literal",
+              "localId" : "474",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "2014",
+              "annotation" : [ ]
+            },
+            "month" : {
+              "type" : "Literal",
+              "localId" : "475",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "day" : {
+              "type" : "Literal",
+              "localId" : "476",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "478",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "month",
+            "annotation" : [ ]
+          } ]
+        }
       } ]
     }
   }
@@ -1240,6 +1901,10 @@ define UncertaintySixToEighteen: months between DateTime(2005) and DateTime(2006
 define SubtractUncertainties: UncertaintySixToEighteen - UncertaintyZeroToTwelve
 define SubtractNumberFromUncertainty: UncertaintySixToEighteen - 5
 define SubtractUncertaintyFromNumber: 10 - UncertaintySixToEighteen
+define SubtractUCUMMonthFromDate: @2014-01-01 - 1 'mo'
+define SubtractUCUMYearFromDateTime: @2014-01-01T10:00 - 1 'a'
+define SubtractUCUMWeekFromDate: @2014-01-01 - 1 'wk'
+define SubtractCalendarYearFromDate: @2014-01-01 - 1 year
 */
 
 module.exports['Subtract'] = {
@@ -1254,7 +1919,7 @@ module.exports['Subtract'] = {
       "type" : "Annotation",
       "t" : [ ],
       "s" : {
-        "r" : "342",
+        "r" : "387",
         "s" : [ {
           "value" : [ "", "library TestSnippet version '1'" ]
         } ]
@@ -2173,6 +2838,336 @@ module.exports['Subtract'] = {
             "localId" : "345",
             "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
             "name" : "UncertaintySixToEighteen",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "350",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+        "name" : "SubtractUCUMMonthFromDate",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "350",
+            "s" : [ {
+              "value" : [ "", "define ", "SubtractUCUMMonthFromDate", ": " ]
+            }, {
+              "r" : "351",
+              "s" : [ {
+                "r" : "356",
+                "value" : [ "@2014-01-01", " - " ]
+              }, {
+                "r" : "357",
+                "s" : [ {
+                  "value" : [ "1 ", "'mo'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Subtract",
+          "localId" : "351",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "358",
+            "name" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "359",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Date",
+            "localId" : "356",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "year" : {
+              "type" : "Literal",
+              "localId" : "353",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "2014",
+              "annotation" : [ ]
+            },
+            "month" : {
+              "type" : "Literal",
+              "localId" : "354",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "day" : {
+              "type" : "Literal",
+              "localId" : "355",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "357",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "mo",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "362",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}DateTime",
+        "name" : "SubtractUCUMYearFromDateTime",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "362",
+            "s" : [ {
+              "value" : [ "", "define ", "SubtractUCUMYearFromDateTime", ": " ]
+            }, {
+              "r" : "363",
+              "s" : [ {
+                "r" : "364",
+                "value" : [ "@2014-01-01T10:00", " - " ]
+              }, {
+                "r" : "370",
+                "s" : [ {
+                  "value" : [ "1 ", "'a'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Subtract",
+          "localId" : "363",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}DateTime",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "371",
+            "name" : "{urn:hl7-org:elm-types:r1}DateTime",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "372",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "DateTime",
+            "localId" : "364",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}DateTime",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "year" : {
+              "type" : "Literal",
+              "localId" : "365",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "2014",
+              "annotation" : [ ]
+            },
+            "month" : {
+              "type" : "Literal",
+              "localId" : "366",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "day" : {
+              "type" : "Literal",
+              "localId" : "367",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "hour" : {
+              "type" : "Literal",
+              "localId" : "368",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "10",
+              "annotation" : [ ]
+            },
+            "minute" : {
+              "type" : "Literal",
+              "localId" : "369",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "0",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "370",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "a",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "375",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+        "name" : "SubtractUCUMWeekFromDate",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "375",
+            "s" : [ {
+              "value" : [ "", "define ", "SubtractUCUMWeekFromDate", ": " ]
+            }, {
+              "r" : "376",
+              "s" : [ {
+                "r" : "381",
+                "value" : [ "@2014-01-01", " - " ]
+              }, {
+                "r" : "382",
+                "s" : [ {
+                  "value" : [ "1 ", "'wk'" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Subtract",
+          "localId" : "376",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "383",
+            "name" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "384",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Date",
+            "localId" : "381",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "year" : {
+              "type" : "Literal",
+              "localId" : "378",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "2014",
+              "annotation" : [ ]
+            },
+            "month" : {
+              "type" : "Literal",
+              "localId" : "379",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "day" : {
+              "type" : "Literal",
+              "localId" : "380",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "382",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "wk",
+            "annotation" : [ ]
+          } ]
+        }
+      }, {
+        "localId" : "387",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+        "name" : "SubtractCalendarYearFromDate",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "387",
+            "s" : [ {
+              "value" : [ "", "define ", "SubtractCalendarYearFromDate", ": " ]
+            }, {
+              "r" : "388",
+              "s" : [ {
+                "r" : "393",
+                "value" : [ "@2014-01-01", " - " ]
+              }, {
+                "r" : "394",
+                "s" : [ {
+                  "value" : [ "1 ", "year" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Subtract",
+          "localId" : "388",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "395",
+            "name" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ]
+          }, {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "396",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          } ],
+          "operand" : [ {
+            "type" : "Date",
+            "localId" : "393",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Date",
+            "annotation" : [ ],
+            "signature" : [ ],
+            "year" : {
+              "type" : "Literal",
+              "localId" : "390",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "2014",
+              "annotation" : [ ]
+            },
+            "month" : {
+              "type" : "Literal",
+              "localId" : "391",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            },
+            "day" : {
+              "type" : "Literal",
+              "localId" : "392",
+              "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+              "value" : "1",
+              "annotation" : [ ]
+            }
+          }, {
+            "type" : "Quantity",
+            "localId" : "394",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "value" : 1,
+            "unit" : "year",
             "annotation" : [ ]
           } ]
         }

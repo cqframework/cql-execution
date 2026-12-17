@@ -80,6 +80,24 @@ describe('Add', () => {
     result.low.should.equal(10);
     result.high.should.equal(22);
   });
+
+  it('should throw adding a UCUM month or year to a Date, DateTime or Time', async function () {
+    await this.addUCUMMonthToDate.exec(this.ctx).should.be.rejectedWith(/'mo'.*month/);
+    await this.addUCUMGregorianMonthToDate.exec(this.ctx).should.be.rejectedWith(/'mo_g'/);
+    await this.addUCUMJulianYearToDate.exec(this.ctx).should.be.rejectedWith(/'a_j'.*year/);
+    await this.addUCUMYearToDateTime.exec(this.ctx).should.be.rejectedWith(/'a'.*year/);
+    await this.addUCUMYearToTime.exec(this.ctx).should.be.rejectedWith(/'a'/);
+  });
+
+  it('should add a UCUM week or day to a Date or DateTime', async function () {
+    (await this.addUCUMWeekToDate.exec(this.ctx)).should.eql(new CQLDate(2014, 1, 8));
+    const dateTime = await this.addUCUMDayToDateTime.exec(this.ctx);
+    [dateTime.year, dateTime.month, dateTime.day, dateTime.hour].should.eql([2014, 1, 2, 10]);
+  });
+
+  it('should add a calendar month to a Date', async function () {
+    (await this.addCalendarMonthToDate.exec(this.ctx)).should.eql(new CQLDate(2014, 2, 1));
+  });
 });
 
 describe('Subtract', () => {
@@ -127,6 +145,19 @@ describe('Subtract', () => {
     const result = await this.subtractUncertaintyFromNumber.exec(this.ctx);
     result.low.should.equal(-8);
     result.high.should.equal(4);
+  });
+
+  it('should throw subtracting a UCUM month or year from a Date or DateTime', async function () {
+    await this.subtractUCUMMonthFromDate.exec(this.ctx).should.be.rejectedWith(/'mo'.*month/);
+    await this.subtractUCUMYearFromDateTime.exec(this.ctx).should.be.rejectedWith(/'a'.*year/);
+  });
+
+  it('should subtract a UCUM week from a Date', async function () {
+    (await this.subtractUCUMWeekFromDate.exec(this.ctx)).should.eql(new CQLDate(2013, 12, 25));
+  });
+
+  it('should subtract a calendar year from a Date', async function () {
+    (await this.subtractCalendarYearFromDate.exec(this.ctx)).should.eql(new CQLDate(2013, 1, 1));
   });
 });
 

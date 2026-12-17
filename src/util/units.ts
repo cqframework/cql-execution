@@ -153,6 +153,15 @@ export function convertToCQLDateUnit(unit: any) {
   return dateUnit;
 }
 
+// UCUM years and months are definite durations. Date and time arithmetic can't
+// use a definite-duration unit above days (and weeks); a calendar duration
+// (year, month) must be used instead.
+const UCUM_DEFINITE_DURATIONS_ABOVE_WEEKS = ['a', 'a_j', 'a_g', 'mo', 'mo_j', 'mo_g'];
+
+export function isDefiniteDurationAboveWeeks(unit: any) {
+  return UCUM_DEFINITE_DURATIONS_ABOVE_WEEKS.includes(unit);
+}
+
 export function compareUnits(unit1: any, unit2: any) {
   try {
     const c = convertUnit(Decimal.from(1), unit1, unit2);
