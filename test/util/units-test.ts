@@ -7,6 +7,7 @@ import {
   convertUnit,
   getProductOfUnits,
   getQuotientOfUnits,
+  isDefiniteDurationAboveWeeks,
   normalizeUnitsWhenPossible
 } from '../../src/util/units';
 
@@ -372,5 +373,19 @@ describe('getQuotientOfUnits', () => {
     getQuotientOfUnits('m', '/m').should.equal('m/(/m)');
     getQuotientOfUnits('/m', 'm').should.equal('/m/m');
     getQuotientOfUnits('m/L', 'L/g').should.equal('m/L/(L/g)');
+  });
+});
+
+describe('isDefiniteDurationAboveWeeks', () => {
+  it('should be true for UCUM years and months', () => {
+    ['a', 'a_j', 'a_g', 'mo', 'mo_j', 'mo_g'].forEach(unit =>
+      isDefiniteDurationAboveWeeks(unit).should.be.true()
+    );
+  });
+
+  it('should be false for UCUM weeks and smaller, calendar durations and other units', () => {
+    ['wk', 'd', 'h', 'min', 's', 'ms', 'year', 'years', 'month', 'months', 'g', '', null].forEach(
+      unit => isDefiniteDurationAboveWeeks(unit).should.be.false()
+    );
   });
 });
