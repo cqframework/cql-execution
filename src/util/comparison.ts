@@ -100,8 +100,9 @@ export function equivalent(a: any, b: any) {
     return false;
   }
 
-  if (isCode(a)) {
-    return codesAreEquivalent(a, b);
+  // For Codes, Concepts, and ValueSets, but not CodeSystems, use hasMatch for code-based equivalence
+  if (typeof a.hasMatch === 'function' && !a.isCodeSystem) {
+    return a.hasMatch(b);
   }
 
   // Quantity equivalence is the same as Quantity equality
@@ -133,14 +134,6 @@ export function equivalent(a: any, b: any) {
   }
 
   return equals(a, b);
-}
-
-function isCode(object: any) {
-  return object.hasMatch && typeof object.hasMatch === 'function';
-}
-
-function codesAreEquivalent(code1: any, code2: any) {
-  return code1.hasMatch(code2);
 }
 
 function getClassOfObjects(object1: any, object2: any) {

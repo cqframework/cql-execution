@@ -262,4 +262,35 @@ describe('CodeSystem', () => {
     codeSystemNoVersion.id.should.equal('5.4.3.2.1');
     should.not.exist(codeSystemNoVersion.version);
   });
+
+  describe('equivalent', () => {
+    it('should return true for CodeSystems with the same id and version regardless of name', () => {
+      codeSystemWithVersion
+        .equivalent(new CodeSystem('5.4.3.2.1', '1', 'this is a totally different name'))
+        .should.be.true();
+    });
+
+    it('should return true for CodeSystems with the same id and no version', () => {
+      codeSystemNoVersion.equivalent(new CodeSystem('5.4.3.2.1')).should.be.true();
+    });
+
+    it('should return false for CodeSystems with different ids', () => {
+      codeSystemWithVersion.equivalent(new CodeSystem('5.4.3.2.2', '1')).should.be.false();
+    });
+
+    it('should return false for CodeSystems with different versions', () => {
+      codeSystemWithVersion.equivalent(new CodeSystem('5.4.3.2.1', '2')).should.be.false();
+    });
+
+    it('should return false for CodeSystems where one is versioned and one is not', () => {
+      codeSystemWithVersion.equivalent(codeSystemNoVersion).should.be.false();
+    });
+
+    it('should return false when passed in a non-CodeSystem', () => {
+      codeSystemWithVersion.equivalent(new CQLValueSet('5.4.3.2.1', '1')).should.be.false();
+      codeSystemWithVersion.equivalent(new Code('ABC', '5.4.3.2.1', '1')).should.be.false();
+      // even if it has the right fields, a plain object is not a CodeSystem
+      codeSystemWithVersion.equivalent({ id: '5.4.3.2.1', version: '1' }).should.be.false();
+    });
+  });
 });
