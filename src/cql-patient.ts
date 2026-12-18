@@ -11,10 +11,12 @@ import { ELM_ANY_TYPE, ELM_NAMED_TYPE_SPECIFIER } from './util/elmTypes';
 export class Record implements RecordObject {
   json: any;
   id: string;
+  evaluated: boolean; // whether the backing `json` object has already been evaluated into CQL objects
 
-  constructor(json: any) {
+  constructor(json: any, evaluated: boolean = false) {
     this.json = json;
     this.id = this.json.id;
+    this.evaluated = evaluated;
   }
 
   _is(typeSpecifier: NamedTypeSpecifier) {
@@ -46,10 +48,13 @@ export class Record implements RecordObject {
   }
 
   get(field: any) {
+    const value = this._recursiveGet(field);
+    if (this.evaluated) {
+      return value;
+    }
     // the model should return the correct type for the field. For this simple model example,
     // we just cheat and use the shape of the value to determine it. Real implementations should
     // have a more sophisticated approach
-    const value = this._recursiveGet(field);
     if (typeof value === 'string' && /\d{4}-\d{2}-\d{2}(T[\d\-.]+)?/.test(value)) {
       return this.getDate(field);
     }
@@ -68,6 +73,9 @@ export class Record implements RecordObject {
 
   getDate(field: any) {
     const val = this._recursiveGet(field);
+    if (this.evaluated) {
+      return val;
+    }
     if (val != null) {
       return DT.DateTime.parse(val);
     } else {
@@ -77,6 +85,9 @@ export class Record implements RecordObject {
 
   getInterval(field: any) {
     const val = this._recursiveGet(field);
+    if (this.evaluated) {
+      return val;
+    }
     if (val != null && typeof val === 'object') {
       const low = val.low != null ? DT.DateTime.parse(val.low) : null;
       const high = val.high != null ? DT.DateTime.parse(val.high) : null;
@@ -86,6 +97,9 @@ export class Record implements RecordObject {
 
   getDateOrInterval(field: any) {
     const val = this._recursiveGet(field);
+    if (this.evaluated) {
+      return val;
+    }
     if (val != null && typeof val === 'object') {
       return this.getInterval(field);
     } else {
@@ -95,6 +109,9 @@ export class Record implements RecordObject {
 
   getCode(field: any) {
     const val = this._recursiveGet(field);
+    if (this.evaluated) {
+      return val;
+    }
     if (val != null) {
       if (Array.isArray(val)) {
         return val.map(v => new DT.Code(v.code, v.system, v.version, v.display));
@@ -111,17 +128,21 @@ export class Patient extends Record implements PatientObject {
   birthDate?: DT.DateTime | null;
   records: { [recordType: string]: Record[] };
 
-  constructor(json: any) {
-    super(json);
+  constructor(json: any, evaluated = false) {
+    super(json, evaluated);
     this.name = json.name;
     this.gender = json.gender;
-    this.birthDate = json.birthDate != null ? DT.DateTime.parse(json.birthDate) : undefined;
+    if (evaluated) {
+      this.birthDate = json.birthDate;
+    } else {
+      this.birthDate = json.birthDate != null ? DT.DateTime.parse(json.birthDate) : undefined;
+    }
     this.records = {};
     (json.records || []).forEach((r: any) => {
       if (this.records[r.recordType] == null) {
         this.records[r.recordType] = [];
       }
-      this.records[r.recordType].push(new Record(r));
+      this.records[r.recordType].push(new Record(r, evaluated));
     });
   }
 
@@ -187,7 +208,9 @@ class SimpleInstanceCreator implements InstanceCreator {
     if (!this.canCreate(classType)) {
       return null;
     }
-
-    return classType.endsWith('Patient') ? new Patient(fieldValues) : new Record(fieldValues);
+    // add the 'recordType' field to support Record._typeHierarchy() above
+    const recordType = classType.slice(53); // slice off '{https://github.com/cqframework/cql-execution/simple}'
+    const obj = { ...fieldValues, recordType };
+    return classType.endsWith('Patient') ? new Patient(obj, true) : new Record(obj, true);
   }
 }
