@@ -42,7 +42,11 @@ export class Record implements RecordObject {
   _recursiveGet(field: any): any {
     if (field != null && field.indexOf('.') >= 0) {
       const [root, rest] = field.split('.', 2);
-      return new Record(this._recursiveGet(root))._recursiveGet(rest);
+      const rootValue = this._recursiveGet(root);
+      if (rootValue == null) {
+        return rootValue;
+      }
+      return new Record(rootValue)._recursiveGet(rest);
     }
     return this.json[field];
   }
