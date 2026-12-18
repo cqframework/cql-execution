@@ -11,11 +11,63 @@ import { ExpandValueSet, InValueSet } from '../../src/elm/clinical';
 import { Library } from '../../src/elm/library';
 import { Context } from '../../src/runtime/context';
 import { SYSTEM_INSTANCE_CREATOR } from '../../src/runtime/systemInstanceCreator';
-import { ELM_CODESYSTEM_TYPE, ELM_VALUESET_TYPE, ELM_RATIO_TYPE } from '../../src/util/elmTypes';
+import {
+  ELM_CODESYSTEM_TYPE,
+  ELM_VALUESET_TYPE,
+  ELM_RATIO_TYPE,
+  ELM_CONCEPT_TYPE,
+  ELM_QUANTITY_TYPE,
+  ELM_ANY_TYPE,
+  ELM_BOOLEAN_TYPE,
+  ELM_CODE_TYPE,
+  ELM_DATE_TYPE,
+  ELM_DATETIME_TYPE,
+  ELM_DECIMAL_TYPE,
+  ELM_INTEGER_TYPE,
+  ELM_LONG_TYPE,
+  ELM_STRING_TYPE,
+  ELM_TIME_TYPE,
+  ELM_VOCABULARY_TYPE
+} from '../../src/util/elmTypes';
 const simpleELMWithVersion = require('./fixtures/SimpleLibraryWithVersion.json');
 
 describe('SystemInstanceCreator', () => {
   const creator = SYSTEM_INSTANCE_CREATOR;
+
+  describe('canCreate', () => {
+    it('should return true for all concrete system structured types', () => {
+      // "structured" types, aka classes, have named elements
+      should(creator.canCreate(ELM_CODE_TYPE)).be.true();
+      should(creator.canCreate(ELM_CODESYSTEM_TYPE)).be.true();
+      should(creator.canCreate(ELM_CONCEPT_TYPE)).be.true();
+      should(creator.canCreate(ELM_QUANTITY_TYPE)).be.true();
+      should(creator.canCreate(ELM_RATIO_TYPE)).be.true();
+      should(creator.canCreate(ELM_VALUESET_TYPE)).be.true();
+    });
+
+    it('should return false for system simple types and abstract types', () => {
+      // "simple" types, aka primitives, are a single value
+      should(creator.canCreate(ELM_BOOLEAN_TYPE)).be.false();
+      should(creator.canCreate(ELM_DATE_TYPE)).be.false();
+      should(creator.canCreate(ELM_DATETIME_TYPE)).be.false();
+      should(creator.canCreate(ELM_DECIMAL_TYPE)).be.false();
+      should(creator.canCreate(ELM_INTEGER_TYPE)).be.false();
+      should(creator.canCreate(ELM_LONG_TYPE)).be.false();
+      should(creator.canCreate(ELM_STRING_TYPE)).be.false();
+      should(creator.canCreate(ELM_TIME_TYPE)).be.false();
+
+      // abstract types are not meant to be instantiated directly
+      should(creator.canCreate(ELM_ANY_TYPE)).be.false();
+      should(creator.canCreate(ELM_VOCABULARY_TYPE)).be.false();
+    });
+
+    it('should return false for non-system types', () => {
+      should(creator.canCreate('{urn:hl7-org:elm-types:r1}NotARealType')).be.false();
+      should(creator.canCreate('{urn:hl7-org:elm-types:r42}Quantity')).be.false();
+      should(creator.canCreate('{http://hl7.org/fhir}Quantity')).be.false();
+      should(creator.canCreate('{http://hl7.org/fhir/us/qicore}Patient')).be.false();
+    });
+  });
 
   it('should construct a CodeSystem with its metadata', () => {
     const system = creator.createInstance(ELM_CODESYSTEM_TYPE, {
