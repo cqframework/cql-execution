@@ -63,6 +63,15 @@ export class CodeSystem extends Vocabulary {
   hasMatch(_code: any) {
     throw new Error('In CodeSystem operation not yet supported.');
   }
+
+  equivalent(other: any) {
+    if (!other?.isCodeSystem) {
+      return false;
+    }
+    // Enhanced terminology support could enable more advanced comparisons here,
+    // for example, if a missing version and an explicit one both refer to "the latest version".
+    return this.id === other.id && this.version === other.version;
+  }
 }
 
 export class CQLValueSet extends Vocabulary {
