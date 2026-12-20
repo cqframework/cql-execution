@@ -29,6 +29,11 @@ export class Message extends Expression {
       if (listener && typeof listener.onMessage === 'function') {
         listener.onMessage(source, code, severity, message);
       }
+      // Error is the only severity that stops evaluation. Comparison is
+      // case-insensitive, matching the reference engine.
+      if (typeof severity === 'string' && severity.toLowerCase() === 'error') {
+        throw new Error(code != null ? `${code}: ${message}` : `${message}`);
+      }
     }
     return source;
   }
