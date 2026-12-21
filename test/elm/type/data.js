@@ -2343,19 +2343,12 @@ context Patient
 define Base64BinaryIsBase64Binary: FHIR.base64Binary { value: 'SGVsbG8=' } is FHIR.base64Binary
 define Base64BinaryIsAny: FHIR.base64Binary { value: 'SGVsbG8=' } is System.Any
 define Base64BinaryIsCondition: FHIR.base64Binary { value: 'SGVsbG8=' } is FHIR.Condition
-define ConditionIsCondition: FHIR.Condition { id: FHIR.id { value: '123' } ) is FHIR.Condition
-define ConditionIsDomainResource: FHIR.Condition { id: FHIR.id { value: '123' } ) is FHIR.DomainResource
-define ConditionIsAny: FHIR.Condition { id: FHIR.id { value: '123' } ) is System.Any
-define ConditionIsEncounter: FHIR.Condition { id: FHIR.id { value: '123' } ) is FHIR.Encounter
+define ConditionIsCondition: FHIR.Condition { id: FHIR.id { value: '123' } } is FHIR.Condition
+define ConditionIsDomainResource: FHIR.Condition { id: FHIR.id { value: '123' } } is FHIR.DomainResource
+define ConditionIsAny: FHIR.Condition { id: FHIR.id { value: '123' } } is System.Any
+define ConditionIsEncounter: FHIR.Condition { id: FHIR.id { value: '123' } } is FHIR.Encounter
 */
 
-/*
-Translation Error(s):
-[7:75, 7:75] Syntax error at )
-[8:80, 8:80] Syntax error at )
-[9:69, 9:69] Syntax error at )
-[10:75, 10:75] Syntax error at )
-*/
 module.exports['IsConstructedFHIRType'] = {
   "library" : {
     "localId" : "0",
@@ -2364,50 +2357,6 @@ module.exports['IsConstructedFHIRType'] = {
       "translatorVersion" : "4.2.0",
       "translatorOptions" : "EnableDateRangeOptimization,EnableAnnotations,EnableResultTypes",
       "signatureLevel" : "All"
-    }, {
-      "type" : "CqlToElmError",
-      "libraryId" : "TestSnippet",
-      "libraryVersion" : "1",
-      "startLine" : 7,
-      "startChar" : 75,
-      "endLine" : 7,
-      "endChar" : 75,
-      "message" : "Syntax error at )",
-      "errorType" : "syntax",
-      "errorSeverity" : "error"
-    }, {
-      "type" : "CqlToElmError",
-      "libraryId" : "TestSnippet",
-      "libraryVersion" : "1",
-      "startLine" : 8,
-      "startChar" : 80,
-      "endLine" : 8,
-      "endChar" : 80,
-      "message" : "Syntax error at )",
-      "errorType" : "syntax",
-      "errorSeverity" : "error"
-    }, {
-      "type" : "CqlToElmError",
-      "libraryId" : "TestSnippet",
-      "libraryVersion" : "1",
-      "startLine" : 9,
-      "startChar" : 69,
-      "endLine" : 9,
-      "endChar" : 69,
-      "message" : "Syntax error at )",
-      "errorType" : "syntax",
-      "errorSeverity" : "error"
-    }, {
-      "type" : "CqlToElmError",
-      "libraryId" : "TestSnippet",
-      "libraryVersion" : "1",
-      "startLine" : 10,
-      "startChar" : 75,
-      "endLine" : 10,
-      "endChar" : 75,
-      "message" : "Syntax error at )",
-      "errorType" : "syntax",
-      "errorSeverity" : "error"
     }, {
       "type" : "Annotation",
       "t" : [ ],
@@ -2747,7 +2696,7 @@ module.exports['IsConstructedFHIRType'] = {
                     } ]
                   } ]
                 }, {
-                  "value" : [ " )" ]
+                  "value" : [ " }" ]
                 } ]
               }, {
                 "value" : [ " is " ]
@@ -2842,7 +2791,7 @@ module.exports['IsConstructedFHIRType'] = {
                     } ]
                   } ]
                 }, {
-                  "value" : [ " )" ]
+                  "value" : [ " }" ]
                 } ]
               }, {
                 "value" : [ " is " ]
@@ -2937,7 +2886,7 @@ module.exports['IsConstructedFHIRType'] = {
                     } ]
                   } ]
                 }, {
-                  "value" : [ " )" ]
+                  "value" : [ " }" ]
                 } ]
               }, {
                 "value" : [ " is " ]
@@ -3032,7 +2981,7 @@ module.exports['IsConstructedFHIRType'] = {
                     } ]
                   } ]
                 }, {
-                  "value" : [ " )" ]
+                  "value" : [ " }" ]
                 } ]
               }, {
                 "value" : [ " is " ]
