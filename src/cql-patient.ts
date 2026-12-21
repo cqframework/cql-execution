@@ -9,13 +9,13 @@ import {
 import { ELM_ANY_TYPE, ELM_NAMED_TYPE_SPECIFIER } from './util/elmTypes';
 
 export class Record implements RecordObject {
-  json: any;
+  sourceObject: any; // either a plain object or an evaluated instance from a data model
   id: string;
-  evaluated: boolean; // whether the backing `json` object has already been evaluated into CQL objects
+  evaluated: boolean; // whether the backing `sourceObject` has already been evaluated into CQL objects
 
-  constructor(json: any, evaluated: boolean = false) {
-    this.json = json;
-    this.id = this.json.id;
+  constructor(sourceObject: any, evaluated: boolean = false) {
+    this.sourceObject = sourceObject;
+    this.id = this.sourceObject.id;
     this.evaluated = evaluated;
   }
 
@@ -28,7 +28,7 @@ export class Record implements RecordObject {
   _typeHierarchy(): NamedTypeSpecifier[] {
     return [
       {
-        name: `{https://github.com/cqframework/cql-execution/simple}${this.json.recordType}`,
+        name: `{https://github.com/cqframework/cql-execution/simple}${this.sourceObject.recordType}`,
         type: ELM_NAMED_TYPE_SPECIFIER
       },
       {
@@ -48,7 +48,7 @@ export class Record implements RecordObject {
       }
       return new Record(rootValue)._recursiveGet(rest);
     }
-    return this.json[field];
+    return this.sourceObject[field];
   }
 
   get(field: any) {
@@ -132,17 +132,18 @@ export class Patient extends Record implements PatientObject {
   birthDate?: DT.DateTime | null;
   records: { [recordType: string]: Record[] };
 
-  constructor(json: any, evaluated = false) {
-    super(json, evaluated);
-    this.name = json.name;
-    this.gender = json.gender;
+  constructor(sourceObject: any, evaluated = false) {
+    super(sourceObject, evaluated);
+    this.name = sourceObject.name;
+    this.gender = sourceObject.gender;
     if (evaluated) {
-      this.birthDate = json.birthDate;
+      this.birthDate = sourceObject.birthDate;
     } else {
-      this.birthDate = json.birthDate != null ? DT.DateTime.parse(json.birthDate) : undefined;
+      this.birthDate =
+        sourceObject.birthDate != null ? DT.DateTime.parse(sourceObject.birthDate) : undefined;
     }
     this.records = {};
-    (json.records || []).forEach((r: any) => {
+    (sourceObject.records || []).forEach((r: any) => {
       if (this.records[r.recordType] == null) {
         this.records[r.recordType] = [];
       }
@@ -186,8 +187,8 @@ export class PatientSource implements DataProvider {
   }
 
   nextPatient() {
-    const currentJSON = this.patients.shift();
-    this.current = currentJSON ? new Patient(currentJSON) : undefined;
+    const next = this.patients.shift();
+    this.current = next ? new Patient(next) : undefined;
     return this.current;
   }
 
