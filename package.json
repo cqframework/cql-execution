@@ -72,7 +72,7 @@
     "@types/mocha": "^10.0.10",
     "@types/node": "^24.19.5",
     "@types/should-sinon": "^0.0.13",
-    "@types/sinon": "^21.0.1",
+    "@types/sinon": "^22.0.2",
     "@types/test-console": "^2.0.3",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.76.0",
@@ -86,14 +86,14 @@
     "prettier": "^3.10.3",
     "should": "^13.2.3",
     "should-sinon": "0.0.6",
-    "sinon": "^21.1.2",
+    "sinon": "^22.1.0",
     "test-console": "^2.0.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "xml-js": "^1.6.11"
   },
   "dependencies": {
-    "@lhncbc/ucum-lhc": "^7.1.10",
+    "@lhncbc/ucum-lhc": "^8.0.1",
     "immutable": "^5.2.1",
     "luxon": "^3.7.2"
   },
