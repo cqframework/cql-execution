@@ -28,6 +28,16 @@ define EncounterIsAny: First([Encounter]) is System.Any
 define EncounterIsCondition: First([Encounter]) is Simple.Condition
 define EncounterIsString: First([Encounter]) is System.String
 
+// @Test: IsConstructedFHIRType
+using FHIR version '4.0.1'
+define Base64BinaryIsBase64Binary: FHIR.base64Binary { value: 'SGVsbG8=' } is FHIR.base64Binary
+define Base64BinaryIsAny: FHIR.base64Binary { value: 'SGVsbG8=' } is System.Any
+define Base64BinaryIsCondition: FHIR.base64Binary { value: 'SGVsbG8=' } is FHIR.Condition
+define ConditionIsCondition: FHIR.Condition { id: FHIR.id { value: '123' } ) is FHIR.Condition
+define ConditionIsDomainResource: FHIR.Condition { id: FHIR.id { value: '123' } ) is FHIR.DomainResource
+define ConditionIsAny: FHIR.Condition { id: FHIR.id { value: '123' } ) is System.Any
+define ConditionIsEncounter: FHIR.Condition { id: FHIR.id { value: '123' } ) is FHIR.Encounter
+
 // @Test: AsSystemType
 define function Echo(Val Any): Val // fool CQL-to-ELM into letting the casts compile
 define FiveAsInteger: Echo(5) as Integer

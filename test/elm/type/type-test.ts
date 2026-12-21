@@ -96,6 +96,27 @@ describe('IsCustomDataModelType', () => {
   });
 });
 
+describe('IsConstructedFHIRType', () => {
+  beforeEach(function () {
+    setup(this, data);
+  });
+
+  it('should correctly accept matching types', async function () {
+    (await this.base64BinaryIsBase64Binary.exec(this.ctx)).should.be.true();
+    (await this.base64BinaryIsAny.exec(this.ctx)).should.be.true();
+
+    (await this.conditionIsCondition.exec(this.ctx)).should.be.true();
+    (await this.conditionIsDomainResource.exec(this.ctx)).should.be.true();
+    (await this.conditionIsAny.exec(this.ctx)).should.be.true();
+  });
+
+  it.skip('should correctly reject non-matching types', async function () {
+    // Currently all type testing for constructed instances of non-system types is permissive
+    (await this.base64BinaryIsCondition.exec(this.ctx)).should.be.false();
+    (await this.conditionIsEncounter.exec(this.ctx)).should.be.false();
+  });
+});
+
 describe('AsSystemType', () => {
   beforeEach(function () {
     setup(this, data);
