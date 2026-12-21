@@ -8571,8 +8571,9 @@ class Context {
         }
         return false;
     }
-    isDirectInstanceOf(value, klass) {
-        if (value === null || (typeof value !== "object" && typeof value !== "function")) {
+    isDirectInstanceOf(value, klass // javascript Class
+    ) {
+        if (value === null || (typeof value !== 'object' && typeof value !== 'function')) {
             return false;
         }
         // returns trune only when the given value is an instance of the given class, not a subclass.
