@@ -15,7 +15,7 @@ import {
 } from '@cqframework/cql/cql-to-elm';
 
 // lazy initialization of libraryManager
-let libraryManager: any = null;
+let libraryManager: LibraryManager | null = null;
 
 function getLibraryManager() {
   if (libraryManager == null) {
@@ -27,15 +27,17 @@ function getLibraryManager() {
     // adjust the options to remove things we don't need and add things we do
     const options = CqlCompilerOptions.defaultOptions();
     options.validateUnits = false;
-    const nestedOptions = options.options.asJsSetView() as Set<any>;
+    const nestedOptions = options.options.asJsSetView();
     nestedOptions.delete(CqlCompilerOptions.Options.valueOf('EnableAnnotations'));
     nestedOptions.delete(CqlCompilerOptions.Options.valueOf('EnableLocators'));
     nestedOptions.add(CqlCompilerOptions.Options.valueOf('EnableResultTypes'));
-    // the translator requires a UCUM service even if validation is off, so make a dummy one
-    const nf = () => null;
-    const ucumServiceJs = createUcumService(nf, nf, nf, nf);
-    // assign the module-scoped librarary manager
-    libraryManager = new LibraryManager(modelManager, options, null, ucumServiceJs);
+    // Quantity literals require a UCUM service even with validation disabled.
+    // The execution engine handles unit arithmetic after translation.
+    const unsupported = (): never => {
+      throw new Error('Unit arithmetic is unavailable during translation');
+    };
+    const ucumService = createUcumService(unsupported, () => null, unsupported, unsupported);
+    libraryManager = new LibraryManager(modelManager, options, null, ucumService);
     libraryManager.librarySourceLoader.registerProvider(
       new DefaultLibrarySourceProvider(stringAsPath(path.resolve(__dirname, './libraries')))
     );
