@@ -1,6 +1,7 @@
 import 'should';
-import { Patient } from '../src/cql-patient';
+import { Patient, PatientSource } from '../src/cql-patient';
 import * as DT from '../src/datatypes/datatypes';
+import { ELM_NAMED_TYPE_SPECIFIER } from '../src/util/elmTypes';
 
 describe('Record', () => {
   let encRecord: any, cndRecord: any;
@@ -176,5 +177,58 @@ describe('Patient', () => {
     patient
       .findRecords('{https://github.com/cqframework/cql-execution/simple}Foo')
       .should.be.empty();
+  });
+});
+
+describe('SimpleInstanceCreator', () => {
+  const creator = new PatientSource([]).getInstanceCreator();
+  const namespace = '{https://github.com/cqframework/cql-execution/simple}';
+
+  it('should enable type checking of a constructed Encounter', () => {
+    const encounterType = { type: ELM_NAMED_TYPE_SPECIFIER, name: `${namespace}Encounter` };
+    const encounter = creator.createInstance(encounterType.name, { id: '1' });
+
+    encounter._is(encounterType).should.be.true();
+    encounter._is({ ...encounterType, name: `${namespace}Record` }).should.be.true();
+    encounter._is({ ...encounterType, name: `${namespace}Condition` }).should.be.false();
+  });
+
+  it('should enable type checking of a constructed Patient', () => {
+    const patientType = { type: ELM_NAMED_TYPE_SPECIFIER, name: `${namespace}Patient` };
+    const patient = creator.createInstance(patientType.name, { id: '1' });
+
+    patient._is(patientType).should.be.true();
+    patient._is({ ...patientType, name: `${namespace}Record` }).should.be.true();
+    patient._is({ ...patientType, name: `${namespace}Condition` }).should.be.false();
+  });
+
+  it('should preserve the evaluated birth date on a constructed Patient', () => {
+    const birthDate = DT.DateTime.parse('1974-07-12T11:15:00.123Z');
+    const patient = creator.createInstance(`${namespace}Patient`, { birthDate });
+
+    patient.birthDate.should.equal(birthDate);
+    patient.get('birthDate').should.equal(birthDate);
+    patient.getDate('birthDate').should.equal(birthDate);
+    patient.getDateOrInterval('birthDate').should.equal(birthDate);
+  });
+
+  it('should preserve the evaluated period and its open boundary on a constructed Encounter', () => {
+    const low = DT.DateTime.parse('1978-07-15T10:00Z');
+    const high = DT.DateTime.parse('1978-07-15T10:45Z');
+    const period = new DT.Interval(low, high, false, true);
+    const encounter = creator.createInstance(`${namespace}Encounter`, { period });
+
+    encounter.get('period').should.equal(period);
+    encounter.getInterval('period').should.equal(period);
+    encounter.getDateOrInterval('period').should.equal(period);
+    encounter.getDate('period.low').should.equal(low);
+  });
+
+  it('should preserve the original evaluated code from a constructed Encounter', () => {
+    const code = new DT.Code('185349003', 'http://snomed.info/sct');
+    const encounter = creator.createInstance(`${namespace}Encounter`, { code });
+
+    encounter.get('code').should.equal(code);
+    encounter.getCode('code').should.equal(code);
   });
 });
