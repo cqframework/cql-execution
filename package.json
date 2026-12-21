@@ -99,7 +99,14 @@
   },
   "overrides": {
     "mocha": {
+      "diff": "^8.0.4",
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.20",
       "serialize-javascript": "^7.0.3"
+    },
+    "nyc": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.20"
     }
   },
   "main": "lib/cql",
