@@ -10121,7 +10121,7 @@ exports.Ucum = void 0;
  * defined by the ECMAScript 6 standard
  */
 
-var Ucum = {
+var Ucum = exports.Ucum = {
   /**
    *  Flag indicating whether or not we're using case sensitive labels
    *  I don't think we need this.  I think we're just going with
@@ -10228,7 +10228,6 @@ var Ucum = {
     '[m/s2/Hz^(1/2)]': 'specialUnitTwo'
   }
 };
-exports.Ucum = Ucum;
 
 
 },{}],60:[function(require,module,exports){
@@ -10381,7 +10380,7 @@ class Dimension {
    * @throws an exception if dim2 is not a Dimension object
    **/
   add(dim2) {
-    if (!dim2 instanceof Dimension) {
+    if (!(dim2 instanceof Dimension)) {
       throw new Error(`Dimension.add called with an invalid parameter - ` + `${typeof dim2} instead of a Dimension object`);
     }
     if (this.dimVec_ && dim2.dimVec_) {
@@ -10400,7 +10399,7 @@ class Dimension {
    * @throws an exception if dim2 is not a Dimension object
    **/
   sub(dim2) {
-    if (!dim2 instanceof Dimension) {
+    if (!(dim2 instanceof Dimension)) {
       throw new Error(`Dimension.sub called with an invalid parameter - ` + `${typeof dim2} instead of a Dimension object`);
     }
     if (this.dimVec_ && dim2.dimVec_) {
@@ -10428,13 +10427,13 @@ class Dimension {
    * when a unit is raised to a power.  This object's vector is changed unless
    * the vector is null, in which case it stays that way.
    *
-   * @param s the scalar to use
+   * @param s the integer scalar to use
    * @return this object
-   * @throws an exception if s is not a number
+   * @throws an exception if s is not an integer
    */
   mul(s) {
     if (!isInteger(s)) {
-      throw new Error(`Dimension.sub called with an invalid parameter - ` + `${typeof dim2} instead of a number`);
+      throw new Error(`Dimension.mul called with an invalid parameter - ` + `${typeof s} instead of an integer`);
     }
     if (this.dimVec_) {
       for (let i = 0; i < UC.Ucum.dimLen_; i++) this.dimVec_[i] *= s;
@@ -10453,7 +10452,7 @@ class Dimension {
    * @throws an exception if dim2 is not a Dimension object
    */
   equals(dim2) {
-    if (!dim2 instanceof Dimension) {
+    if (!(dim2 instanceof Dimension)) {
       throw new Error(`Dimension.equals called with an invalid parameter - ` + `${typeof dim2} instead of a Dimension object`);
     }
     let isEqual = true;
@@ -10479,7 +10478,7 @@ class Dimension {
    * @throws an exception if dim2 is not a Dimension object
    */
   assignDim(dim2) {
-    if (!dim2 instanceof Dimension) {
+    if (!(dim2 instanceof Dimension)) {
       throw new Error(`Dimension.assignDim called with an invalid parameter - ` + `${typeof dim2} instead of a Dimension object`);
     }
     if (dim2.dimVec_ === null) this.dimVec_ = null;else {
@@ -10816,7 +10815,7 @@ exports.Prefix = Prefix;
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.PrefixTables = exports.PrefixTablesFactory = void 0;
+exports.PrefixTablesFactory = exports.PrefixTables = void 0;
 /**
  * The tables of defined prefixes is defined in this file.
  */
@@ -10933,12 +10932,11 @@ class PrefixTablesFactory {
 // provides that instance via getInstance().
 exports.PrefixTablesFactory = PrefixTablesFactory;
 var prefixTablesInstance = new PrefixTablesFactory();
-const PrefixTables = {
+const PrefixTables = exports.PrefixTables = {
   getInstance: function () {
     return prefixTablesInstance;
   }
 };
-exports.PrefixTables = PrefixTables;
 
 
 },{}],64:[function(require,module,exports){
@@ -11173,8 +11171,7 @@ class UcumFunctions {
     return this.funcs[fname] !== null;
   }
 } // end of UcumFunctions class
-var _default = new UcumFunctions(); // one singleton instance
-exports.default = _default;
+var _default = exports.default = new UcumFunctions(); // one singleton instance
 
 
 },{}],65:[function(require,module,exports){
@@ -11183,9 +11180,9 @@ exports.default = _default;
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.isNumericString = isNumericString;
-exports.isIntegerUnit = isIntegerUnit;
 exports.getSynonyms = getSynonyms;
+exports.isIntegerUnit = isIntegerUnit;
+exports.isNumericString = isNumericString;
 /**
  * Internal utilities used by multiple UCUM classes.  For example,
  * isNumericString is used by both the UnitString and UcumLhcUtils
@@ -11327,8 +11324,7 @@ class UcumJsonDefs {
   } // end loadJsonDefs
 } // end UcumJsonDefs class
 exports.UcumJsonDefs = UcumJsonDefs;
-var ucumJsonDefs = new UcumJsonDefs();
-exports.ucumJsonDefs = ucumJsonDefs;
+var ucumJsonDefs = exports.ucumJsonDefs = new UcumJsonDefs();
 
 
 },{"../data/ucumDefs.min.json":58,"./jsonArrayPack.js":61,"./prefix.js":62,"./prefixTables.js":63,"./unit.js":69,"./unitTables.js":71}],67:[function(require,module,exports){
@@ -12032,12 +12028,9 @@ exports.UnitTables = exports.UcumLhcUtils = exports.Ucum = void 0;
  * those classes within the library.
  */
 
-var Ucum = require("./config.js").Ucum;
-exports.Ucum = Ucum;
-var UcumLhcUtils = require("./ucumLhcUtils.js").UcumLhcUtils;
-exports.UcumLhcUtils = UcumLhcUtils;
-var UnitTables = require("./unitTables.js").UnitTables;
-exports.UnitTables = UnitTables;
+var Ucum = exports.Ucum = require("./config.js").Ucum;
+var UcumLhcUtils = exports.UcumLhcUtils = require("./ucumLhcUtils.js").UcumLhcUtils;
+var UnitTables = exports.UnitTables = require("./unitTables.js").UnitTables;
 
 
 },{"./config.js":59,"./ucumLhcUtils.js":67,"./unitTables.js":71}],69:[function(require,module,exports){
@@ -12280,7 +12273,7 @@ class Unit {
    */
   assignVals(vals) {
     for (let key in vals) {
-      let uKey = !key.charAt(key.length - 1) === '_' ? key + '_' : key;
+      let uKey = key.charAt(key.length - 1) !== '_' ? key + '_' : key;
       if (this.hasOwnProperty(uKey)) this[uKey] = vals[key];else throw new Error(`Parameter error; ${key} is not a property of a Unit`);
     }
   } // end assignVals
@@ -14091,34 +14084,6 @@ class UnitString {
           retUnit.ciCode_ = retUnit.ciCode_.replace('*', '^');
         }
       }
-      // If that didn't work, check to see if it should have brackets
-      // around it (uCode = degF when it should be [degF]
-      if (!retUnit) {
-        let addBrackets = '[' + uCode + ']';
-        retUnit = this.utabs_.getUnitByCode(addBrackets);
-        if (retUnit) {
-          retUnit = retUnit.clone();
-          origString = origString.replace(uCode, addBrackets);
-          this.retMsg_.push(`${uCode} is not a valid unit expression, but ` + `${addBrackets} is.\n` + this.vcMsgStart_ + `${addBrackets} (${retUnit.name_})${this.vcMsgEnd_}`);
-        } // end if we found the unit after adding brackets
-      } // end trying to add brackets
-
-      // If we didn't find it, try it as a name
-      if (!retUnit) {
-        let retUnitAry = this.utabs_.getUnitByName(uCode);
-        if (retUnitAry && retUnitAry.length > 0) {
-          retUnit = retUnitAry[0].clone();
-          let mString = 'The UCUM code for ' + uCode + ' is ' + retUnit.csCode_ + '.\n' + this.vcMsgStart_ + retUnit.csCode_ + this.vcMsgEnd_;
-          let dupMsg = false;
-          for (let r = 0; r < this.retMsg_.length && !dupMsg; r++) dupMsg = this.retMsg_[r] === mString;
-          if (!dupMsg) this.retMsg_.push(mString);
-          let rStr = new RegExp('(^|[.\/({])(' + uCode + ')($|[.\/)}])');
-          let res = origString.match(rStr);
-          origString = origString.replace(rStr, res[1] + retUnit.csCode_ + res[3]);
-          uCode = retUnit.csCode_;
-        }
-      }
-
       // If we still don't have a unit, try assuming a modifier (prefix and/or
       // exponent) and look for a unit without the modifier
       if (!retUnit) {
@@ -14192,12 +14157,21 @@ class UnitString {
           // without the exponent, the unit string without a prefix,
           // common errors, etc. That's all we can try).
           if (!origUnit) {
-            retUnit = null;
-            // BUT if the user asked for suggestions, at least look for them
-            if (this.suggestions_) {
-              let suggestStat = this._getSuggestions(origCode);
-            } else {
-              this.retMsg_.push(`${origCode} is not a valid UCUM code.`);
+            let bracketRet = this._getUnitAfterAddingBrackets(origCode, origString);
+            retUnit = bracketRet[0];
+            origString = bracketRet[1];
+            if (!retUnit) {
+              let nameRet = this._getUnitByName(origCode, origString);
+              retUnit = nameRet[0];
+              origString = nameRet[1];
+              if (!retUnit) {
+                // BUT if the user asked for suggestions, at least look for them
+                if (this.suggestions_) {
+                  let suggestStat = this._getSuggestions(origCode);
+                } else {
+                  this.retMsg_.push(`${origCode} is not a valid UCUM code.`);
+                }
+              }
             }
           } else {
             // Otherwise we found a unit object.  Clone it and then apply the
@@ -14215,74 +14189,82 @@ class UnitString {
             // If there is an exponent for the unit, apply it to the dimension
             // and magnitude now
             if (exp) {
-              exp = parseInt(exp);
-              if (theDim) theDim = theDim.mul(exp);
-              retUnit.equivalentExp_ *= exp;
-              retUnit.moleExp_ *= exp;
-              theMag = Math.pow(theMag, exp);
-              retUnit.assignVals({
-                'magnitude_': theMag
-              });
-
-              // If there is also a prefix, apply the exponent to the prefix.
-              if (pfxObj) {
-                // We don't need to consider pfxObj.getExp(), because when
-                // present that is reflected in the pfxVal.  However, in some
-                // cases one can avoid floating-point math inaccuracies by using
-                // that exponent instead of relying on pfxVal.  For example:
-                // 1e-66 = Math.pow(10, -3*22) =  Math.pow(0.001, 22) = 1.0000000000000005e-66
-                // (This is the from the test case of the unit mg% raised to the 22nd power (mg%22).)
-                // This does not help in all cases, but it does help the above
-                // test case (which is in our web API service test code).
-                let pfxExp = pfxObj.getExp();
-                if (pfxExp) {
-                  // This is relying on the fact that pfxExp is null when
-                  // the prefix base is not 10.
-                  pfxVal = Math.pow(10, exp * pfxExp);
-                } else {
-                  pfxVal = Math.pow(pfxVal, exp);
-                }
-              }
-            } // end if there's an exponent
-
-            // Now apply the prefix, if there is one, to the conversion
-            // prefix or the magnitude
-            if (pfxObj) {
-              if (retUnit.cnv_) {
-                retUnit.assignVals({
-                  'cnvPfx_': pfxVal
-                });
+              // Special units cannot be raised to a power
+              if (retUnit.isSpecial_) {
+                this.retMsg_.push(`Special units like ${retUnit.name_} cannot be raised to a power.`);
+                retUnit = null;
               } else {
-                theMag *= pfxVal;
+                exp = parseInt(exp);
+                if (theDim) theDim = theDim.mul(exp);
+                retUnit.equivalentExp_ *= exp;
+                retUnit.moleExp_ *= exp;
+                theMag = Math.pow(theMag, exp);
                 retUnit.assignVals({
                   'magnitude_': theMag
                 });
+
+                // If there is also a prefix, apply the exponent to the prefix.
+                if (pfxObj) {
+                  // We don't need to consider pfxObj.getExp(), because when
+                  // present that is reflected in the pfxVal.  However, in some
+                  // cases one can avoid floating-point math inaccuracies by using
+                  // that exponent instead of relying on pfxVal.  For example:
+                  // 1e-66 = Math.pow(10, -3*22) =  Math.pow(0.001, 22) = 1.0000000000000005e-66
+                  // (This is the from the test case of the unit mg% raised to the 22nd power (mg%22).)
+                  // This does not help in all cases, but it does help the above
+                  // test case (which is in our web API service test code).
+                  let pfxExp = pfxObj.getExp();
+                  if (pfxExp) {
+                    // This is relying on the fact that pfxExp is null when
+                    // the prefix base is not 10.
+                    pfxVal = Math.pow(10, exp * pfxExp);
+                  } else {
+                    pfxVal = Math.pow(pfxVal, exp);
+                  }
+                }
+              } // end else - prefix and exponent handling for non-special units
+            } // end if there's an exponent
+
+            if (retUnit) {
+              // Now apply the prefix, if there is one, to the conversion
+              // prefix or the magnitude
+              if (pfxObj) {
+                if (retUnit.cnv_) {
+                  retUnit.assignVals({
+                    'cnvPfx_': pfxVal
+                  });
+                } else {
+                  theMag *= pfxVal;
+                  retUnit.assignVals({
+                    'magnitude_': theMag
+                  });
+                }
               }
-            }
-            // if we have a prefix and/or an exponent, add them to the unit
-            // attributes - name, csCode, ciCode and print symbol
-            let theCode = retUnit.csCode_;
-            if (pfxObj) {
-              theName = pfxObj.getName() + theName;
-              theCode = pfxCode + theCode;
-              theCiCode = pfxObj.getCiCode() + theCiCode;
-              thePrintSymbol = pfxObj.getPrintSymbol() + thePrintSymbol;
-              retUnit.assignVals({
-                'name_': theName,
-                'csCode_': theCode,
-                'ciCode_': theCiCode,
-                'printSymbol_': thePrintSymbol
-              });
-            }
-            if (exp) {
-              let expStr = exp.toString();
-              const intergerUnitExpSign = isIntegerUnitWithExp && exp > 0 ? '+' : '';
-              retUnit.assignVals({
-                'name_': theName + '<sup>' + expStr + '</sup>',
-                'csCode_': theCode + intergerUnitExpSign + expStr,
-                'ciCode_': theCiCode + intergerUnitExpSign + expStr,
-                'printSymbol_': thePrintSymbol + '<sup>' + expStr + '</sup>'
-              });
+              // if we have a prefix and/or an exponent, add them to the unit
+              // attributes - name, csCode, ciCode and print symbol
+              let theCode = retUnit.csCode_;
+              if (pfxObj) {
+                theName = pfxObj.getName() + theName;
+                theCode = pfxCode + theCode;
+                theCiCode = pfxObj.getCiCode() + theCiCode;
+                thePrintSymbol = pfxObj.getPrintSymbol() + thePrintSymbol;
+                retUnit.assignVals({
+                  'name_': theName,
+                  'csCode_': theCode,
+                  'ciCode_': theCiCode,
+                  'printSymbol_': thePrintSymbol
+                });
+              }
+              if (exp) {
+                let expStr = exp.toString();
+                const intergerUnitExpSign = isIntegerUnitWithExp && exp > 0 ? '+' : '';
+                retUnit.assignVals({
+                  'name_': theName + '<sup>' + expStr + '</sup>',
+                  'csCode_': theCode + intergerUnitExpSign + expStr,
+                  'ciCode_': theCiCode + intergerUnitExpSign + expStr,
+                  'printSymbol_': thePrintSymbol + '<sup>' + expStr + '</sup>'
+                });
+              }
             }
           } // end if an original unit was found (without prefix and/or exponent)
         } // end if an invalid exponent wasn't found
@@ -14290,6 +14272,75 @@ class UnitString {
     } // end if we didn't find the unit on the first try, before parsing
     return [retUnit, origString];
   } // end _makeUnit
+
+  /**
+   * Checks whether an otherwise unresolved unit code matches a unit name.
+   *
+   * @param uCode the unit code or name to check
+   * @param origString the original full string submitted to parseString
+   * @returns an array containing the unit object found, or null, and origString
+   */
+  _getUnitByName(uCode, origString) {
+    let retUnit = null;
+    let retUnitAry = this.utabs_.getUnitByName(uCode);
+    if (retUnitAry && retUnitAry.length > 0) {
+      retUnit = retUnitAry[0].clone();
+      let mString = 'The UCUM code for ' + uCode + ' is ' + retUnit.csCode_ + '.\n' + this.vcMsgStart_ + retUnit.csCode_ + this.vcMsgEnd_;
+      let dupMsg = false;
+      for (let r = 0; r < this.retMsg_.length && !dupMsg; r++) dupMsg = this.retMsg_[r] === mString;
+      if (!dupMsg) this.retMsg_.push(mString);
+      const escapedCode = uCode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      let rStr = new RegExp('(^|[./(])(' + escapedCode + ')($|[./)\\-\\d{])');
+      const updatedOrigString = origString.replace(rStr, '$1' + retUnit.csCode_ + '$3');
+      if (updatedOrigString == origString) {
+        // This should not happen, if the processing has been correct.  However, if it does happen, we
+        // still have to change origString to signal that the input unit is invalid.
+        // There is a test present to make sure this message does not appear from the top-level APIs in
+        // ucumLhcUtils.js.
+        // Ideally, this problem would be signalled some other way, but that would be a bigger change.
+        origString += '  (Unable to update the unit expression with a suggested replacement.)';
+      } else {
+        origString = updatedOrigString;
+      }
+    }
+    return [retUnit, origString];
+  } // end _getUnitByName
+
+  /**
+   * Checks whether an otherwise unresolved unit code can be found after adding
+   * square brackets, e.g., degF -> [degF].  If a bracketed unit is found,
+   * origString is modified to include the suggested replacement.
+   *
+   * @param uCode the unit code to check
+   * @param origString the original full string submitted to parseString
+   * @returns an array containing the unit object found, or null, and the possibly
+   *  modified origString
+   */
+  _getUnitAfterAddingBrackets(uCode, origString) {
+    let retUnit = null;
+    const addBrackets = '[' + uCode + ']';
+    const bracketUnit = this.utabs_.getUnitByCode(addBrackets);
+    if (bracketUnit) {
+      retUnit = bracketUnit.clone();
+      const escapedCode = uCode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const leadingUnitBoundary = '(^|[./(])';
+      const trailingUnitBoundary = '($|[./)\\-\\d{])';
+      const rStr = new RegExp(leadingUnitBoundary + '(' + escapedCode + ')' + trailingUnitBoundary);
+      const updatedOrigString = origString.replace(rStr, '$1' + addBrackets + '$3');
+      if (updatedOrigString == origString) {
+        // This should not happen, if the processing has been correct.  However, if it does happen, we
+        // still have to change origString to signal that the input unit is invalid.
+        // There is a test present to make sure this message does not appear from the top-level APIs in
+        // ucumLhcUtils.js.
+        // Ideally, this problem would be signalled some other way, but that would be a bigger change.
+        origString += '  (Unable to update the unit expression with a suggested replacement.)';
+      } else {
+        origString = updatedOrigString;
+      }
+      this.retMsg_.push(`${uCode} is not a valid unit expression, but ` + `${addBrackets} is.\n` + this.vcMsgStart_ + `${addBrackets} (${retUnit.name_})${this.vcMsgEnd_}`);
+    }
+    return [retUnit, origString];
+  } // end _getUnitAfterAddingBrackets
 
   /**
    * This method handles unit creation when an annotation is included
@@ -15163,12 +15214,11 @@ class UnitTablesFactory {
 // Create a singleton instance and (to preserve the existing API) an object that
 // provides that instance via getInstance().
 var unitTablesInstance = new UnitTablesFactory();
-const UnitTables = {
+const UnitTables = exports.UnitTables = {
   getInstance: function () {
     return unitTablesInstance;
   }
 };
-exports.UnitTables = UnitTables;
 
 
 },{"./config.js":59}],72:[function(require,module,exports){
@@ -16036,6 +16086,26 @@ exports.UnitTables = UnitTables;
         }
         return smi(hashed);
     }
+    // Per-process seed for the secondary collision hash. Never exposed nor
+    // serialized, so the public `hash()` stays deterministic. An odd base in
+    // [3, 2^20) keeps `base * h` exact as a double (no `Math.imul`).
+    var COLLISION_HASH_BASE = ((Math.random() * 0x100000) | 1) % 0x100000 || 0x9e37;
+    // Secondary hash to index entries within a `HashCollisionNode`, where every key
+    // shares the same primary `hash()`. Using a different, seeded base scatters
+    // crafted collision families (e.g. "Aa"/"BB", which only collide under base 31)
+    // that an attacker cannot precompute without the seed. It only narrows
+    // candidates — `is()` still decides equality — so non-string keys can safely
+    // fall back to the (here constant) primary hash and a linear scan.
+    function hashCollisionKey(key) {
+        if (typeof key !== 'string') {
+            return hash(key);
+        }
+        var hashed = 0;
+        for (var ii = 0; ii < key.length; ii++) {
+            hashed = (COLLISION_HASH_BASE * hashed + key.charCodeAt(ii)) | 0;
+        }
+        return hashed;
+    }
     function hashSymbol(sym) {
         var hashed = symbolMap[sym];
         if (hashed !== undefined) {
@@ -16461,8 +16531,6 @@ exports.UnitTables = UnitTables;
     }
 
     function reverseFactory(collection, useKeys) {
-      var this$1$1 = this;
-
       var reversedSequence = makeSequence(collection);
       reversedSequence._iter = collection;
       reversedSequence.size = collection.size;
@@ -16482,17 +16550,27 @@ exports.UnitTables = UnitTables;
         var this$1$1 = this;
 
         var i = 0;
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions -- TODO enable eslint here
-        reverse && ensureSize(collection);
+
+        // Reversed keys count down from the sequence's size, which may still be
+        // unknown when wrapping a lazy seq. The reversed sequence is the same
+        // size as `collection`, so use the size `ensureSize` materializes.
+        // size is ignored when not reversed, so it can be set to NaN to avoid TS report.
+        var size = reverse ? ensureSize(collection) : NaN;
+
         return collection.__iterate(
-          function (v, k) { return fn(v, useKeys ? k : reverse ? this$1$1.size - ++i : i++, this$1$1); },
+          function (v, k) { return fn(v, useKeys ? k : reverse ? size - ++i : i++, this$1$1); },
           !reverse
         );
       };
       reversedSequence.__iterator = function (type, reverse) {
         var i = 0;
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions -- TODO enable eslint here
-        reverse && ensureSize(collection);
+
+        // Same as `__iterate` above: reversed keys count down from the
+        // materialized size of `collection` (the reversed sequence's own `size`
+        // may be undefined when wrapping a lazy seq).
+        // size is ignored when not reversed, so it can be set to NaN to avoid TS report.
+        var size = reverse ? ensureSize(collection) : NaN;
+
         var iterator = collection.__iterator(ITERATE_ENTRIES, !reverse);
         return new Iterator(function () {
           var step = iterator.next();
@@ -16502,7 +16580,7 @@ exports.UnitTables = UnitTables;
           var entry = step.value;
           return iteratorValue(
             type,
-            useKeys ? entry[0] : reverse ? this$1$1.size - ++i : i++,
+            useKeys ? entry[0] : reverse ? size - ++i : i++,
             entry[1],
             step
           );
@@ -16528,16 +16606,30 @@ exports.UnitTables = UnitTables;
       filterSequence.__iterateUncached = function (fn, reverse) {
         var this$1$1 = this;
 
+        // Indexed keys are renumbered from 0, so iterating in reverse has to count
+        // down from the filtered size, which is unknown until the filter has run.
+        // size is ignored otherwise, so it can be set to NaN to avoid TS report.
+        var size = reverse && !useKeys ? ensureSize(this) : NaN;
         var iterations = 0;
         collection.__iterate(function (v, k, c) {
           if (predicate.call(context, v, k, c)) {
             iterations++;
-            return fn(v, useKeys ? k : iterations - 1, this$1$1);
+            var index;
+            if (useKeys) {
+              index = k;
+            } else if (reverse) {
+              index = size - iterations;
+            } else {
+              index = iterations - 1;
+            }
+            return fn(v, index, this$1$1);
           }
         }, reverse);
         return iterations;
       };
       filterSequence.__iteratorUncached = function (type, reverse) {
+        // Same as `__iterateUncached` above.
+        var size = reverse && !useKeys ? ensureSize(this) : NaN;
         var iterator = collection.__iterator(ITERATE_ENTRIES, reverse);
         var iterations = 0;
         return new Iterator(function () {
@@ -16550,7 +16642,15 @@ exports.UnitTables = UnitTables;
             var key = entry[0];
             var value = entry[1];
             if (predicate.call(context, value, key, collection)) {
-              return iteratorValue(type, useKeys ? key : iterations++, value, step);
+              var index = (void 0);
+              if (useKeys) {
+                index = key;
+              } else if (reverse) {
+                index = size - ++iterations;
+              } else {
+                index = iterations++;
+              }
+              return iteratorValue(type, index, value, step);
             }
           }
         });
@@ -16601,7 +16701,8 @@ exports.UnitTables = UnitTables;
       // begin or end can not be resolved if they were provided as negative numbers and
       // this collection's size is unknown. In that case, cache first so there is
       // a known size and these do not resolve to NaN.
-      if (typeof originalSize === 'undefined' && (begin < 0 || end < 0)) {
+      // isNeg also accounts for -0, which `takeLast(0)` passes as begin.
+      if (typeof originalSize === 'undefined' && (isNeg(begin) || isNeg(end))) {
         return sliceFactory(collection.toSeq().cacheResult(), begin, end, useKeys);
       }
 
@@ -16767,13 +16868,7 @@ exports.UnitTables = UnitTables;
           do {
             step = iterator.next();
             if (step.done) {
-              if (useKeys || type === ITERATE_VALUES) {
-                return step;
-              }
-              if (type === ITERATE_KEYS) {
-                return iteratorValue(type, iterations++, undefined, step);
-              }
-              return iteratorValue(type, iterations++, step.value[1], step);
+              return step;
             }
             var entry = step.value;
             k = entry[0];
@@ -16781,7 +16876,7 @@ exports.UnitTables = UnitTables;
             // eslint-disable-next-line @typescript-eslint/no-unused-expressions -- TODO enable eslint here
             skipping && (skipping = predicate.call(context, v, k, this$1$1));
           } while (skipping);
-          return type === ITERATE_ENTRIES ? step : iteratorValue(type, k, v, step);
+          return iteratorValue(type, useKeys ? k : iterations++, v, step);
         });
       };
       return skipSequence;
@@ -16992,15 +17087,21 @@ exports.UnitTables = UnitTables;
       interposedSequence.__iterateUncached = function (fn, reverse) {
         var this$1$1 = this;
 
+        // Keys are indices into the interposed sequence, so iterating in reverse
+        // has to count down from its size, which may be unknown until it has run.
+        var size = reverse ? ensureSize(this) : NaN;
         var iterations = 0;
+        var nextKey = function () { return (reverse ? size - ++iterations : iterations++); };
         collection.__iterate(
-          function (v) { return (!iterations || fn(separator, iterations++, this$1$1) !== false) &&
-            fn(v, iterations++, this$1$1) !== false; },
+          function (v) { return (!iterations || fn(separator, nextKey(), this$1$1) !== false) &&
+            fn(v, nextKey(), this$1$1) !== false; },
           reverse
         );
         return iterations;
       };
       interposedSequence.__iteratorUncached = function (type, reverse) {
+        // Same as `__iterateUncached` above.
+        var size = reverse ? ensureSize(this) : NaN;
         var iterator = collection.__iterator(ITERATE_VALUES, reverse);
         var iterations = 0;
         var step;
@@ -17011,9 +17112,10 @@ exports.UnitTables = UnitTables;
               return step;
             }
           }
-          return iterations % 2
-            ? iteratorValue(type, iterations++, separator)
-            : iteratorValue(type, iterations++, step.value, step);
+          var key = reverse ? size - 1 - iterations : iterations;
+          return iterations++ % 2
+            ? iteratorValue(type, key, separator)
+            : iteratorValue(type, key, step.value, step);
         });
       };
       return interposedSequence;
@@ -17078,7 +17180,7 @@ exports.UnitTables = UnitTables;
       zipSequence.size = zipAll ? sizes.max() : sizes.min();
       // Note: this a generic base implementation of __iterate in terms of
       // __iterator which may be more generically useful in the future.
-      zipSequence.__iterate = function (fn, reverse) {
+      zipSequence.__iterateUncached = function (fn, reverse) {
         /* generic:
         var iterator = this.__iterator(ITERATE_ENTRIES, reverse);
         var step;
@@ -17968,20 +18070,79 @@ exports.UnitTables = UnitTables;
       return new HashArrayMapNode(ownerID, newCount, newNodes);
     };
 
+    /**
+     * Trie leaf gathering entries whose keys all share the same 32-bit `hash()`.
+     * The trie routes by hash, so colliding keys cannot be separated and land here
+     * in a flat `entries` array, disambiguated by `is()`.
+     *
+     * To guard against hash-flooding DoS (CWE-407), large buckets build a secondary
+     * index keyed by a per-process seeded hash (`hashCollisionKey`). `is()` still
+     * decides equality, so the index can only ever narrow candidates, never lose a key.
+     */
     var HashCollisionNode = function HashCollisionNode(ownerID, keyHash, entries) {
       this.ownerID = ownerID;
       this.keyHash = keyHash;
       this.entries = entries;
+      // Lazy `{ [secondaryHash]: number[] }`, built only past
+      // MIN_HASH_COLLISION_INDEX_SIZE so small buckets keep their linear path.
+      this._index = undefined;
+    };
+
+    // Returns the position of `key` in `this.entries`, or -1. Uses the secondary
+    // index when present; builds it only when `buildIndex` is true (reads and
+    // transient inserts, where the node is reused so the O(n) build amortizes).
+    // Persistent inserts already pay an O(n) copy, so a throwaway index is skipped.
+    HashCollisionNode.prototype._positionOf = function _positionOf (key, buildIndex) {
+      var entries = this.entries;
+      var index = this._index;
+      if (
+        index === undefined &&
+        buildIndex &&
+        entries.length >= MIN_HASH_COLLISION_INDEX_SIZE
+      ) {
+        index = this._buildIndex();
+      }
+      if (index !== undefined) {
+        var positions = index[hashCollisionKey(key)];
+        if (positions !== undefined) {
+          for (var jj = 0; jj < positions.length; jj++) {
+            var ii = positions[jj];
+            if (is(key, entries[ii][0])) {
+              return ii;
+            }
+          }
+        }
+        return -1;
+      }
+      for (var ii$1 = 0, len = entries.length; ii$1 < len; ii$1++) {
+        if (is(key, entries[ii$1][0])) {
+          return ii$1;
+        }
+      }
+      return -1;
+    };
+
+    // Builds and memoizes the secondary index. A plain object, not `Map` — which
+    // in this module resolves to the *Immutable* Map, not the native one.
+    HashCollisionNode.prototype._buildIndex = function _buildIndex () {
+      var index = Object.create(null);
+      var entries = this.entries;
+      for (var ii = 0, len = entries.length; ii < len; ii++) {
+        var secondaryHash = hashCollisionKey(entries[ii][0]);
+        var positions = index[secondaryHash];
+        if (positions !== undefined) {
+          positions.push(ii);
+        } else {
+          index[secondaryHash] = [ii];
+        }
+      }
+      this._index = index;
+      return index;
     };
 
     HashCollisionNode.prototype.get = function get (shift, keyHash, key, notSetValue) {
-      var entries = this.entries;
-      for (var ii = 0, len = entries.length; ii < len; ii++) {
-        if (is(key, entries[ii][0])) {
-          return entries[ii][1];
-        }
-      }
-      return notSetValue;
+      var idx = this._positionOf(key, true);
+      return idx === -1 ? notSetValue : this.entries[idx][1];
     };
 
     HashCollisionNode.prototype.update = function update (ownerID, shift, keyHash, key, value, didChangeSize, didAlter) {
@@ -18001,14 +18162,11 @@ exports.UnitTables = UnitTables;
       }
 
       var entries = this.entries;
-      var idx = 0;
       var len = entries.length;
-      for (; idx < len; idx++) {
-        if (is(key, entries[idx][0])) {
-          break;
-        }
-      }
-      var exists = idx < len;
+      var isEditable = ownerID && ownerID === this.ownerID;
+      var foundIdx = this._positionOf(key, isEditable);
+      var idx = foundIdx === -1 ? len : foundIdx;
+      var exists = foundIdx !== -1;
 
       if (exists ? entries[idx][1] === value : removed) {
         return this;
@@ -18022,7 +18180,6 @@ exports.UnitTables = UnitTables;
         return new ValueNode(ownerID, this.keyHash, entries[idx ^ 1]);
       }
 
-      var isEditable = ownerID && ownerID === this.ownerID;
       var newEntries = isEditable ? entries : arrCopy(entries);
 
       if (exists) {
@@ -18031,11 +18188,27 @@ exports.UnitTables = UnitTables;
           idx === len - 1
             ? newEntries.pop()
             : (newEntries[idx] = newEntries.pop());
+          // The swap-pop reshuffles positions; drop the stale index (rebuilt lazily).
+          if (isEditable) {
+            this._index = undefined;
+          }
         } else {
+          // Same key, same position: the index stays valid.
           newEntries[idx] = [key, value];
         }
       } else {
         newEntries.push([key, value]);
+        // Keep the index in sync on the transient insert path. Persistent inserts
+        // return a fresh node below whose index rebuilds lazily, so skip them.
+        if (isEditable && this._index !== undefined) {
+          var secondaryHash = hashCollisionKey(key);
+          var positions = this._index[secondaryHash];
+          if (positions !== undefined) {
+            positions.push(len);
+          } else {
+            this._index[secondaryHash] = [len];
+          }
+        }
       }
 
       if (isEditable) {
@@ -18369,6 +18542,12 @@ exports.UnitTables = UnitTables;
     var MAX_BITMAP_INDEXED_SIZE = SIZE / 2;
     var MIN_HASH_ARRAY_MAP_SIZE = SIZE / 4;
 
+    // Above this many colliding entries, a `HashCollisionNode` builds a seeded
+    // secondary index instead of scanning linearly. Kept small so the rare,
+    // naturally-occurring collision buckets stay overhead-free, while adversarial
+    // hash-flooding (thousands of keys sharing one hash) degrades gracefully.
+    var MIN_HASH_COLLISION_INDEX_SIZE = 16;
+
     function coerceKeyPath(keyPath) {
         if (isArrayLike(keyPath) && typeof keyPath !== 'string') {
             return keyPath;
@@ -18449,7 +18628,7 @@ exports.UnitTables = UnitTables;
     }
 
     function set(collection, key, value) {
-        if (typeof key === 'string' && isProtoKey(key)) {
+        if (isProtoKey(key)) {
             return collection;
         }
         if (!isDataStructure(collection)) {
@@ -18557,7 +18736,7 @@ exports.UnitTables = UnitTables;
         assertNotInfinite(size);
         if (size > 0 && size < SIZE) {
           // eslint-disable-next-line no-constructor-return
-          return makeList(0, size, SHIFT, null, new VNode(iter.toArray()));
+          return makeList(0, size, SHIFT, undefined, new VNode(iter.toArray()));
         }
         // eslint-disable-next-line no-constructor-return
         return empty.withMutations(function (list) {
@@ -18800,6 +18979,13 @@ exports.UnitTables = UnitTables;
       return obj.asImmutable();
     };
 
+    /**
+     * A node in the List's 32-wide trie. At inner levels `array` holds child
+     * `VNode`s; at the leaf level it holds the List's values. Missing slots are
+     * `undefined` array holes.
+     *
+     * @template T
+     */
     var VNode = function VNode(array, ownerID) {
       this.array = array;
       this.ownerID = ownerID;
@@ -18936,6 +19122,16 @@ exports.UnitTables = UnitTables;
       }
     }
 
+    /**
+     * @param {number} origin
+     * @param {number} capacity
+     * @param {number} level
+     * @param {VNode | undefined} [root] The trie root, or `undefined` when every
+     *   in-range value lives in the tail (or is a virtual `undefined`).
+     * @param {VNode | undefined} [tail]
+     * @param {OwnerID} [ownerID]
+     * @param {number} [hash]
+     */
     function makeList(origin, capacity, level, root, tail, ownerID, hash) {
       var list = Object.create(ListPrototype);
       list.size = capacity - origin;
@@ -19053,6 +19249,14 @@ exports.UnitTables = UnitTables;
       return new VNode(node ? node.array.slice() : [], ownerID);
     }
 
+    /**
+     * Returns the leaf `VNode` holding `rawIndex`, or `undefined` when no node is
+     * allocated for it (an all-`undefined` region).
+     *
+     * @param {List} list
+     * @param {number} rawIndex
+     * @returns {VNode | undefined}
+     */
     function listNodeFor(list, rawIndex) {
       if (rawIndex >= getTailOffset(list._capacity)) {
         return list._tail;
@@ -19068,7 +19272,39 @@ exports.UnitTables = UnitTables;
       }
     }
 
+    /**
+     * Validates requested bounds before int32 coercion in setListBounds().
+     * Throws when origin/capacity would exceed the trie's safe range.
+     */
+    function validateListBoundsRequest(list, begin, end) {
+      var requestedOrigin = list._origin + (begin === undefined ? 0 : begin);
+      var requestedCapacity =
+        end === undefined
+          ? list._capacity
+          : end < 0
+            ? list._capacity + end
+            : list._origin + end;
+
+      // Keep origin/capacity within the trie's safe signed 32-bit range.
+      if (
+        (Number.isFinite(requestedCapacity) && requestedCapacity > MAX_LIST_SIZE) ||
+        (Number.isFinite(requestedOrigin) && requestedOrigin < -MAX_LIST_SIZE) ||
+        (Number.isFinite(requestedCapacity) &&
+          Number.isFinite(requestedOrigin) &&
+          requestedCapacity - requestedOrigin > MAX_LIST_SIZE)
+      ) {
+        throw new RangeError(
+          'Invalid List size: a List cannot hold more than ' +
+            MAX_LIST_SIZE +
+            ' (2 ** 30) values.'
+        );
+      }
+    }
+
     function setListBounds(list, begin, end) {
+      // Validate full-precision bounds before int32 coercion.
+      validateListBoundsRequest(list, begin, end);
+
       // Sanitize begin & end using this shorthand for ToInt32(argument)
       // http://www.ecma-international.org/ecma-262/6.0/#sec-toint32
       if (begin !== undefined) {
@@ -19107,7 +19343,8 @@ exports.UnitTables = UnitTables;
           owner
         );
         newLevel += SHIFT;
-        offsetShift += 1 << newLevel;
+        // Shift origin into non-negative space as trie height grows.
+        offsetShift += levelCapacity(newLevel);
       }
       if (offsetShift) {
         newOrigin += offsetShift;
@@ -19120,7 +19357,7 @@ exports.UnitTables = UnitTables;
       var newTailOffset = getTailOffset(newCapacity);
 
       // New size might need creating a higher root.
-      while (newTailOffset >= 1 << (newLevel + SHIFT)) {
+      while (newTailOffset >= levelCapacity(newLevel + SHIFT)) {
         newRoot = new VNode(
           newRoot && newRoot.array.length ? [newRoot] : [],
           owner
@@ -19163,7 +19400,7 @@ exports.UnitTables = UnitTables;
         newOrigin -= newTailOffset;
         newCapacity -= newTailOffset;
         newLevel = SHIFT;
-        newRoot = null;
+        newRoot = undefined;
         newTail = newTail && newTail.removeBefore(owner, 0, newOrigin);
 
         // Otherwise, if the root has been trimmed, garbage collect.
@@ -19216,6 +19453,19 @@ exports.UnitTables = UnitTables;
 
     function getTailOffset(size) {
       return size < SIZE ? 0 : ((size - 1) >>> SHIFT) << SHIFT;
+    }
+
+    // The largest number of values a List can hold. Above this the 32-bit trie math
+    // in setListBounds() stays in the safe signed 32-bit range.
+    var MAX_LIST_SIZE = Math.pow( 2, 30 ); // 1073741824
+
+    /**
+     * Computes 2 ** exp for the trie level-raising loops in setListBounds().
+     * Use the cheap bitwise operator shift whenever possible, otherwise fall back to exponentiation.
+     * This is necessary because bitwise operators in JavaScript only work on 32-bit signed integers, so for exp >= 31, we need to use exponentiation to avoid overflow.
+     */
+    function levelCapacity(exp) {
+      return exp < 31 ? 1 << exp : Math.pow( 2, exp );
     }
 
     /**
@@ -19633,6 +19883,9 @@ exports.UnitTables = UnitTables;
                 reduction = v;
             }
             else {
+                // `reduction` has already been seeded here (either with the provided
+                // initial value or with the first iterated value), so it is never the
+                // `undefined` placeholder — only a `V` or a `R`.
                 reduction = reducer.call(context, reduction, v, k, c);
             }
         }, reverse);
@@ -20817,11 +21070,12 @@ exports.UnitTables = UnitTables;
 
       has: function has(index) {
         index = wrapIndex(this, index);
+
         return (
           index >= 0 &&
           (this.size !== undefined
             ? this.size === Infinity || index < this.size
-            : this.indexOf(index) !== -1)
+            : this.find(function (_, key) { return key === index; }, undefined, NOT_SET) !== NOT_SET)
         );
       },
 
@@ -20840,7 +21094,10 @@ exports.UnitTables = UnitTables;
       },
 
       keySeq: function keySeq() {
-        return Range(0, this.size);
+        // Indexed collections of unknown size cannot build Range(0, undefined).
+        return this.size === undefined
+          ? this.toSeq().map(keyMapper).toIndexedSeq()
+          : Range(0, this.size);
       },
 
       last: function last(notSetValue) {
@@ -21282,15 +21539,15 @@ exports.UnitTables = UnitTables;
       };
 
       Repeat.prototype.indexOf = function indexOf (searchValue) {
-        if (is(this._value, searchValue)) {
+        if (this.size !== 0 && is(this._value, searchValue)) {
           return 0;
         }
         return -1;
       };
 
       Repeat.prototype.lastIndexOf = function lastIndexOf (searchValue) {
-        if (is(this._value, searchValue)) {
-          return this.size;
+        if (this.size !== 0 && is(this._value, searchValue)) {
+          return this.size - 1;
         }
         return -1;
       };
@@ -21371,7 +21628,7 @@ exports.UnitTables = UnitTables;
       return isIndexed(v) ? v.toList() : isKeyed(v) ? v.toMap() : v.toSet();
     }
 
-    var version = "5.1.5";
+    var version = "5.2.1";
 
     /* eslint-disable import/order */
 
