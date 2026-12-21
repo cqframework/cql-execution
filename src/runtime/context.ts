@@ -1,7 +1,7 @@
 import * as dt from '../datatypes/datatypes';
 import { Exception } from '../datatypes/exception';
 import { Library } from '../elm/library';
-import { PatientObject, RetrieveDetails, TerminologyProvider } from '../types';
+import { InstanceCreator, PatientObject, RetrieveDetails, TerminologyProvider } from '../types';
 import { Parameter } from '../types/runtime.types';
 import {
   ELM_ANY_TYPE,
@@ -14,10 +14,15 @@ import {
   ELM_DATE_TYPE,
   ELM_QUANTITY_TYPE,
   ELM_RATIO_TYPE,
-  ELM_TIME_TYPE
+  ELM_TIME_TYPE,
+  ELM_CODE_TYPE,
+  ELM_CODESYSTEM_TYPE,
+  ELM_VALUESET_TYPE,
+  ELM_VOCABULARY_TYPE
 } from '../util/elmTypes';
 import { typeIsArray } from '../util/util';
 import { MessageListener, NullMessageListener } from './messageListeners';
+import { SYSTEM_INSTANCE_CREATOR } from './systemInstanceCreator';
 
 function isTimeValue(val: any): boolean {
   return typeof val.isTime === 'function' && val.isTime() === true;
@@ -28,6 +33,7 @@ export class Context {
   parent: any;
   executionDateTime?: dt.DateTime;
   messageListener?: MessageListener;
+  instanceCreators?: InstanceCreator[];
 
   // Private Constructor args
   private _codeService?: TerminologyProvider;
@@ -44,7 +50,8 @@ export class Context {
     _codeService?: TerminologyProvider,
     _parameters?: Parameter,
     executionDateTime?: dt.DateTime,
-    messageListener?: MessageListener
+    messageListener?: MessageListener,
+    instanceCreators?: InstanceCreator[]
   ) {
     this.parent = parent;
     this._codeService = _codeService;
@@ -57,6 +64,7 @@ export class Context {
     this._parameters = _parameters || {};
     this.executionDateTime = executionDateTime;
     this.messageListener = messageListener;
+    this.instanceCreators = instanceCreators;
   }
 
   get parameters(): any {
@@ -154,6 +162,24 @@ export class Context {
     } else {
       return new NullMessageListener();
     }
+  }
+
+  getInstanceCreators(): InstanceCreator[] {
+    const instanceCreators = new Set<InstanceCreator>();
+    // Ensure the SystemInstanceCreator is always first. Note that Set does preserve insertion order
+    instanceCreators.add(SYSTEM_INSTANCE_CREATOR);
+
+    // Then add our own defined instance creators
+    if (this.instanceCreators != null) {
+      this.instanceCreators.forEach(ic => instanceCreators.add(ic));
+    }
+
+    // But add our parent's as well, to fall back to just in case
+    if (this.parent instanceof Context) {
+      this.parent.getInstanceCreators().forEach(ic => instanceCreators.add(ic));
+    }
+
+    return Array.from(instanceCreators);
   }
 
   getValueSet(name: string, library: any) {
@@ -354,7 +380,7 @@ export class Context {
         return typeof val === 'string';
       case ELM_CONCEPT_TYPE:
         return val.isConcept === true;
-      case '{urn:hl7-org:elm-types:r1}Code':
+      case ELM_CODE_TYPE:
         return val.isCode === true;
       case ELM_DATETIME_TYPE:
         // A Time is represented as a DateTime on 0000-01-01, but it isn't a DateTime
@@ -367,6 +393,12 @@ export class Context {
         return val.isRatio === true;
       case ELM_TIME_TYPE:
         return isTimeValue(val);
+      case ELM_CODESYSTEM_TYPE:
+        return val.isCodeSystem === true;
+      case ELM_VALUESET_TYPE:
+        return val.isValueSet === true;
+      case ELM_VOCABULARY_TYPE:
+        return val.isCodeSystem === true || val.isValueSet === true;
       default:
         // Use the data model's implementation of _is, if it is available
         if (typeof val._is === 'function') {
@@ -381,12 +413,6 @@ export class Context {
           return false;
         }
         // Otherwise just default to true to match legacy behavior.
-        //
-        // NOTE: This is also where arbitrary tuples land because they will not have
-        // an "is" function and we don't encode the type information into the runtime
-        // objects so we can't easily determine their type. We can't reject them,
-        // else things like `Encounter{ id: "1" } is Encounter` would return false.
-        // So for now we allow false positives in order to avoid false negatives.
         return true;
     }
   }
@@ -447,6 +473,27 @@ export class Context {
       (val.high == null || this.matchesInstanceType(val.high, pointType))
     );
   }
+
+  createInstance(classType: string, obj: any) {
+    for (const creator of this.getInstanceCreators()) {
+      if (creator.canCreate(classType)) {
+        const instance = creator.createInstance(classType, obj);
+        if (instance != null) {
+          return instance;
+        }
+      }
+    }
+
+    // None of the InstanceCreators know how to instantiate this as anything better, so return the plain object.
+    // Tag it with an _is method that lets us identify what it is.
+    // TODO / KNOWN LIMITATION: we have no way of knowing what the full type hierarchy of this type is here,
+    // so `Is` expressions with a supertype will incorrectly return false.
+    // `defineProperty` means it will still be callable but won’t appear in enumeration or object spread.
+    Object.defineProperty(obj, '_is', {
+      value: (spec: any) => spec.name === classType || spec.name === ELM_ANY_TYPE
+    });
+    return obj;
+  }
 }
 
 export class PatientContext extends Context {
@@ -456,9 +503,10 @@ export class PatientContext extends Context {
     codeService?: TerminologyProvider,
     parameters?: Parameter,
     executionDateTime: dt.DateTime = dt.DateTime.fromJSDate(new Date()),
-    messageListener: MessageListener = new NullMessageListener()
+    messageListener: MessageListener = new NullMessageListener(),
+    instanceCreators?: InstanceCreator[]
   ) {
-    super(library, codeService, parameters, executionDateTime, messageListener);
+    super(library, codeService, parameters, executionDateTime, messageListener, instanceCreators);
   }
 
   rootContext() {
@@ -473,7 +521,8 @@ export class PatientContext extends Context {
         this.codeService,
         this.parameters,
         this.executionDateTime,
-        this.messageListener
+        this.messageListener,
+        this.getInstanceCreators()
       );
     }
     return this.library_context[library];
@@ -487,7 +536,8 @@ export class PatientContext extends Context {
         this.codeService,
         this.parameters,
         this.executionDateTime,
-        this.messageListener
+        this.messageListener,
+        this.getInstanceCreators()
       );
     }
     return this.localId_context[localId];
@@ -505,9 +555,10 @@ export class UnfilteredContext extends Context {
     codeService?: TerminologyProvider,
     parameters?: Parameter,
     executionDateTime: dt.DateTime = dt.DateTime.fromJSDate(new Date()),
-    messageListener: MessageListener = new NullMessageListener()
+    messageListener: MessageListener = new NullMessageListener(),
+    instanceCreators?: InstanceCreator[]
   ) {
-    super(library, codeService, parameters, executionDateTime, messageListener);
+    super(library, codeService, parameters, executionDateTime, messageListener, instanceCreators);
   }
 
   rootContext() {

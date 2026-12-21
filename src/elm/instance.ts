@@ -1,6 +1,4 @@
 import { Expression } from './expression';
-import { Quantity } from '../datatypes/quantity';
-import { Code, Concept } from '../datatypes/datatypes';
 import { Context } from '../runtime/context';
 import { build } from './builder';
 
@@ -32,15 +30,6 @@ export class Instance extends Expression {
     for (const el of this.element) {
       obj[el.name] = await el.exec(ctx);
     }
-    switch (this.classType) {
-      case '{urn:hl7-org:elm-types:r1}Quantity':
-        return new Quantity(obj.value, obj.unit);
-      case '{urn:hl7-org:elm-types:r1}Code':
-        return new Code(obj.code, obj.system, obj.version, obj.display);
-      case '{urn:hl7-org:elm-types:r1}Concept':
-        return new Concept(obj.codes, obj.display);
-      default:
-        return obj;
-    }
+    return ctx.createInstance(this.classType, obj);
   }
 }

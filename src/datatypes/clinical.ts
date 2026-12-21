@@ -55,6 +55,23 @@ export class CodeSystem extends Vocabulary {
   ) {
     super(id, version, name);
   }
+
+  get isCodeSystem() {
+    return true;
+  }
+
+  equivalent(other: any) {
+    if (!other?.isCodeSystem) {
+      return false;
+    }
+    // Enhanced terminology support could enable more advanced comparisons here,
+    // for example, if a missing version and an explicit one both refer to "the latest version".
+    // Note that name is intentionally excluded from this check, ref: https://cql.hl7.org/09-b-cqlreference.html#codesystem
+    // "The name element is provided to support additional run-time information for Vocabulary types,
+    //  it is not intended to participate in the identification or resolution of a terminology reference;
+    //  only to provide additional user-friendly information at run-time for users."
+    return this.id === other.id && this.version === other.version;
+  }
 }
 
 export class CQLValueSet extends Vocabulary {
