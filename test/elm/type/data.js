@@ -31,6 +31,8 @@ define TimeIsTime: (@T10:00 as Any) is Time
 define TimeIsDateTime: (@T10:00 as Any) is DateTime
 define DateTimeIsDateTime: (@2012-01-01T10:00 as Any) is DateTime
 define DateTimeIsTime: (@2012-01-01T10:00 as Any) is Time
+define QuantityIsQuantity: Quantity { value: 5, unit: '1' } is Quantity
+define QuantityIsString: Quantity { value: 5, unit: '1' } is String
 */
 
 module.exports['IsSystemType'] = {
@@ -45,7 +47,7 @@ module.exports['IsSystemType'] = {
       "type" : "Annotation",
       "t" : [ ],
       "s" : {
-        "r" : "372",
+        "r" : "398",
         "s" : [ {
           "value" : [ "", "library TestSnippet version '1'" ]
         } ]
@@ -1631,6 +1633,210 @@ module.exports['IsSystemType'] = {
             "localId" : "382",
             "resultTypeName" : "{urn:hl7-org:elm-types:r1}Time",
             "name" : "{urn:hl7-org:elm-types:r1}Time",
+            "annotation" : [ ]
+          }
+        }
+      }, {
+        "localId" : "385",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "QuantityIsQuantity",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "385",
+            "s" : [ {
+              "value" : [ "", "define ", "QuantityIsQuantity", ": " ]
+            }, {
+              "r" : "386",
+              "s" : [ {
+                "r" : "387",
+                "s" : [ {
+                  "value" : [ "Quantity", " { " ]
+                }, {
+                  "s" : [ {
+                    "r" : "389",
+                    "value" : [ "value", ": ", "5" ]
+                  } ]
+                }, {
+                  "value" : [ ", " ]
+                }, {
+                  "s" : [ {
+                    "value" : [ "unit", ": " ]
+                  }, {
+                    "r" : "393",
+                    "s" : [ {
+                      "value" : [ "'1'" ]
+                    } ]
+                  } ]
+                }, {
+                  "value" : [ " }" ]
+                } ]
+              }, {
+                "value" : [ " is " ]
+              }, {
+                "r" : "395",
+                "s" : [ {
+                  "value" : [ "Quantity" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Is",
+          "localId" : "386",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ ],
+          "operand" : {
+            "type" : "Instance",
+            "localId" : "387",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "classType" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ],
+            "element" : [ {
+              "name" : "value",
+              "value" : {
+                "type" : "ToDecimal",
+                "localId" : "391",
+                "annotation" : [ ],
+                "signature" : [ {
+                  "type" : "NamedTypeSpecifier",
+                  "localId" : "392",
+                  "name" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "annotation" : [ ]
+                } ],
+                "operand" : {
+                  "type" : "Literal",
+                  "localId" : "389",
+                  "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "value" : "5",
+                  "annotation" : [ ]
+                }
+              }
+            }, {
+              "name" : "unit",
+              "value" : {
+                "type" : "Literal",
+                "localId" : "393",
+                "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+                "valueType" : "{urn:hl7-org:elm-types:r1}String",
+                "value" : "1",
+                "annotation" : [ ]
+              }
+            } ]
+          },
+          "isTypeSpecifier" : {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "395",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          }
+        }
+      }, {
+        "localId" : "398",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "QuantityIsString",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "398",
+            "s" : [ {
+              "value" : [ "", "define ", "QuantityIsString", ": " ]
+            }, {
+              "r" : "399",
+              "s" : [ {
+                "r" : "400",
+                "s" : [ {
+                  "value" : [ "Quantity", " { " ]
+                }, {
+                  "s" : [ {
+                    "r" : "402",
+                    "value" : [ "value", ": ", "5" ]
+                  } ]
+                }, {
+                  "value" : [ ", " ]
+                }, {
+                  "s" : [ {
+                    "value" : [ "unit", ": " ]
+                  }, {
+                    "r" : "406",
+                    "s" : [ {
+                      "value" : [ "'1'" ]
+                    } ]
+                  } ]
+                }, {
+                  "value" : [ " }" ]
+                } ]
+              }, {
+                "value" : [ " is " ]
+              }, {
+                "r" : "408",
+                "s" : [ {
+                  "value" : [ "String" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Is",
+          "localId" : "399",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ ],
+          "operand" : {
+            "type" : "Instance",
+            "localId" : "400",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "classType" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ],
+            "element" : [ {
+              "name" : "value",
+              "value" : {
+                "type" : "ToDecimal",
+                "localId" : "404",
+                "annotation" : [ ],
+                "signature" : [ {
+                  "type" : "NamedTypeSpecifier",
+                  "localId" : "405",
+                  "name" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "annotation" : [ ]
+                } ],
+                "operand" : {
+                  "type" : "Literal",
+                  "localId" : "402",
+                  "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "value" : "5",
+                  "annotation" : [ ]
+                }
+              }
+            }, {
+              "name" : "unit",
+              "value" : {
+                "type" : "Literal",
+                "localId" : "406",
+                "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+                "valueType" : "{urn:hl7-org:elm-types:r1}String",
+                "value" : "1",
+                "annotation" : [ ]
+              }
+            } ]
+          },
+          "isTypeSpecifier" : {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "408",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+            "name" : "{urn:hl7-org:elm-types:r1}String",
             "annotation" : [ ]
           }
         }
@@ -3984,10 +4190,15 @@ context Patient
 define Base64BinaryIsBase64Binary: FHIR.base64Binary { value: 'SGVsbG8=' } is FHIR.base64Binary
 define Base64BinaryIsAny: FHIR.base64Binary { value: 'SGVsbG8=' } is System.Any
 define Base64BinaryIsCondition: FHIR.base64Binary { value: 'SGVsbG8=' } is FHIR.Condition
+define Base64BinaryIsSystemQuantity: FHIR.base64Binary { value: 'SGVsbG8=' } is System.Quantity
 define ConditionIsCondition: FHIR.Condition { id: FHIR.id { value: '123' } } is FHIR.Condition
 define ConditionIsDomainResource: FHIR.Condition { id: FHIR.id { value: '123' } } is FHIR.DomainResource
 define ConditionIsAny: FHIR.Condition { id: FHIR.id { value: '123' } } is System.Any
 define ConditionIsEncounter: FHIR.Condition { id: FHIR.id { value: '123' } } is FHIR.Encounter
+define ConditionIsSystemQuantity: FHIR.Condition { id: FHIR.id { value: '123' } } is System.Quantity
+define SystemQuantityIsSystemQuantity: System.Quantity{ value: 5, unit: '1'} is System.Quantity
+define SystemQuantityIsFHIRQuantity: System.Quantity{ value: 5, unit: '1'} is FHIR.Quantity
+define SystemQuantityIsCondition: System.Quantity{ value: 5, unit: '1'} is FHIR.Condition
 */
 
 module.exports['IsConstructedFHIRType'] = {
@@ -4002,7 +4213,7 @@ module.exports['IsConstructedFHIRType'] = {
       "type" : "Annotation",
       "t" : [ ],
       "s" : {
-        "r" : "274",
+        "r" : "331",
         "s" : [ {
           "value" : [ "", "library TestSnippet version '1'" ]
         } ]
@@ -4300,7 +4511,7 @@ module.exports['IsConstructedFHIRType'] = {
       }, {
         "localId" : "241",
         "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
-        "name" : "ConditionIsCondition",
+        "name" : "Base64BinaryIsSystemQuantity",
         "context" : "Patient",
         "accessLevel" : "Public",
         "annotation" : [ {
@@ -4309,31 +4520,20 @@ module.exports['IsConstructedFHIRType'] = {
           "s" : {
             "r" : "241",
             "s" : [ {
-              "value" : [ "", "define ", "ConditionIsCondition", ": " ]
+              "value" : [ "", "define ", "Base64BinaryIsSystemQuantity", ": " ]
             }, {
               "r" : "242",
               "s" : [ {
                 "r" : "243",
                 "s" : [ {
-                  "value" : [ "FHIR", ".", "Condition", " { " ]
+                  "value" : [ "FHIR", ".", "base64Binary", " { " ]
                 }, {
                   "s" : [ {
-                    "value" : [ "id", ": " ]
+                    "value" : [ "value", ": " ]
                   }, {
                     "r" : "245",
                     "s" : [ {
-                      "value" : [ "FHIR", ".", "id", " { " ]
-                    }, {
-                      "s" : [ {
-                        "value" : [ "value", ": " ]
-                      }, {
-                        "r" : "247",
-                        "s" : [ {
-                          "value" : [ "'123'" ]
-                        } ]
-                      } ]
-                    }, {
-                      "value" : [ " }" ]
+                      "value" : [ "'SGVsbG8='" ]
                     } ]
                   } ]
                 }, {
@@ -4342,9 +4542,9 @@ module.exports['IsConstructedFHIRType'] = {
               }, {
                 "value" : [ " is " ]
               }, {
-                "r" : "249",
+                "r" : "247",
                 "s" : [ {
-                  "value" : [ "FHIR", ".", "Condition" ]
+                  "value" : [ "System", ".", "Quantity" ]
                 } ]
               } ]
             } ]
@@ -4359,70 +4559,60 @@ module.exports['IsConstructedFHIRType'] = {
           "operand" : {
             "type" : "Instance",
             "localId" : "243",
-            "resultTypeName" : "{http://hl7.org/fhir}Condition",
-            "classType" : "{http://hl7.org/fhir}Condition",
+            "resultTypeName" : "{http://hl7.org/fhir}base64Binary",
+            "classType" : "{http://hl7.org/fhir}base64Binary",
             "annotation" : [ ],
             "element" : [ {
-              "name" : "id",
+              "name" : "value",
               "value" : {
-                "type" : "Instance",
+                "type" : "Literal",
                 "localId" : "245",
-                "resultTypeName" : "{http://hl7.org/fhir}id",
-                "classType" : "{http://hl7.org/fhir}id",
-                "annotation" : [ ],
-                "element" : [ {
-                  "name" : "value",
-                  "value" : {
-                    "type" : "Literal",
-                    "localId" : "247",
-                    "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
-                    "valueType" : "{urn:hl7-org:elm-types:r1}String",
-                    "value" : "123",
-                    "annotation" : [ ]
-                  }
-                } ]
+                "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+                "valueType" : "{urn:hl7-org:elm-types:r1}String",
+                "value" : "SGVsbG8=",
+                "annotation" : [ ]
               }
             } ]
           },
           "isTypeSpecifier" : {
             "type" : "NamedTypeSpecifier",
-            "localId" : "249",
-            "resultTypeName" : "{http://hl7.org/fhir}Condition",
-            "name" : "{http://hl7.org/fhir}Condition",
+            "localId" : "247",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
             "annotation" : [ ]
           }
         }
       }, {
-        "localId" : "252",
+        "localId" : "250",
         "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
-        "name" : "ConditionIsDomainResource",
+        "name" : "ConditionIsCondition",
         "context" : "Patient",
         "accessLevel" : "Public",
         "annotation" : [ {
           "type" : "Annotation",
           "t" : [ ],
           "s" : {
-            "r" : "252",
+            "r" : "250",
             "s" : [ {
-              "value" : [ "", "define ", "ConditionIsDomainResource", ": " ]
+              "value" : [ "", "define ", "ConditionIsCondition", ": " ]
             }, {
-              "r" : "253",
+              "r" : "251",
               "s" : [ {
-                "r" : "254",
+                "r" : "252",
                 "s" : [ {
                   "value" : [ "FHIR", ".", "Condition", " { " ]
                 }, {
                   "s" : [ {
                     "value" : [ "id", ": " ]
                   }, {
-                    "r" : "256",
+                    "r" : "254",
                     "s" : [ {
                       "value" : [ "FHIR", ".", "id", " { " ]
                     }, {
                       "s" : [ {
                         "value" : [ "value", ": " ]
                       }, {
-                        "r" : "258",
+                        "r" : "256",
                         "s" : [ {
                           "value" : [ "'123'" ]
                         } ]
@@ -4437,7 +4627,102 @@ module.exports['IsConstructedFHIRType'] = {
               }, {
                 "value" : [ " is " ]
               }, {
-                "r" : "260",
+                "r" : "258",
+                "s" : [ {
+                  "value" : [ "FHIR", ".", "Condition" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Is",
+          "localId" : "251",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ ],
+          "operand" : {
+            "type" : "Instance",
+            "localId" : "252",
+            "resultTypeName" : "{http://hl7.org/fhir}Condition",
+            "classType" : "{http://hl7.org/fhir}Condition",
+            "annotation" : [ ],
+            "element" : [ {
+              "name" : "id",
+              "value" : {
+                "type" : "Instance",
+                "localId" : "254",
+                "resultTypeName" : "{http://hl7.org/fhir}id",
+                "classType" : "{http://hl7.org/fhir}id",
+                "annotation" : [ ],
+                "element" : [ {
+                  "name" : "value",
+                  "value" : {
+                    "type" : "Literal",
+                    "localId" : "256",
+                    "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+                    "valueType" : "{urn:hl7-org:elm-types:r1}String",
+                    "value" : "123",
+                    "annotation" : [ ]
+                  }
+                } ]
+              }
+            } ]
+          },
+          "isTypeSpecifier" : {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "258",
+            "resultTypeName" : "{http://hl7.org/fhir}Condition",
+            "name" : "{http://hl7.org/fhir}Condition",
+            "annotation" : [ ]
+          }
+        }
+      }, {
+        "localId" : "261",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "ConditionIsDomainResource",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "261",
+            "s" : [ {
+              "value" : [ "", "define ", "ConditionIsDomainResource", ": " ]
+            }, {
+              "r" : "262",
+              "s" : [ {
+                "r" : "263",
+                "s" : [ {
+                  "value" : [ "FHIR", ".", "Condition", " { " ]
+                }, {
+                  "s" : [ {
+                    "value" : [ "id", ": " ]
+                  }, {
+                    "r" : "265",
+                    "s" : [ {
+                      "value" : [ "FHIR", ".", "id", " { " ]
+                    }, {
+                      "s" : [ {
+                        "value" : [ "value", ": " ]
+                      }, {
+                        "r" : "267",
+                        "s" : [ {
+                          "value" : [ "'123'" ]
+                        } ]
+                      } ]
+                    }, {
+                      "value" : [ " }" ]
+                    } ]
+                  } ]
+                }, {
+                  "value" : [ " }" ]
+                } ]
+              }, {
+                "value" : [ " is " ]
+              }, {
+                "r" : "269",
                 "s" : [ {
                   "value" : [ "FHIR", ".", "DomainResource" ]
                 } ]
@@ -4447,13 +4732,13 @@ module.exports['IsConstructedFHIRType'] = {
         } ],
         "expression" : {
           "type" : "Is",
-          "localId" : "253",
+          "localId" : "262",
           "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
           "annotation" : [ ],
           "signature" : [ ],
           "operand" : {
             "type" : "Instance",
-            "localId" : "254",
+            "localId" : "263",
             "resultTypeName" : "{http://hl7.org/fhir}Condition",
             "classType" : "{http://hl7.org/fhir}Condition",
             "annotation" : [ ],
@@ -4461,7 +4746,7 @@ module.exports['IsConstructedFHIRType'] = {
               "name" : "id",
               "value" : {
                 "type" : "Instance",
-                "localId" : "256",
+                "localId" : "265",
                 "resultTypeName" : "{http://hl7.org/fhir}id",
                 "classType" : "{http://hl7.org/fhir}id",
                 "annotation" : [ ],
@@ -4469,7 +4754,7 @@ module.exports['IsConstructedFHIRType'] = {
                   "name" : "value",
                   "value" : {
                     "type" : "Literal",
-                    "localId" : "258",
+                    "localId" : "267",
                     "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
                     "valueType" : "{urn:hl7-org:elm-types:r1}String",
                     "value" : "123",
@@ -4481,14 +4766,14 @@ module.exports['IsConstructedFHIRType'] = {
           },
           "isTypeSpecifier" : {
             "type" : "NamedTypeSpecifier",
-            "localId" : "260",
+            "localId" : "269",
             "resultTypeName" : "{http://hl7.org/fhir}DomainResource",
             "name" : "{http://hl7.org/fhir}DomainResource",
             "annotation" : [ ]
           }
         }
       }, {
-        "localId" : "263",
+        "localId" : "272",
         "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
         "name" : "ConditionIsAny",
         "context" : "Patient",
@@ -4497,27 +4782,27 @@ module.exports['IsConstructedFHIRType'] = {
           "type" : "Annotation",
           "t" : [ ],
           "s" : {
-            "r" : "263",
+            "r" : "272",
             "s" : [ {
               "value" : [ "", "define ", "ConditionIsAny", ": " ]
             }, {
-              "r" : "264",
+              "r" : "273",
               "s" : [ {
-                "r" : "265",
+                "r" : "274",
                 "s" : [ {
                   "value" : [ "FHIR", ".", "Condition", " { " ]
                 }, {
                   "s" : [ {
                     "value" : [ "id", ": " ]
                   }, {
-                    "r" : "267",
+                    "r" : "276",
                     "s" : [ {
                       "value" : [ "FHIR", ".", "id", " { " ]
                     }, {
                       "s" : [ {
                         "value" : [ "value", ": " ]
                       }, {
-                        "r" : "269",
+                        "r" : "278",
                         "s" : [ {
                           "value" : [ "'123'" ]
                         } ]
@@ -4532,7 +4817,7 @@ module.exports['IsConstructedFHIRType'] = {
               }, {
                 "value" : [ " is " ]
               }, {
-                "r" : "271",
+                "r" : "280",
                 "s" : [ {
                   "value" : [ "System", ".", "Any" ]
                 } ]
@@ -4542,13 +4827,13 @@ module.exports['IsConstructedFHIRType'] = {
         } ],
         "expression" : {
           "type" : "Is",
-          "localId" : "264",
+          "localId" : "273",
           "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
           "annotation" : [ ],
           "signature" : [ ],
           "operand" : {
             "type" : "Instance",
-            "localId" : "265",
+            "localId" : "274",
             "resultTypeName" : "{http://hl7.org/fhir}Condition",
             "classType" : "{http://hl7.org/fhir}Condition",
             "annotation" : [ ],
@@ -4556,7 +4841,7 @@ module.exports['IsConstructedFHIRType'] = {
               "name" : "id",
               "value" : {
                 "type" : "Instance",
-                "localId" : "267",
+                "localId" : "276",
                 "resultTypeName" : "{http://hl7.org/fhir}id",
                 "classType" : "{http://hl7.org/fhir}id",
                 "annotation" : [ ],
@@ -4564,7 +4849,7 @@ module.exports['IsConstructedFHIRType'] = {
                   "name" : "value",
                   "value" : {
                     "type" : "Literal",
-                    "localId" : "269",
+                    "localId" : "278",
                     "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
                     "valueType" : "{urn:hl7-org:elm-types:r1}String",
                     "value" : "123",
@@ -4576,14 +4861,14 @@ module.exports['IsConstructedFHIRType'] = {
           },
           "isTypeSpecifier" : {
             "type" : "NamedTypeSpecifier",
-            "localId" : "271",
+            "localId" : "280",
             "resultTypeName" : "{urn:hl7-org:elm-types:r1}Any",
             "name" : "{urn:hl7-org:elm-types:r1}Any",
             "annotation" : [ ]
           }
         }
       }, {
-        "localId" : "274",
+        "localId" : "283",
         "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
         "name" : "ConditionIsEncounter",
         "context" : "Patient",
@@ -4592,27 +4877,27 @@ module.exports['IsConstructedFHIRType'] = {
           "type" : "Annotation",
           "t" : [ ],
           "s" : {
-            "r" : "274",
+            "r" : "283",
             "s" : [ {
               "value" : [ "", "define ", "ConditionIsEncounter", ": " ]
             }, {
-              "r" : "275",
+              "r" : "284",
               "s" : [ {
-                "r" : "276",
+                "r" : "285",
                 "s" : [ {
                   "value" : [ "FHIR", ".", "Condition", " { " ]
                 }, {
                   "s" : [ {
                     "value" : [ "id", ": " ]
                   }, {
-                    "r" : "278",
+                    "r" : "287",
                     "s" : [ {
                       "value" : [ "FHIR", ".", "id", " { " ]
                     }, {
                       "s" : [ {
                         "value" : [ "value", ": " ]
                       }, {
-                        "r" : "280",
+                        "r" : "289",
                         "s" : [ {
                           "value" : [ "'123'" ]
                         } ]
@@ -4627,7 +4912,7 @@ module.exports['IsConstructedFHIRType'] = {
               }, {
                 "value" : [ " is " ]
               }, {
-                "r" : "282",
+                "r" : "291",
                 "s" : [ {
                   "value" : [ "FHIR", ".", "Encounter" ]
                 } ]
@@ -4637,13 +4922,13 @@ module.exports['IsConstructedFHIRType'] = {
         } ],
         "expression" : {
           "type" : "Is",
-          "localId" : "275",
+          "localId" : "284",
           "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
           "annotation" : [ ],
           "signature" : [ ],
           "operand" : {
             "type" : "Instance",
-            "localId" : "276",
+            "localId" : "285",
             "resultTypeName" : "{http://hl7.org/fhir}Condition",
             "classType" : "{http://hl7.org/fhir}Condition",
             "annotation" : [ ],
@@ -4651,7 +4936,7 @@ module.exports['IsConstructedFHIRType'] = {
               "name" : "id",
               "value" : {
                 "type" : "Instance",
-                "localId" : "278",
+                "localId" : "287",
                 "resultTypeName" : "{http://hl7.org/fhir}id",
                 "classType" : "{http://hl7.org/fhir}id",
                 "annotation" : [ ],
@@ -4659,7 +4944,7 @@ module.exports['IsConstructedFHIRType'] = {
                   "name" : "value",
                   "value" : {
                     "type" : "Literal",
-                    "localId" : "280",
+                    "localId" : "289",
                     "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
                     "valueType" : "{urn:hl7-org:elm-types:r1}String",
                     "value" : "123",
@@ -4671,9 +4956,410 @@ module.exports['IsConstructedFHIRType'] = {
           },
           "isTypeSpecifier" : {
             "type" : "NamedTypeSpecifier",
-            "localId" : "282",
+            "localId" : "291",
             "resultTypeName" : "{http://hl7.org/fhir}Encounter",
             "name" : "{http://hl7.org/fhir}Encounter",
+            "annotation" : [ ]
+          }
+        }
+      }, {
+        "localId" : "294",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "ConditionIsSystemQuantity",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "294",
+            "s" : [ {
+              "value" : [ "", "define ", "ConditionIsSystemQuantity", ": " ]
+            }, {
+              "r" : "295",
+              "s" : [ {
+                "r" : "296",
+                "s" : [ {
+                  "value" : [ "FHIR", ".", "Condition", " { " ]
+                }, {
+                  "s" : [ {
+                    "value" : [ "id", ": " ]
+                  }, {
+                    "r" : "298",
+                    "s" : [ {
+                      "value" : [ "FHIR", ".", "id", " { " ]
+                    }, {
+                      "s" : [ {
+                        "value" : [ "value", ": " ]
+                      }, {
+                        "r" : "300",
+                        "s" : [ {
+                          "value" : [ "'123'" ]
+                        } ]
+                      } ]
+                    }, {
+                      "value" : [ " }" ]
+                    } ]
+                  } ]
+                }, {
+                  "value" : [ " }" ]
+                } ]
+              }, {
+                "value" : [ " is " ]
+              }, {
+                "r" : "302",
+                "s" : [ {
+                  "value" : [ "System", ".", "Quantity" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Is",
+          "localId" : "295",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ ],
+          "operand" : {
+            "type" : "Instance",
+            "localId" : "296",
+            "resultTypeName" : "{http://hl7.org/fhir}Condition",
+            "classType" : "{http://hl7.org/fhir}Condition",
+            "annotation" : [ ],
+            "element" : [ {
+              "name" : "id",
+              "value" : {
+                "type" : "Instance",
+                "localId" : "298",
+                "resultTypeName" : "{http://hl7.org/fhir}id",
+                "classType" : "{http://hl7.org/fhir}id",
+                "annotation" : [ ],
+                "element" : [ {
+                  "name" : "value",
+                  "value" : {
+                    "type" : "Literal",
+                    "localId" : "300",
+                    "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+                    "valueType" : "{urn:hl7-org:elm-types:r1}String",
+                    "value" : "123",
+                    "annotation" : [ ]
+                  }
+                } ]
+              }
+            } ]
+          },
+          "isTypeSpecifier" : {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "302",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          }
+        }
+      }, {
+        "localId" : "305",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "SystemQuantityIsSystemQuantity",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "305",
+            "s" : [ {
+              "value" : [ "", "define ", "SystemQuantityIsSystemQuantity", ": " ]
+            }, {
+              "r" : "306",
+              "s" : [ {
+                "r" : "307",
+                "s" : [ {
+                  "value" : [ "System", ".", "Quantity", "{ " ]
+                }, {
+                  "s" : [ {
+                    "r" : "309",
+                    "value" : [ "value", ": ", "5" ]
+                  } ]
+                }, {
+                  "value" : [ ", " ]
+                }, {
+                  "s" : [ {
+                    "value" : [ "unit", ": " ]
+                  }, {
+                    "r" : "313",
+                    "s" : [ {
+                      "value" : [ "'1'" ]
+                    } ]
+                  } ]
+                }, {
+                  "value" : [ "}" ]
+                } ]
+              }, {
+                "value" : [ " is " ]
+              }, {
+                "r" : "315",
+                "s" : [ {
+                  "value" : [ "System", ".", "Quantity" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Is",
+          "localId" : "306",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ ],
+          "operand" : {
+            "type" : "Instance",
+            "localId" : "307",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "classType" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ],
+            "element" : [ {
+              "name" : "value",
+              "value" : {
+                "type" : "ToDecimal",
+                "localId" : "311",
+                "annotation" : [ ],
+                "signature" : [ {
+                  "type" : "NamedTypeSpecifier",
+                  "localId" : "312",
+                  "name" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "annotation" : [ ]
+                } ],
+                "operand" : {
+                  "type" : "Literal",
+                  "localId" : "309",
+                  "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "value" : "5",
+                  "annotation" : [ ]
+                }
+              }
+            }, {
+              "name" : "unit",
+              "value" : {
+                "type" : "Literal",
+                "localId" : "313",
+                "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+                "valueType" : "{urn:hl7-org:elm-types:r1}String",
+                "value" : "1",
+                "annotation" : [ ]
+              }
+            } ]
+          },
+          "isTypeSpecifier" : {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "315",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "name" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ]
+          }
+        }
+      }, {
+        "localId" : "318",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "SystemQuantityIsFHIRQuantity",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "318",
+            "s" : [ {
+              "value" : [ "", "define ", "SystemQuantityIsFHIRQuantity", ": " ]
+            }, {
+              "r" : "319",
+              "s" : [ {
+                "r" : "320",
+                "s" : [ {
+                  "value" : [ "System", ".", "Quantity", "{ " ]
+                }, {
+                  "s" : [ {
+                    "r" : "322",
+                    "value" : [ "value", ": ", "5" ]
+                  } ]
+                }, {
+                  "value" : [ ", " ]
+                }, {
+                  "s" : [ {
+                    "value" : [ "unit", ": " ]
+                  }, {
+                    "r" : "326",
+                    "s" : [ {
+                      "value" : [ "'1'" ]
+                    } ]
+                  } ]
+                }, {
+                  "value" : [ "}" ]
+                } ]
+              }, {
+                "value" : [ " is " ]
+              }, {
+                "r" : "328",
+                "s" : [ {
+                  "value" : [ "FHIR", ".", "Quantity" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Is",
+          "localId" : "319",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ ],
+          "operand" : {
+            "type" : "Instance",
+            "localId" : "320",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "classType" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ],
+            "element" : [ {
+              "name" : "value",
+              "value" : {
+                "type" : "ToDecimal",
+                "localId" : "324",
+                "annotation" : [ ],
+                "signature" : [ {
+                  "type" : "NamedTypeSpecifier",
+                  "localId" : "325",
+                  "name" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "annotation" : [ ]
+                } ],
+                "operand" : {
+                  "type" : "Literal",
+                  "localId" : "322",
+                  "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "value" : "5",
+                  "annotation" : [ ]
+                }
+              }
+            }, {
+              "name" : "unit",
+              "value" : {
+                "type" : "Literal",
+                "localId" : "326",
+                "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+                "valueType" : "{urn:hl7-org:elm-types:r1}String",
+                "value" : "1",
+                "annotation" : [ ]
+              }
+            } ]
+          },
+          "isTypeSpecifier" : {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "328",
+            "resultTypeName" : "{http://hl7.org/fhir}Quantity",
+            "name" : "{http://hl7.org/fhir}Quantity",
+            "annotation" : [ ]
+          }
+        }
+      }, {
+        "localId" : "331",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+        "name" : "SystemQuantityIsCondition",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "331",
+            "s" : [ {
+              "value" : [ "", "define ", "SystemQuantityIsCondition", ": " ]
+            }, {
+              "r" : "332",
+              "s" : [ {
+                "r" : "333",
+                "s" : [ {
+                  "value" : [ "System", ".", "Quantity", "{ " ]
+                }, {
+                  "s" : [ {
+                    "r" : "335",
+                    "value" : [ "value", ": ", "5" ]
+                  } ]
+                }, {
+                  "value" : [ ", " ]
+                }, {
+                  "s" : [ {
+                    "value" : [ "unit", ": " ]
+                  }, {
+                    "r" : "339",
+                    "s" : [ {
+                      "value" : [ "'1'" ]
+                    } ]
+                  } ]
+                }, {
+                  "value" : [ "}" ]
+                } ]
+              }, {
+                "value" : [ " is " ]
+              }, {
+                "r" : "341",
+                "s" : [ {
+                  "value" : [ "FHIR", ".", "Condition" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Is",
+          "localId" : "332",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Boolean",
+          "annotation" : [ ],
+          "signature" : [ ],
+          "operand" : {
+            "type" : "Instance",
+            "localId" : "333",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "classType" : "{urn:hl7-org:elm-types:r1}Quantity",
+            "annotation" : [ ],
+            "element" : [ {
+              "name" : "value",
+              "value" : {
+                "type" : "ToDecimal",
+                "localId" : "337",
+                "annotation" : [ ],
+                "signature" : [ {
+                  "type" : "NamedTypeSpecifier",
+                  "localId" : "338",
+                  "name" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "annotation" : [ ]
+                } ],
+                "operand" : {
+                  "type" : "Literal",
+                  "localId" : "335",
+                  "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+                  "value" : "5",
+                  "annotation" : [ ]
+                }
+              }
+            }, {
+              "name" : "unit",
+              "value" : {
+                "type" : "Literal",
+                "localId" : "339",
+                "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+                "valueType" : "{urn:hl7-org:elm-types:r1}String",
+                "value" : "1",
+                "annotation" : [ ]
+              }
+            } ]
+          },
+          "isTypeSpecifier" : {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "341",
+            "resultTypeName" : "{http://hl7.org/fhir}Condition",
+            "name" : "{http://hl7.org/fhir}Condition",
             "annotation" : [ ]
           }
         }

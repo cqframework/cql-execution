@@ -12,11 +12,13 @@ describe('IsSystemType', () => {
   it('should correctly accept matching types', async function () {
     (await this.fiveIsInteger.exec(this.ctx)).should.be.true();
     (await this.stringFiveIsString.exec(this.ctx)).should.be.true();
+    (await this.quantityIsQuantity.exec(this.ctx)).should.be.true();
   });
 
   it('should correctly reject non-matching types', async function () {
     (await this.fiveIsString.exec(this.ctx)).should.be.false();
     (await this.stringFiveIsInteger.exec(this.ctx)).should.be.false();
+    (await this.quantityIsString.exec(this.ctx)).should.be.false();
   });
 
   it('should consider lists and intervals to be Any', async function () {
@@ -139,10 +141,19 @@ describe('IsConstructedFHIRType', () => {
     (await this.conditionIsCondition.exec(this.ctx)).should.be.true();
     (await this.conditionIsDomainResource.exec(this.ctx)).should.be.true();
     (await this.conditionIsAny.exec(this.ctx)).should.be.true();
+
+    (await this.systemQuantityIsSystemQuantity.exec(this.ctx)).should.be.true();
+  });
+
+  it('should correctly reject non-matching system types', async function () {
+    (await this.base64BinaryIsSystemQuantity.exec(this.ctx)).should.be.false();
+    (await this.conditionIsSystemQuantity.exec(this.ctx)).should.be.false();
+    (await this.systemQuantityIsFHIRQuantity.exec(this.ctx)).should.be.false();
+    (await this.systemQuantityIsCondition.exec(this.ctx)).should.be.false();
   });
 
   it.skip('should correctly reject non-matching types', async function () {
-    // Currently all type testing for constructed instances of non-system types is permissive
+    // Currently type testing for constructed instances of non-system types is permissive
     (await this.base64BinaryIsCondition.exec(this.ctx)).should.be.false();
     (await this.conditionIsEncounter.exec(this.ctx)).should.be.false();
   });

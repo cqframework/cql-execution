@@ -380,6 +380,15 @@ export class Context {
         if (Array.isArray(val) || val.isInterval) {
           return false;
         }
+
+        // If it's an instance of a known system class, it cannot be a type from another data model.
+        if (
+          !spec.name.startsWith('{urn:hl7-org:elm-types:r1}') &&
+          (typeof val !== 'object' || this.isDirectInstanceOfSystemClass(val))
+        ) {
+          return false;
+        }
+
         // Otherwise just default to true to match legacy behavior.
         //
         // NOTE: This is also where arbitrary tuples land because they will not have
@@ -389,6 +398,40 @@ export class Context {
         // So for now we allow false positives in order to avoid false negatives.
         return true;
     }
+  }
+
+  isDirectInstanceOfSystemClass(val: object) {
+    if (typeof val !== 'object') {
+      return false;
+    }
+    for (const klass of [
+      dt.Code,
+      dt.CodeSystem,
+      dt.Concept,
+      dt.Date,
+      dt.DateTime,
+      dt.Quantity,
+      dt.Ratio,
+      dt.ValueSet,
+      dt.Vocabulary
+    ]) {
+      if (this.isDirectInstanceOf(val, klass)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  isDirectInstanceOf(
+    value: unknown,
+    klass: { readonly prototype: object } // javascript Class
+  ): boolean {
+    if (value === null || (typeof value !== 'object' && typeof value !== 'function')) {
+      return false;
+    }
+
+    // returns trune only when the given value is an instance of the given class, not a subclass.
+    return Object.getPrototypeOf(value) === klass.prototype;
   }
 
   matchesInstanceType(val: any, inst: any): boolean {
