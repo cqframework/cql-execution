@@ -205,6 +205,10 @@ export class Median extends AggregateExpression {
       return null;
     }
 
+    if (items.length === 0) {
+      return null;
+    }
+
     let decimals;
     if (hasOnlyQuantities(items)) {
       decimals = getValuesFromQuantities(items);
@@ -245,11 +249,15 @@ export class Mode extends AggregateExpression {
       return null;
     }
 
+    if (filtered.length === 0) {
+      return null;
+    }
+
     if (hasOnlyQuantities(filtered)) {
       const values = getValuesFromQuantities(filtered);
       const mode = this.mode(values);
       if (mode.length === 1) {
-        return new Quantity(mode[0], items[0].unit);
+        return new Quantity(mode[0], filtered[0].unit);
       } else {
         // TODO: The spec does not currently support returning multiple modes in case of a tie,
         // the method signature is `Mode(argument List<T>) T`.
@@ -257,7 +265,7 @@ export class Mode extends AggregateExpression {
         // just return the first result here. (See also the non-Quantity branch below)
         // See: https://jira.hl7.org/browse/FHIR-58745
         // return mode.map(m => new Quantity(m, items[0].unit));
-        return new Quantity(mode[0], items[0].unit);
+        return new Quantity(mode[0], filtered[0].unit);
       }
     } else {
       const mode = this.mode(filtered);
