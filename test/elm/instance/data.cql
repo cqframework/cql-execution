@@ -22,6 +22,8 @@ define ConceptA: Concept {
   display: 'Test Concept'
 }
 
+define RatioA: Ratio { numerator: 100 'cm', denominator: 1 'm' }
+
 define Pharyngitis : Condition {
   code: "Viral pharyngitis code",
   status: "Active code"

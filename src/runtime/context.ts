@@ -3,8 +3,25 @@ import { Exception } from '../datatypes/exception';
 import { Library } from '../elm/library';
 import { PatientObject, RetrieveDetails, TerminologyProvider } from '../types';
 import { Parameter } from '../types/runtime.types';
+import {
+  ELM_ANY_TYPE,
+  ELM_BOOLEAN_TYPE,
+  ELM_DECIMAL_TYPE,
+  ELM_INTEGER_TYPE,
+  ELM_STRING_TYPE,
+  ELM_CONCEPT_TYPE,
+  ELM_DATETIME_TYPE,
+  ELM_DATE_TYPE,
+  ELM_QUANTITY_TYPE,
+  ELM_RATIO_TYPE,
+  ELM_TIME_TYPE
+} from '../util/elmTypes';
 import { typeIsArray } from '../util/util';
 import { MessageListener, NullMessageListener } from './messageListeners';
+
+function isTimeValue(val: any): boolean {
+  return typeof val.isTime === 'function' && val.isTime() === true;
+}
 
 export class Context {
   // Public Constructor args
@@ -306,7 +323,7 @@ export class Context {
 
   matchesIntervalTypeSpecifier(val: any, spec: any): boolean {
     return (
-      val.isInterval &&
+      val.isInterval === true &&
       (val.low == null || this.matchesTypeSpecifier(val.low, spec.pointType)) &&
       (val.high == null || this.matchesTypeSpecifier(val.high, spec.pointType))
     );
@@ -320,27 +337,36 @@ export class Context {
     if (val == null) {
       return true;
     }
+    // Each check must return true or false: Is returns false when the value isn't of the type, not
+    // null (https://cql.hl7.org/09-b-cqlreference.html#is).
     switch (spec.name) {
-      case '{urn:hl7-org:elm-types:r1}Boolean':
+      case ELM_ANY_TYPE:
+        // "all types derive from Any, including list, interval, and structured types"
+        // (https://cql.hl7.org/09-b-cqlreference.html#any)
+        return true;
+      case ELM_BOOLEAN_TYPE:
         return typeof val === 'boolean';
-      case '{urn:hl7-org:elm-types:r1}Decimal':
+      case ELM_DECIMAL_TYPE:
         return typeof val === 'number';
-      case '{urn:hl7-org:elm-types:r1}Integer':
-        return typeof val === 'number' && Math.floor(val) === val;
-      case '{urn:hl7-org:elm-types:r1}String':
+      case ELM_INTEGER_TYPE:
+        return typeof val === 'number' && Number.isInteger(val);
+      case ELM_STRING_TYPE:
         return typeof val === 'string';
-      case '{urn:hl7-org:elm-types:r1}Concept':
-        return val && val.isConcept;
+      case ELM_CONCEPT_TYPE:
+        return val.isConcept === true;
       case '{urn:hl7-org:elm-types:r1}Code':
-        return val && val.isCode;
-      case '{urn:hl7-org:elm-types:r1}DateTime':
-        return val && val.isDateTime;
-      case '{urn:hl7-org:elm-types:r1}Date':
-        return val && val.isDate;
-      case '{urn:hl7-org:elm-types:r1}Quantity':
-        return val && val.isQuantity;
-      case '{urn:hl7-org:elm-types:r1}Time':
-        return val && val.isTime && val.isTime();
+        return val.isCode === true;
+      case ELM_DATETIME_TYPE:
+        // A Time is represented as a DateTime on 0000-01-01, but it isn't a DateTime
+        return val.isDateTime === true && !isTimeValue(val);
+      case ELM_DATE_TYPE:
+        return val.isDate === true;
+      case ELM_QUANTITY_TYPE:
+        return val.isQuantity === true;
+      case ELM_RATIO_TYPE:
+        return val.isRatio === true;
+      case ELM_TIME_TYPE:
+        return isTimeValue(val);
       default:
         // Use the data model's implementation of _is, if it is available
         if (typeof val._is === 'function') {
@@ -354,6 +380,15 @@ export class Context {
         if (Array.isArray(val) || val.isInterval) {
           return false;
         }
+
+        // If it's an instance of a known system class, it cannot be a type from another data model.
+        if (
+          !spec.name.startsWith('{urn:hl7-org:elm-types:r1}') &&
+          (typeof val !== 'object' || this.isDirectInstanceOfSystemClass(val))
+        ) {
+          return false;
+        }
+
         // Otherwise just default to true to match legacy behavior.
         //
         // NOTE: This is also where arbitrary tuples land because they will not have
@@ -363,6 +398,45 @@ export class Context {
         // So for now we allow false positives in order to avoid false negatives.
         return true;
     }
+  }
+
+  isDirectInstanceOfSystemClass(val: object) {
+    if (typeof val !== 'object') {
+      return false;
+    }
+    for (const klass of [
+      dt.Code,
+      dt.CodeSystem,
+      dt.Concept,
+      dt.Date,
+      dt.DateTime,
+      dt.Quantity,
+      dt.Ratio,
+      dt.ValueSet,
+      dt.CQLValueSet,
+      dt.Vocabulary
+    ]) {
+      if (this.isDirectInstanceOf(val, klass)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  isDirectInstanceOf(
+    value: unknown,
+    klass: { readonly prototype: object } // javascript Class
+  ): boolean {
+    if (value === null || (typeof value !== 'object' && typeof value !== 'function')) {
+      return false;
+    }
+
+    // Returns true only when the given value is an instance of the given class, not a subclass.
+    // NOTE: if the instance and class are from mismatched cql-execution versions within the same runtime,
+    // then this may return a false negative. However a false negative from this function,
+    // when called from matchesNamedTypeSpecifier, will result in an overall false positive for that type-test.
+    // As noted elsewhere, we accept the risk of false positives, in order to avoid type-testing false negatives.
+    return Object.getPrototypeOf(value) === klass.prototype;
   }
 
   matchesInstanceType(val: any, inst: any): boolean {

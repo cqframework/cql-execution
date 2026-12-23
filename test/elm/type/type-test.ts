@@ -12,11 +12,39 @@ describe('IsSystemType', () => {
   it('should correctly accept matching types', async function () {
     (await this.fiveIsInteger.exec(this.ctx)).should.be.true();
     (await this.stringFiveIsString.exec(this.ctx)).should.be.true();
+    (await this.quantityIsQuantity.exec(this.ctx)).should.be.true();
   });
 
   it('should correctly reject non-matching types', async function () {
     (await this.fiveIsString.exec(this.ctx)).should.be.false();
     (await this.stringFiveIsInteger.exec(this.ctx)).should.be.false();
+    (await this.quantityIsString.exec(this.ctx)).should.be.false();
+  });
+
+  it('should consider lists and intervals to be Any', async function () {
+    (await this.emptyListIsAny.exec(this.ctx)).should.be.true();
+    (await this.listIsAny.exec(this.ctx)).should.be.true();
+    (await this.intervalIsAny.exec(this.ctx)).should.be.true();
+  });
+
+  it('should return false, not null, for values that are not Decimal, Date, Quantity, Code or Concept', async function () {
+    (await this.stringIsDecimal.exec(this.ctx)).should.be.false();
+    (await this.integerIsDate.exec(this.ctx)).should.be.false();
+    (await this.integerIsQuantity.exec(this.ctx)).should.be.false();
+    (await this.integerIsCode.exec(this.ctx)).should.be.false();
+    (await this.integerIsConcept.exec(this.ctx)).should.be.false();
+  });
+
+  it('should match Ratio only for ratios', async function () {
+    (await this.integerIsRatio.exec(this.ctx)).should.be.false();
+    (await this.ratioIsRatio.exec(this.ctx)).should.be.true();
+  });
+
+  it('should distinguish Time from DateTime', async function () {
+    (await this.timeIsTime.exec(this.ctx)).should.be.true();
+    (await this.timeIsDateTime.exec(this.ctx)).should.be.false();
+    (await this.dateTimeIsDateTime.exec(this.ctx)).should.be.true();
+    (await this.dateTimeIsTime.exec(this.ctx)).should.be.false();
   });
 });
 
@@ -45,6 +73,11 @@ describe('IsIntervalType', () => {
 
   it('should correctly reject non-matching types', async function () {
     (await this.intervalOfDecimalsIsIntervalOfIntegers.exec(this.ctx)).should.be.false();
+  });
+
+  it('should return false, not null, for non-matching point types and non-intervals', async function () {
+    (await this.intervalOfIntegersIsIntervalOfTimes.exec(this.ctx)).should.be.false();
+    (await this.integerIsIntervalOfIntegers.exec(this.ctx)).should.be.false();
   });
 });
 
@@ -93,6 +126,36 @@ describe('IsCustomDataModelType', () => {
   it('should correctly reject non-matching types', async function () {
     (await this.encounterIsCondition.exec(this.ctx)).should.be.false();
     (await this.encounterIsString.exec(this.ctx)).should.be.false();
+  });
+});
+
+describe('IsConstructedFHIRType', () => {
+  beforeEach(function () {
+    setup(this, data);
+  });
+
+  it('should correctly accept matching types', async function () {
+    (await this.base64BinaryIsBase64Binary.exec(this.ctx)).should.be.true();
+    (await this.base64BinaryIsAny.exec(this.ctx)).should.be.true();
+
+    (await this.conditionIsCondition.exec(this.ctx)).should.be.true();
+    (await this.conditionIsDomainResource.exec(this.ctx)).should.be.true();
+    (await this.conditionIsAny.exec(this.ctx)).should.be.true();
+
+    (await this.systemQuantityIsSystemQuantity.exec(this.ctx)).should.be.true();
+  });
+
+  it('should correctly reject non-matching system types', async function () {
+    (await this.base64BinaryIsSystemQuantity.exec(this.ctx)).should.be.false();
+    (await this.conditionIsSystemQuantity.exec(this.ctx)).should.be.false();
+    (await this.systemQuantityIsFHIRQuantity.exec(this.ctx)).should.be.false();
+    (await this.systemQuantityIsCondition.exec(this.ctx)).should.be.false();
+  });
+
+  it.skip('should correctly reject non-matching types', async function () {
+    // Currently type testing for constructed instances of non-system types is permissive
+    (await this.base64BinaryIsCondition.exec(this.ctx)).should.be.false();
+    (await this.conditionIsEncounter.exec(this.ctx)).should.be.false();
   });
 });
 

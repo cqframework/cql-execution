@@ -3,6 +3,7 @@ import setup from '../../setup';
 const data = require('./data');
 import { Code, Concept } from '../../../src/datatypes/clinical';
 import { Quantity } from '../../../src/datatypes/quantity';
+import { Ratio } from '../../../src/datatypes/ratio';
 
 describe('Instance', () => {
   beforeEach(function () {
@@ -36,6 +37,15 @@ describe('Instance', () => {
     c.codes[0].version.should.equal('1');
     c.codes[0].display.should.equal('Test Code');
     c.display.should.equal('Test Concept');
+  });
+
+  it('should be able to construct a Ratio', async function () {
+    const r = await this.ratioA.exec(this.ctx);
+    should(r).be.instanceof(Ratio);
+    r.numerator.value.should.equal(100);
+    r.numerator.unit.should.equal('cm');
+    r.denominator.value.should.equal(1);
+    r.denominator.unit.should.equal('m');
   });
 
   it('should create generic json objects with the correct key values', async function () {

@@ -561,28 +561,7 @@ export class Is extends Expression {
     if (arg === null) {
       return false;
     }
-    if (typeof arg._is !== 'function' && !isSystemType(this.isTypeSpecifier)) {
-      // We need an _is implementation in order to check non System types
-      throw new Error(`Patient Source does not support Is operation for localId: ${this.localId}`);
-    }
     return ctx.matchesTypeSpecifier(arg, this.isTypeSpecifier);
-  }
-}
-
-function isSystemType(spec: any): any {
-  switch (spec.type) {
-    case 'NamedTypeSpecifier':
-      return spec.name.startsWith('{urn:hl7-org:elm-types:r1}');
-    case 'ListTypeSpecifier':
-      return isSystemType(spec.elementType);
-    case 'TupleTypeSpecifier':
-      return spec.element.every((e: any) => isSystemType(e.elementType));
-    case 'IntervalTypeSpecifier':
-      return isSystemType(spec.pointType);
-    case 'ChoiceTypeSpecifier':
-      return spec.choice.every((c: any) => isSystemType(c));
-    default:
-      return false;
   }
 }
 

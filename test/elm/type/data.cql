@@ -3,6 +3,23 @@ define FiveIsInteger: 5 is Integer
 define FiveIsString: 5 is String
 define StringFiveIsInteger: '5' is Integer
 define StringFiveIsString: '5' is String
+define EmptyListIsAny: {} is Any
+define ListIsAny: { 'x', 'y' } is Any
+define IntervalIsAny: Interval[1, 2] is Any
+define IntegerIsDecimal: (5 as Any) is Decimal
+define StringIsDecimal: ('a' as Any) is Decimal
+define IntegerIsDate: (5 as Any) is Date
+define IntegerIsQuantity: (5 as Any) is Quantity
+define IntegerIsCode: (5 as Any) is Code
+define IntegerIsConcept: (5 as Any) is Concept
+define IntegerIsRatio: (5 as Any) is Ratio
+define RatioIsRatio: (1:2 as Any) is Ratio
+define TimeIsTime: (@T10:00 as Any) is Time
+define TimeIsDateTime: (@T10:00 as Any) is DateTime
+define DateTimeIsDateTime: (@2012-01-01T10:00 as Any) is DateTime
+define DateTimeIsTime: (@2012-01-01T10:00 as Any) is Time
+define QuantityIsQuantity: Quantity { value: 5, unit: '1' } is Quantity
+define QuantityIsString: Quantity { value: 5, unit: '1' } is String
 
 // @Test: IsListType
 define ListOfIntegersIsListOfIntegers: {1, 2, 3, 4, 5} is List<Integer>
@@ -11,6 +28,9 @@ define ListOfDecimalsIsListOfIntegers: {1.5, 2.5, 3.5, 4.5, 5.5} is List<Integer
 // @Test: IsIntervalType
 define IntervalOfIntegersIsIntervalOfIntegers: Interval[1, 5] is Interval<Integer>
 define IntervalOfDecimalsIsIntervalOfIntegers: Interval[1.5, 5.5] is Interval<Integer>
+define IntervalOfIntegersIsIntervalOfTimes: Interval[1, 2] is Interval<Time>
+define IntervalOfIntegersIsIntervalOfDecimals: Interval[1, 2] is Interval<Decimal>
+define IntegerIsIntervalOfIntegers: (5 as Any) is Interval<Integer>
 
 // @Test: IsTupleType
 define TupleOfIntegersIsTupleOfIntegers: Tuple{ a: 1, b: 2 } is Tuple{a Integer, b Integer}
@@ -27,6 +47,21 @@ define EncounterIsRecord: First([Encounter]) is Simple.Record
 define EncounterIsAny: First([Encounter]) is System.Any
 define EncounterIsCondition: First([Encounter]) is Simple.Condition
 define EncounterIsString: First([Encounter]) is System.String
+
+// @Test: IsConstructedFHIRType
+using FHIR version '4.0.1'
+define Base64BinaryIsBase64Binary: FHIR.base64Binary { value: 'SGVsbG8=' } is FHIR.base64Binary
+define Base64BinaryIsAny: FHIR.base64Binary { value: 'SGVsbG8=' } is System.Any
+define Base64BinaryIsCondition: FHIR.base64Binary { value: 'SGVsbG8=' } is FHIR.Condition
+define Base64BinaryIsSystemQuantity: FHIR.base64Binary { value: 'SGVsbG8=' } is System.Quantity
+define ConditionIsCondition: FHIR.Condition { id: FHIR.id { value: '123' } } is FHIR.Condition
+define ConditionIsDomainResource: FHIR.Condition { id: FHIR.id { value: '123' } } is FHIR.DomainResource
+define ConditionIsAny: FHIR.Condition { id: FHIR.id { value: '123' } } is System.Any
+define ConditionIsEncounter: FHIR.Condition { id: FHIR.id { value: '123' } } is FHIR.Encounter
+define ConditionIsSystemQuantity: FHIR.Condition { id: FHIR.id { value: '123' } } is System.Quantity
+define SystemQuantityIsSystemQuantity: System.Quantity{ value: 5, unit: '1'} is System.Quantity
+define SystemQuantityIsFHIRQuantity: System.Quantity{ value: 5, unit: '1'} is FHIR.Quantity
+define SystemQuantityIsCondition: System.Quantity{ value: 5, unit: '1'} is FHIR.Condition
 
 // @Test: AsSystemType
 define function Echo(Val Any): Val // fool CQL-to-ELM into letting the casts compile

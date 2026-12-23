@@ -34,6 +34,8 @@ define ConceptA: Concept {
   display: 'Test Concept'
 }
 
+define RatioA: Ratio { numerator: 100 'cm', denominator: 1 'm' }
+
 define Pharyngitis : Condition {
   code: "Viral pharyngitis code",
   status: "Active code"
@@ -54,7 +56,7 @@ module.exports['Instance'] = {
       "type" : "Annotation",
       "t" : [ ],
       "s" : {
-        "r" : "266",
+        "r" : "273",
         "s" : [ {
           "value" : [ "", "library TestSnippet version '1'" ]
         } ]
@@ -510,8 +512,8 @@ module.exports['Instance'] = {
         }
       }, {
         "localId" : "259",
-        "resultTypeName" : "{https://github.com/cqframework/cql-execution/simple}Condition",
-        "name" : "Pharyngitis",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Ratio",
+        "name" : "RatioA",
         "context" : "Patient",
         "accessLevel" : "Public",
         "annotation" : [ {
@@ -520,16 +522,87 @@ module.exports['Instance'] = {
           "s" : {
             "r" : "259",
             "s" : [ {
-              "value" : [ "", "define ", "Pharyngitis", " : " ]
+              "value" : [ "", "define ", "RatioA", ": " ]
             }, {
               "r" : "260",
+              "s" : [ {
+                "value" : [ "Ratio", " { " ]
+              }, {
+                "s" : [ {
+                  "value" : [ "numerator", ": " ]
+                }, {
+                  "r" : "262",
+                  "s" : [ {
+                    "value" : [ "100 ", "'cm'" ]
+                  } ]
+                } ]
+              }, {
+                "value" : [ ", " ]
+              }, {
+                "s" : [ {
+                  "value" : [ "denominator", ": " ]
+                }, {
+                  "r" : "263",
+                  "s" : [ {
+                    "value" : [ "1 ", "'m'" ]
+                  } ]
+                } ]
+              }, {
+                "value" : [ " }" ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Instance",
+          "localId" : "260",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Ratio",
+          "classType" : "{urn:hl7-org:elm-types:r1}Ratio",
+          "annotation" : [ ],
+          "element" : [ {
+            "name" : "numerator",
+            "value" : {
+              "type" : "Quantity",
+              "localId" : "262",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 100,
+              "unit" : "cm",
+              "annotation" : [ ]
+            }
+          }, {
+            "name" : "denominator",
+            "value" : {
+              "type" : "Quantity",
+              "localId" : "263",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
+              "value" : 1,
+              "unit" : "m",
+              "annotation" : [ ]
+            }
+          } ]
+        }
+      }, {
+        "localId" : "266",
+        "resultTypeName" : "{https://github.com/cqframework/cql-execution/simple}Condition",
+        "name" : "Pharyngitis",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "266",
+            "s" : [ {
+              "value" : [ "", "define ", "Pharyngitis", " : " ]
+            }, {
+              "r" : "267",
               "s" : [ {
                 "value" : [ "Condition", " {\n  " ]
               }, {
                 "s" : [ {
                   "value" : [ "code", ": " ]
                 }, {
-                  "r" : "262",
+                  "r" : "269",
                   "s" : [ {
                     "value" : [ "\"Viral pharyngitis code\"" ]
                   } ]
@@ -540,7 +613,7 @@ module.exports['Instance'] = {
                 "s" : [ {
                   "value" : [ "status", ": " ]
                 }, {
-                  "r" : "263",
+                  "r" : "270",
                   "s" : [ {
                     "value" : [ "\"Active code\"" ]
                   } ]
@@ -553,7 +626,7 @@ module.exports['Instance'] = {
         } ],
         "expression" : {
           "type" : "Instance",
-          "localId" : "260",
+          "localId" : "267",
           "resultTypeName" : "{https://github.com/cqframework/cql-execution/simple}Condition",
           "classType" : "{https://github.com/cqframework/cql-execution/simple}Condition",
           "annotation" : [ ],
@@ -561,7 +634,7 @@ module.exports['Instance'] = {
             "name" : "code",
             "value" : {
               "type" : "CodeRef",
-              "localId" : "262",
+              "localId" : "269",
               "resultTypeName" : "{urn:hl7-org:elm-types:r1}Code",
               "name" : "Viral pharyngitis code",
               "annotation" : [ ]
@@ -570,7 +643,7 @@ module.exports['Instance'] = {
             "name" : "status",
             "value" : {
               "type" : "CodeRef",
-              "localId" : "263",
+              "localId" : "270",
               "resultTypeName" : "{urn:hl7-org:elm-types:r1}Code",
               "name" : "Active code",
               "annotation" : [ ]
@@ -578,7 +651,7 @@ module.exports['Instance'] = {
           } ]
         }
       }, {
-        "localId" : "266",
+        "localId" : "273",
         "resultTypeName" : "{urn:hl7-org:elm-types:r1}Decimal",
         "name" : "val",
         "context" : "Patient",
@@ -587,20 +660,20 @@ module.exports['Instance'] = {
           "type" : "Annotation",
           "t" : [ ],
           "s" : {
-            "r" : "266",
+            "r" : "273",
             "s" : [ {
               "value" : [ "", "define ", "val", ": " ]
             }, {
-              "r" : "268",
+              "r" : "275",
               "s" : [ {
-                "r" : "267",
+                "r" : "274",
                 "s" : [ {
                   "value" : [ "QuantityA" ]
                 } ]
               }, {
                 "value" : [ "." ]
               }, {
-                "r" : "268",
+                "r" : "275",
                 "s" : [ {
                   "value" : [ "value" ]
                 } ]
@@ -610,13 +683,13 @@ module.exports['Instance'] = {
         } ],
         "expression" : {
           "type" : "Property",
-          "localId" : "268",
+          "localId" : "275",
           "resultTypeName" : "{urn:hl7-org:elm-types:r1}Decimal",
           "path" : "value",
           "annotation" : [ ],
           "source" : {
             "type" : "ExpressionRef",
-            "localId" : "267",
+            "localId" : "274",
             "resultTypeName" : "{urn:hl7-org:elm-types:r1}Quantity",
             "name" : "QuantityA",
             "annotation" : [ ]
