@@ -430,7 +430,11 @@ export class Context {
       return false;
     }
 
-    // returns trune only when the given value is an instance of the given class, not a subclass.
+    // Returns true only when the given value is an instance of the given class, not a subclass.
+    // NOTE: if the instance and class are from mismatched cql-execution versions within the same runtime,
+    // then this may return a false negative. However a false negative from this function,
+    // when called from matchesNamedTypeSpecifier, will result in an overall false positive for that type-test.
+    // As noted elsewhere, we accept the risk of false positives, in order to avoid type-testing false negatives.
     return Object.getPrototypeOf(value) === klass.prototype;
   }
 
