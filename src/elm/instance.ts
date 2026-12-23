@@ -1,8 +1,14 @@
 import { Expression } from './expression';
 import { Quantity } from '../datatypes/quantity';
-import { Code, Concept } from '../datatypes/datatypes';
+import { Code, Concept, Ratio } from '../datatypes/datatypes';
 import { Context } from '../runtime/context';
 import { build } from './builder';
+import {
+  ELM_CODE_TYPE,
+  ELM_CONCEPT_TYPE,
+  ELM_QUANTITY_TYPE,
+  ELM_RATIO_TYPE
+} from '../util/elmTypes';
 
 class Element {
   name: string;
@@ -33,12 +39,14 @@ export class Instance extends Expression {
       obj[el.name] = await el.exec(ctx);
     }
     switch (this.classType) {
-      case '{urn:hl7-org:elm-types:r1}Quantity':
+      case ELM_QUANTITY_TYPE:
         return new Quantity(obj.value, obj.unit);
-      case '{urn:hl7-org:elm-types:r1}Code':
+      case ELM_CODE_TYPE:
         return new Code(obj.code, obj.system, obj.version, obj.display);
-      case '{urn:hl7-org:elm-types:r1}Concept':
+      case ELM_CONCEPT_TYPE:
         return new Concept(obj.codes, obj.display);
+      case ELM_RATIO_TYPE:
+        return new Ratio(obj.numerator, obj.denominator);
       default:
         return obj;
     }
