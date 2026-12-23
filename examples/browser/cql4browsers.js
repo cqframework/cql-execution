@@ -8566,6 +8566,7 @@ class Context {
             dt.Quantity,
             dt.Ratio,
             dt.ValueSet,
+            dt.CQLValueSet,
             dt.Vocabulary
         ]) {
             if (this.isDirectInstanceOf(val, klass)) {
