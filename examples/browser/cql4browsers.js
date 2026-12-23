@@ -4826,6 +4826,7 @@ const expression_1 = require("./expression");
 const quantity_1 = require("../datatypes/quantity");
 const datatypes_1 = require("../datatypes/datatypes");
 const builder_1 = require("./builder");
+const elmTypes_1 = require("../util/elmTypes");
 class Element {
     constructor(json) {
         this.name = json.name;
@@ -4847,12 +4848,14 @@ class Instance extends expression_1.Expression {
             obj[el.name] = await el.exec(ctx);
         }
         switch (this.classType) {
-            case '{urn:hl7-org:elm-types:r1}Quantity':
+            case elmTypes_1.ELM_QUANTITY_TYPE:
                 return new quantity_1.Quantity(obj.value, obj.unit);
-            case '{urn:hl7-org:elm-types:r1}Code':
+            case elmTypes_1.ELM_CODE_TYPE:
                 return new datatypes_1.Code(obj.code, obj.system, obj.version, obj.display);
-            case '{urn:hl7-org:elm-types:r1}Concept':
+            case elmTypes_1.ELM_CONCEPT_TYPE:
                 return new datatypes_1.Concept(obj.codes, obj.display);
+            case elmTypes_1.ELM_RATIO_TYPE:
+                return new datatypes_1.Ratio(obj.numerator, obj.denominator);
             default:
                 return obj;
         }
@@ -4860,7 +4863,7 @@ class Instance extends expression_1.Expression {
 }
 exports.Instance = Instance;
 
-},{"../datatypes/datatypes":6,"../datatypes/quantity":11,"./builder":16,"./expression":22}],26:[function(require,module,exports){
+},{"../datatypes/datatypes":6,"../datatypes/quantity":11,"../util/elmTypes":54,"./builder":16,"./expression":22}],26:[function(require,module,exports){
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -8576,7 +8579,11 @@ class Context {
         if (value === null || (typeof value !== 'object' && typeof value !== 'function')) {
             return false;
         }
-        // returns trune only when the given value is an instance of the given class, not a subclass.
+        // Returns true only when the given value is an instance of the given class, not a subclass.
+        // NOTE: if the instance and class are from mismatched cql-execution versions within the same runtime,
+        // then this may return a false negative. However a false negative from this function,
+        // when called from matchesNamedTypeSpecifier, will result in an overall false positive for that type-test.
+        // As noted elsewhere, we accept the risk of false positives, in order to avoid type-testing false negatives.
         return Object.getPrototypeOf(value) === klass.prototype;
     }
     matchesInstanceType(val, inst) {
@@ -9175,10 +9182,11 @@ exports.AnnotatedError = AnnotatedError;
 },{}],54:[function(require,module,exports){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ELM_CHOICE_TYPE_SPECIFIER = exports.ELM_INTERVAL_TYPE_SPECIFIER = exports.ELM_TUPLE_TYPE_SPECIFIER = exports.ELM_LIST_TYPE_SPECIFIER = exports.ELM_NAMED_TYPE_SPECIFIER = exports.ELM_TIME_TYPE = exports.ELM_STRING_TYPE = exports.ELM_RATIO_TYPE = exports.ELM_QUANTITY_TYPE = exports.ELM_LONG_TYPE = exports.ELM_INTEGER_TYPE = exports.ELM_DECIMAL_TYPE = exports.ELM_DATETIME_TYPE = exports.ELM_DATE_TYPE = exports.ELM_CONCEPT_TYPE = exports.ELM_BOOLEAN_TYPE = exports.ELM_ANY_TYPE = void 0;
+exports.ELM_CHOICE_TYPE_SPECIFIER = exports.ELM_INTERVAL_TYPE_SPECIFIER = exports.ELM_TUPLE_TYPE_SPECIFIER = exports.ELM_LIST_TYPE_SPECIFIER = exports.ELM_NAMED_TYPE_SPECIFIER = exports.ELM_TIME_TYPE = exports.ELM_STRING_TYPE = exports.ELM_RATIO_TYPE = exports.ELM_QUANTITY_TYPE = exports.ELM_LONG_TYPE = exports.ELM_INTEGER_TYPE = exports.ELM_DECIMAL_TYPE = exports.ELM_DATETIME_TYPE = exports.ELM_DATE_TYPE = exports.ELM_CONCEPT_TYPE = exports.ELM_CODE_TYPE = exports.ELM_BOOLEAN_TYPE = exports.ELM_ANY_TYPE = void 0;
 // Simple Types
 exports.ELM_ANY_TYPE = '{urn:hl7-org:elm-types:r1}Any';
 exports.ELM_BOOLEAN_TYPE = '{urn:hl7-org:elm-types:r1}Boolean';
+exports.ELM_CODE_TYPE = '{urn:hl7-org:elm-types:r1}Code';
 exports.ELM_CONCEPT_TYPE = '{urn:hl7-org:elm-types:r1}Concept';
 exports.ELM_DATE_TYPE = '{urn:hl7-org:elm-types:r1}Date';
 exports.ELM_DATETIME_TYPE = '{urn:hl7-org:elm-types:r1}DateTime';
