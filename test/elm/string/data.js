@@ -4275,6 +4275,8 @@ using Simple version '1.0.0'
 context Patient
 define ElevenLetters: Length('Hello World')
 define NullString: Length(null as String)
+define NullStringReference: null as String
+define NullStringReferenceLength: Length(NullStringReference)
 */
 
 module.exports['Length'] = {
@@ -4289,7 +4291,7 @@ module.exports['Length'] = {
       "type" : "Annotation",
       "t" : [ ],
       "s" : {
-        "r" : "224",
+        "r" : "241",
         "s" : [ {
           "value" : [ "", "library TestSnippet version '1'" ]
         } ]
@@ -4474,6 +4476,101 @@ module.exports['Length'] = {
               "name" : "{urn:hl7-org:elm-types:r1}String",
               "annotation" : [ ]
             }
+          }
+        }
+      }, {
+        "localId" : "235",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+        "name" : "NullStringReference",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "235",
+            "s" : [ {
+              "value" : [ "", "define ", "NullStringReference", ": " ]
+            }, {
+              "r" : "236",
+              "s" : [ {
+                "r" : "237",
+                "value" : [ "null", " as " ]
+              }, {
+                "r" : "238",
+                "s" : [ {
+                  "value" : [ "String" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "As",
+          "localId" : "236",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+          "strict" : false,
+          "annotation" : [ ],
+          "signature" : [ ],
+          "operand" : {
+            "type" : "Null",
+            "localId" : "237",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Any",
+            "annotation" : [ ]
+          },
+          "asTypeSpecifier" : {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "238",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+            "name" : "{urn:hl7-org:elm-types:r1}String",
+            "annotation" : [ ]
+          }
+        }
+      }, {
+        "localId" : "241",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
+        "name" : "NullStringReferenceLength",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "241",
+            "s" : [ {
+              "value" : [ "", "define ", "NullStringReferenceLength", ": " ]
+            }, {
+              "r" : "246",
+              "s" : [ {
+                "value" : [ "Length", "(" ]
+              }, {
+                "r" : "242",
+                "s" : [ {
+                  "value" : [ "NullStringReference" ]
+                } ]
+              }, {
+                "value" : [ ")" ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Length",
+          "localId" : "246",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "247",
+            "name" : "{urn:hl7-org:elm-types:r1}String",
+            "annotation" : [ ]
+          } ],
+          "operand" : {
+            "type" : "ExpressionRef",
+            "localId" : "242",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}String",
+            "name" : "NullStringReference",
+            "annotation" : [ ]
           }
         }
       } ]

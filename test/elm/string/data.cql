@@ -37,6 +37,8 @@ define SplitOnMatchesAllNull: SplitOnMatches(null, null)
 // @Test: Length
 define ElevenLetters: Length('Hello World')
 define NullString: Length(null as String)
+define NullStringReference: null as String
+define NullStringReferenceLength: Length(NullStringReference)
 
 // @Test: Upper
 define LowerC: Upper('abcdefg123')
