@@ -328,6 +328,60 @@ describe('getProductOfUnits', () => {
     getProductOfUnits('m/L', 'L/g').should.equal('m/g');
     getProductOfUnits('m/mol', 'L/g').should.equal('m.L/(mol.g)');
   });
+
+  it('should handle negative powers in the units', () => {
+    getProductOfUnits('m', 'm-1').should.equal('1');
+    getProductOfUnits('m-1', 'm').should.equal('1');
+    getProductOfUnits('m', 's-1').should.equal('m/s');
+    getProductOfUnits('m-1', 'm-1').should.equal('/m2');
+    getProductOfUnits('m-1', 'm3').should.equal('m2');
+    getProductOfUnits('mg.kg-1', 'kg').should.equal('mg');
+    getProductOfUnits('mg.kg-1.h-1', 'kg').should.equal('mg/h');
+    getProductOfUnits('m/s-1', 'g').should.equal('m.s.g');
+    getProductOfUnits('10*-3', 'L').should.equal('L/10*3');
+  });
+
+  it('should read repeated divisors from left to right', () => {
+    // UCUM reads mg/kg/d as mg/(kg.d)
+    getProductOfUnits('mg/kg/d', 'kg').should.equal('mg/d');
+    getProductOfUnits('ug/kg/min', 'min').should.equal('ug/kg');
+    getProductOfUnits('min', 'ug/kg/min').should.equal('ug/kg');
+    getProductOfUnits('mg/kg/d', 'kg/h').should.equal('mg/(d.h)');
+  });
+
+  it('should handle parentheses in the units', () => {
+    getProductOfUnits('mg/(kg.h)', 'kg').should.equal('mg/h');
+    getProductOfUnits('(mg/kg)/(d/g)', 'kg').should.equal('mg.g/d');
+    getProductOfUnits('mg/(kg/(L/h))', 'h').should.equal('mg.L/kg');
+  });
+
+  it('should not split inside annotations', () => {
+    getProductOfUnits('mL/min/{1.73_m2}', 'min').should.equal('mL/({1.73_m2})');
+  });
+
+  it('should return null when the product is not a valid unit', () => {
+    // valid alone, but ucum-lhc does not accept it next to another unit
+    should(getProductOfUnits('B[10.nV]', 'g')).be.null();
+  });
+
+  it('should ignore spaces around a unit', () => {
+    getProductOfUnits('g/kg ', 'kg').should.equal('g');
+  });
+
+  it('should repeat numbers and annotated units, which cannot take a power', () => {
+    getProductOfUnits('mmol{creat}', 'mmol{creat}').should.equal('mmol{creat}.mmol{creat}');
+    getProductOfUnits('{score}', '{score}').should.equal('{score}.{score}');
+    getProductOfUnits('2.m', '2.m').should.equal('2.2.m2');
+    getProductOfUnits('g/(24.h)', 'g/(24.h)').should.equal('g2/(24.24.h2)');
+    getProductOfUnits('g/(24.h)', 'h').should.equal('g/24');
+  });
+
+  it('should leave the unit as written when the other unit is 1', () => {
+    getProductOfUnits('mg.kg-1', '1').should.equal('mg.kg-1');
+    getProductOfUnits('1', 'mg.kg-1').should.equal('mg.kg-1');
+    getProductOfUnits('mL/min/{1.73_m2}', '1').should.equal('mL/min/{1.73_m2}');
+    getProductOfUnits('m-1', '').should.equal('m-1');
+  });
 });
 
 describe('getQuotientOfUnits', () => {
