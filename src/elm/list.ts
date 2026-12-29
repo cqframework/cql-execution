@@ -174,11 +174,12 @@ export class Flatten extends Expression {
 
   async exec(ctx: Context) {
     const arg = await this.execArgs(ctx);
-    if (typeIsArray(arg) && (arg as any[]).every(x => typeIsArray(x))) {
-      return (arg as any[]).reduce((x, y) => x.concat(y), []);
-    } else {
+    if (!typeIsArray(arg)) {
       return arg;
     }
+    // A null list contributes no elements. Anything else that isn't a list
+    // is kept as a single element.
+    return (arg as any[]).filter(x => x != null).flat();
   }
 }
 
