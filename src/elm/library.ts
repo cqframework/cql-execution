@@ -28,6 +28,8 @@ export class Library {
     // identifier
     this.name = json.library.identifier?.id;
     this.version = json.library.identifier?.version;
+    // translation errors
+    assertNoTranslationErrors(json, this.name, this.version);
     // usings
     const usingDefs = (json.library.usings && json.library.usings.def) || [];
     this.usings = usingDefs
@@ -126,4 +128,37 @@ export class Library {
   getParameter(name: string) {
     return this.parameters[name];
   }
+}
+
+const MAX_REPORTED_TRANSLATION_ERRORS = 5;
+
+/**
+ * Throws an error if the ELM has annotations for CQL-to-ELM translation errors. The translator
+ * still writes ELM when the CQL has errors, but replaces each definition it could not translate
+ * with a Null expression. Executing that ELM would return null for those definitions (and for
+ * anything computed from them) without any indication that the logic was never translated.
+ */
+function assertNoTranslationErrors(json: any, name?: string, version?: string) {
+  const annotations = json.library.annotation;
+  if (!Array.isArray(annotations)) {
+    return;
+  }
+  const errors = annotations.filter(
+    (a: any) => a?.type === 'CqlToElmError' && a.errorSeverity === 'error'
+  );
+  if (errors.length === 0) {
+    return;
+  }
+  const messages = errors.slice(0, MAX_REPORTED_TRANSLATION_ERRORS).map((e: any) => {
+    const position = e.startLine != null ? `[${e.startLine}:${e.startChar ?? 0}] ` : '';
+    return `${position}${e.message}`;
+  });
+  if (errors.length > messages.length) {
+    messages.push(`(${errors.length - messages.length} more)`);
+  }
+  const identifier = `${name ?? '(unknown)'}${version ? `|${version}` : ''}`;
+  throw new Error(
+    `Library ${identifier} has ${errors.length} CQL-to-ELM translation ` +
+      `${errors.length === 1 ? 'error' : 'errors'} and cannot be executed: ${messages.join(' ')}`
+  );
 }
