@@ -36,6 +36,9 @@ JSON.stringify({ value: myDecimal }) // '{"value":3}'
 Note: if using [cql-exec-fhir](https://github.com/cqframework/cql-exec-fhir), v2.2.0 of that library is required for Decimal support, and is also backwards compatible with earlier versions of `cql-execution`.
 
 
+### Errors for ELM Types That Are Not Implemented
+An ELM expression whose `type` has no implementation in `cql-execution` (for example, `InCodeSystem`, `Subsumes` or `ToChars`) now raises an `Unimplemented Expression: <type>` error when it is evaluated. Previous versions built such an expression as `null`, so it evaluated to `null` as the operand of a unary operator or as a whole definition, and caused a `TypeError` as an operand of other operators. A library that contains such an expression still loads, and definitions that do not evaluate it are not affected.
+
 ### Removal of cql4browsers.js
 Previous versions of the CQL Execution package included a browserified distribution of the library called cql4browsers.js. cql-execution 4.0 no longer packages this file since it is preferable for library consumers to transpile the library for browser environments themselves. See `examples/browser` for an example of how to do this using `esbuild`.
 
