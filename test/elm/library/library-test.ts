@@ -3,7 +3,7 @@ import setup from '../../setup';
 const data = require('./data');
 const dataWithNamespace = require('./data-with-namespace');
 import { equivalent } from '../../../src/util/comparison';
-import { Repository, Code } from '../../../src/cql';
+import { Repository, Code, Library, Executor, PatientSource } from '../../../src/cql';
 
 const { p1, p2 } = require('./patients');
 
@@ -235,5 +235,120 @@ describe('Using CommonLib and CommonLib2 with namespace support', () => {
     const sortUsingFunctionLocalId =
       this.lib.includes.common2.expressions.SortUsingFunction.localId;
     should.exist(this.common2LocalIdObject[sortUsingFunctionLocalId]);
+  });
+});
+
+// NOTE: These use hand-written ELM, since the test data generator only writes ELM for CQL that
+//       translates without errors. The ELM has the form that CQL-to-ELM writes for:
+//         library WithErrors version '1'
+//         define Broken: 1 + 'a'
+//         define Sound: 1
+describe('Library with CQL-to-ELM translation errors', () => {
+  const INFO = { type: 'CqlToElmInfo', translatorVersion: '4.2.0', signatureLevel: 'Overloads' };
+  const ERROR = {
+    type: 'CqlToElmError',
+    libraryId: 'WithErrors',
+    libraryVersion: '1',
+    startLine: 2,
+    startChar: 16,
+    endLine: 2,
+    endChar: 22,
+    message:
+      'Could not resolve call to operator Add with signature (System.Integer,System.String).',
+    errorType: 'semantic',
+    errorSeverity: 'error'
+  };
+  const WARNING = {
+    type: 'CqlToElmError',
+    libraryId: 'WithErrors',
+    libraryVersion: '1',
+    startLine: 3,
+    startChar: 15,
+    endLine: 3,
+    endChar: 15,
+    message: 'An example of a warning.',
+    errorType: 'semantic',
+    errorSeverity: 'warning'
+  };
+  const withAnnotations = (id: string, annotation: any[], includes: any[] = []) => ({
+    library: {
+      annotation,
+      identifier: { id, version: '1' },
+      schemaIdentifier: { id: 'urn:hl7-org:elm', version: 'r1' },
+      usings: { def: [{ localIdentifier: 'System', uri: 'urn:hl7-org:elm-types:r1' }] },
+      includes: { def: includes },
+      statements: {
+        def: [
+          // The translator replaces a definition that has an error with a Null expression
+          {
+            name: 'Broken',
+            context: 'Patient',
+            accessLevel: 'Public',
+            expression: { type: 'Null' }
+          },
+          {
+            name: 'Sound',
+            context: 'Patient',
+            accessLevel: 'Public',
+            expression: {
+              valueType: '{urn:hl7-org:elm-types:r1}Integer',
+              value: '1',
+              type: 'Literal'
+            }
+          }
+        ]
+      }
+    }
+  });
+
+  it('should refuse to load a library that has an error annotation', () => {
+    should(() => new Library(withAnnotations('WithErrors', [INFO, ERROR]))).throw(
+      /WithErrors\|1 .*translation error.*2:16.*Could not resolve call to operator Add/
+    );
+  });
+
+  it('should include the number of errors in the message', () => {
+    const second = { ...ERROR, startLine: 4, message: 'Another error.' };
+    should(() => new Library(withAnnotations('WithErrors', [INFO, ERROR, second]))).throw(
+      /2 CQL-to-ELM translation errors/
+    );
+  });
+
+  it('should list at most five errors and count the rest', () => {
+    const errors = [1, 2, 3, 4, 5, 6, 7].map(n => ({ ...ERROR, message: `Error ${n}.` }));
+    should(() => new Library(withAnnotations('WithErrors', [INFO, ...errors]))).throw(
+      /7 CQL-to-ELM translation errors.*Error 5\. \(2 more\)$/
+    );
+  });
+
+  it('should report an error that has no position', () => {
+    const noPosition = { type: 'CqlToElmError', message: 'No position.', errorSeverity: 'error' };
+    should(() => new Library(withAnnotations('WithErrors', [noPosition]))).throw(
+      /cannot be executed: No position\.$/
+    );
+  });
+
+  it('should refuse a library whose included library has an error annotation', () => {
+    const main = withAnnotations(
+      'Main',
+      [INFO],
+      [{ localIdentifier: 'WithErrors', path: 'WithErrors', version: '1' }]
+    );
+    const included = withAnnotations('WithErrors', [INFO, ERROR]);
+    should(() => new Library(main, new Repository({ main, included }))).throw(
+      /WithErrors\|1 .*translation error/
+    );
+  });
+
+  it('should load and execute a library that has only a warning annotation', async () => {
+    const lib = new Library(withAnnotations('WithWarning', [INFO, WARNING]));
+    const results = await new Executor(lib).exec(new PatientSource([{ id: '1' }]));
+    results.patientResults['1'].Sound.should.equal(1);
+  });
+
+  it('should load a library that has no annotations', () => {
+    const json = withAnnotations('NoAnnotations', []);
+    delete (json.library as any).annotation;
+    should.exist(new Library(json).expressions.Sound);
   });
 });

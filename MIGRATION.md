@@ -36,6 +36,9 @@ JSON.stringify({ value: myDecimal }) // '{"value":3}'
 Note: if using [cql-exec-fhir](https://github.com/cqframework/cql-exec-fhir), v2.2.0 of that library is required for Decimal support, and is also backwards compatible with earlier versions of `cql-execution`.
 
 
+### Libraries With Translation Errors Are Refused
+The CQL-to-ELM translator writes ELM even when the CQL has errors: it records each error as a `CqlToElmError` annotation on the library and replaces each definition it could not translate with a `Null` expression. Previous versions of `cql-execution` executed such ELM, so those definitions (and anything computed from them) evaluated to `null` with no error. The `Library` constructor now throws an error, listing the translation errors, when the ELM has a `CqlToElmError` annotation whose `errorSeverity` is `error`. This also applies to included libraries resolved through a `Repository`. Annotations with other severities (e.g., `warning`) are not affected.
+
 ### Removal of cql4browsers.js
 Previous versions of the CQL Execution package included a browserified distribution of the library called cql4browsers.js. cql-execution 4.0 no longer packages this file since it is preferable for library consumers to transpile the library for browser environments themselves. See `examples/browser` for an example of how to do this using `esbuild`.
 
