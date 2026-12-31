@@ -157,6 +157,16 @@ describe('Quantity', () => {
     subtract.equals(new Quantity(0.5, 'm')).should.be.true();
   });
 
+  it('should cancel units when multiplying a dose by weight or time', () => {
+    const daily = new Quantity(5, 'mg/kg/d').multiplyBy(new Quantity(70, 'kg'));
+    daily.unit.should.equal('mg/d');
+    daily.after(new Quantity(300, 'mg/d')).should.be.true();
+
+    const single = new Quantity(5, 'mg.kg-1').multiplyBy(new Quantity(70, 'kg'));
+    single.unit.should.equal('mg');
+    single.after(new Quantity(300, 'mg')).should.be.true();
+  });
+
   it('should return null when units are mismatched and cannot be converted', () => {
     const add = MathUtil.add(new Quantity(8, 'cm'), new Quantity(2, 'g'));
     should.not.exist(add);

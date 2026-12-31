@@ -176,40 +176,20 @@ export function getProductOfUnits(unit1: any, unit2: any): any {
     return null;
   }
 
-  // If either unit contains a divisor,combine the numerators and denominators, then divide
-  if (unit1.indexOf('/') >= 0 || unit2.indexOf('/') >= 0) {
-    // NOTE: We're not trying to get perfection on unit simplification, but doing what is reasonable
-    const match1 = unit1.match(/([^/]*)(\/(.*))?/);
-    const match2 = unit2.match(/([^/]*)(\/(.*))?/);
-    // In the previous regexes, numerator is match[1], denominator is match[3]
-    const newNum = getProductOfUnits(match1[1], match2[1]);
-    const newDen = getProductOfUnits(match1[3], match2[3]);
-    return getQuotientOfUnits(newNum, newDen);
+  // Multiplying by 1 changes nothing, so keep the other unit as it was written
+  if (unit2 === '1') {
+    return fixUnit(unit1);
+  } else if (unit1 === '1') {
+    return fixUnit(unit2);
   }
 
-  // Get all the individual units being combined, accounting for multipliers (e.g., 'm.L'),
-  // and then group like base units to combine powers (and remove '1's since they are no-ops)
-  // e.g., 'm.L' * 'm' ==> { m: 2, L: 1}; 'm.L' * '1' ==> { m: 1, L: 1 }; '1' : '1' ==> { }
-  const factorPowerMap = new Map();
-  const factors = [...unit1.split('.'), ...unit2.split('.')];
-  factors.forEach(factor => {
-    const [baseUnit, power] = getBaseUnitAndPower(factor);
-    if (baseUnit === '1' || power === 0) {
-      // skip factors that are 1 since 1 * N is N.
-      return;
-    }
-    const accumulatedPower = (factorPowerMap.get(baseUnit) || 0) + power;
-    factorPowerMap.set(baseUnit, accumulatedPower);
-  });
-
-  // Loop through the factor map, rebuilding each factor w/ combined power and join them all
-  // back via the multiplier '.', treating a final '' (no non-1 units) as '1'
-  // e.g.,  { m: 2, L: 1 } ==> 'm2.L'
-  return fixUnit(
-    Array.from(factorPowerMap.entries())
-      .map(([base, power]) => `${base}${power > 1 ? power : ''}`)
-      .join('.')
-  );
+  // Group like base units to combine powers
+  // e.g., 'm.L' * 'm' ==> { m: 2, L: 1 }; 'mg/kg/d' * 'kg' ==> { mg: 1, kg: 0, d: -1 }
+  const factorPowerMap = new Map<string, number>();
+  addFactorPowers(unit1, factorPowerMap);
+  addFactorPowers(unit2, factorPowerMap);
+  const product = buildUnit(factorPowerMap);
+  return checkUnit(product).valid ? product : null;
 }
 
 export function getQuotientOfUnits(unit1: any, unit2: any) {
@@ -236,21 +216,7 @@ export function getQuotientOfUnits(unit1: any, unit2: any) {
       factorPowerMap.set(baseUnit, accumulatedPower);
     });
 
-    // Construct the numerator from factors with positive power, and denominator from factors
-    // with negative power, filtering out base `1` and power 0 (which is also 1).
-    // e.g. numerator:   { m: 2, L: -2 } ==> 'm2'; { 1: 1, L: -1 } => ''
-    // e.g. denominator: { m: 2, L: -2 } ==> 'L2'; { 1: 1, L: -1 } => 'L'
-    const numerator = Array.from(factorPowerMap.entries())
-      .filter(([base, power]) => base !== '1' && power > 0)
-      .map(([base, power]) => `${base}${power > 1 ? power : ''}`)
-      .join('.');
-    let denominator = Array.from(factorPowerMap.entries())
-      .filter(([base, power]) => base !== '1' && power < 0)
-      .map(([base, power]) => `${base}${power < -1 ? power * -1 : ''}`)
-      .join('.');
-    // wrap the denominator in parentheses if necessary
-    denominator = /[.]/.test(denominator) ? `(${denominator})` : denominator;
-    return fixUnit(`${numerator}${denominator !== '' ? '/' + denominator : ''}`);
+    return buildUnit(factorPowerMap);
   }
 
   // One of the units had a divisor, so don't try to be too smart; just construct it from the parts
@@ -273,6 +239,57 @@ export function getQuotientOfUnits(unit1: any, unit2: any) {
 }
 
 // UNEXPORTED FUNCTIONS
+
+// Adds the power of each factor in the unit to the map. UCUM evaluates '.' and '/' from left to
+// right, so in 'mg/kg/d' both kg and d are divisors.
+function addFactorPowers(unit: string, factorPowerMap: Map<string, number>) {
+  let sign = 1;
+  const groupSigns = [sign];
+  // Annotations (e.g., '{1.73_m2}') and brackets (e.g., 'B[10.nV]') can contain operators, so match
+  // them whole
+  for (const [token] of unit.matchAll(/[./()]|(?:\{[^}]*\}|\[[^\]]*\]|[^./(){[\s])+/g)) {
+    const groupSign = groupSigns[groupSigns.length - 1];
+    if (token === '.') {
+      sign = groupSign;
+    } else if (token === '/') {
+      sign = -groupSign;
+    } else if (token === '(') {
+      groupSigns.push(sign);
+    } else if (token === ')') {
+      groupSigns.pop();
+    } else {
+      const [baseUnit, power] = getBaseUnitAndPower(token);
+      factorPowerMap.set(baseUnit, (factorPowerMap.get(baseUnit) || 0) + sign * power);
+    }
+  }
+}
+
+function buildUnit(factorPowerMap: Map<string, number>) {
+  // Construct the numerator from factors with positive power, and denominator from factors
+  // with negative power, filtering out base `1` and power 0 (which is also 1).
+  // e.g. numerator:   { m: 2, L: -2 } ==> 'm2'; { 1: 1, L: -1 } => ''
+  // e.g. denominator: { m: 2, L: -2 } ==> 'L2'; { 1: 1, L: -1 } => 'L'
+  const numerator = Array.from(factorPowerMap.entries())
+    .filter(([base, power]) => base !== '1' && power > 0)
+    .map(([base, power]) => buildFactor(base, power))
+    .join('.');
+  let denominator = Array.from(factorPowerMap.entries())
+    .filter(([base, power]) => base !== '1' && power < 0)
+    .map(([base, power]) => buildFactor(base, power * -1))
+    .join('.');
+  // wrap the denominator in parentheses if necessary
+  denominator = /[.]/.test(denominator) ? `(${denominator})` : denominator;
+  return fixUnit(`${numerator}${denominator !== '' ? '/' + denominator : ''}`);
+}
+
+function buildFactor(base: string, power: number) {
+  // A power after a number would read as more digits (24 squared is not '242'), and a power after an
+  // annotation is not valid, so repeat those instead
+  if (/^\d+$|\}$/.test(base)) {
+    return Array(power).fill(base).join('.');
+  }
+  return `${base}${power > 1 ? power : ''}`;
+}
 
 function convertToBaseUnit(fromVal: Decimal, fromUnit: any, toBaseUnit: any) {
   const fromPower = getBaseUnitAndPower(fromUnit)[1];
