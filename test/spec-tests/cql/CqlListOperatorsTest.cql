@@ -138,11 +138,9 @@ define "Distinct": Tuple{
 
 define "Equal": Tuple{
   "EqualNullNull": Tuple{
-    skipped: 'Wrong output: According to spec, if either list contains a null, the result is null'
-    /*
     expression: {null} = {null},
     output: true
-    */  },
+  },
   "EqualEmptyListNull": Tuple{
     expression: {} as List<String> = null,
     output: null
