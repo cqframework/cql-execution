@@ -121,7 +121,9 @@ describe('SystemInstanceCreator', () => {
     should(ratio).be.instanceof(Ratio);
     should(ratio.numerator).equal(numerator);
     should(ratio.denominator).equal(denominator);
-    should(ratio.equals(new Ratio(new Quantity(2, 'mg'), new Quantity(4, 'mL')))).be.true();
+    const scaledRatio = new Ratio(new Quantity(2, 'mg'), new Quantity(4, 'mL'));
+    should(ratio.equals(scaledRatio)).be.false();
+    should(ratio.equivalent(scaledRatio)).be.true();
   });
 
   it('should reject ratios missing either quantity', () => {
