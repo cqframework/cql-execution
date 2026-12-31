@@ -42146,6 +42146,8 @@ define Lists: Length({ {1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}})
 define Tuples: Length({ Tuple{a: 1, b: 2, c: 3}, Tuple{a: 24, b: 25, c: 26} })
 define Empty: Length(List<Integer>{})
 define NullValue: Length(null as List<Integer>)
+define NullList: null as List<Integer>
+define NullListLength: Length(NullList)
 */
 
 module.exports['Length'] = {
@@ -42160,7 +42162,7 @@ module.exports['Length'] = {
       "type" : "Annotation",
       "t" : [ ],
       "s" : {
-        "r" : "358",
+        "r" : "389",
         "s" : [ {
           "value" : [ "", "library TestSnippet version '1'" ]
         } ]
@@ -43168,6 +43170,159 @@ module.exports['Length'] = {
                 "type" : "NamedTypeSpecifier",
                 "localId" : "362",
                 "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
+                "name" : "{urn:hl7-org:elm-types:r1}Integer",
+                "annotation" : [ ]
+              }
+            }
+          }
+        }
+      }, {
+        "localId" : "376",
+        "name" : "NullList",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "376",
+            "s" : [ {
+              "value" : [ "", "define ", "NullList", ": " ]
+            }, {
+              "r" : "377",
+              "s" : [ {
+                "r" : "378",
+                "value" : [ "null", " as " ]
+              }, {
+                "r" : "379",
+                "s" : [ {
+                  "value" : [ "List<" ]
+                }, {
+                  "r" : "380",
+                  "s" : [ {
+                    "value" : [ "Integer" ]
+                  } ]
+                }, {
+                  "value" : [ ">" ]
+                } ]
+              } ]
+            } ]
+          }
+        } ],
+        "resultTypeSpecifier" : {
+          "type" : "ListTypeSpecifier",
+          "localId" : "385",
+          "annotation" : [ ],
+          "elementType" : {
+            "type" : "NamedTypeSpecifier",
+            "localId" : "386",
+            "name" : "{urn:hl7-org:elm-types:r1}Integer",
+            "annotation" : [ ]
+          }
+        },
+        "expression" : {
+          "type" : "As",
+          "localId" : "377",
+          "strict" : false,
+          "annotation" : [ ],
+          "resultTypeSpecifier" : {
+            "type" : "ListTypeSpecifier",
+            "localId" : "383",
+            "annotation" : [ ],
+            "elementType" : {
+              "type" : "NamedTypeSpecifier",
+              "localId" : "384",
+              "name" : "{urn:hl7-org:elm-types:r1}Integer",
+              "annotation" : [ ]
+            }
+          },
+          "signature" : [ ],
+          "operand" : {
+            "type" : "Null",
+            "localId" : "378",
+            "resultTypeName" : "{urn:hl7-org:elm-types:r1}Any",
+            "annotation" : [ ]
+          },
+          "asTypeSpecifier" : {
+            "type" : "ListTypeSpecifier",
+            "localId" : "379",
+            "annotation" : [ ],
+            "resultTypeSpecifier" : {
+              "type" : "ListTypeSpecifier",
+              "localId" : "381",
+              "annotation" : [ ],
+              "elementType" : {
+                "type" : "NamedTypeSpecifier",
+                "localId" : "382",
+                "name" : "{urn:hl7-org:elm-types:r1}Integer",
+                "annotation" : [ ]
+              }
+            },
+            "elementType" : {
+              "type" : "NamedTypeSpecifier",
+              "localId" : "380",
+              "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
+              "name" : "{urn:hl7-org:elm-types:r1}Integer",
+              "annotation" : [ ]
+            }
+          }
+        }
+      }, {
+        "localId" : "389",
+        "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
+        "name" : "NullListLength",
+        "context" : "Patient",
+        "accessLevel" : "Public",
+        "annotation" : [ {
+          "type" : "Annotation",
+          "t" : [ ],
+          "s" : {
+            "r" : "389",
+            "s" : [ {
+              "value" : [ "", "define ", "NullListLength", ": " ]
+            }, {
+              "r" : "397",
+              "s" : [ {
+                "value" : [ "Length", "(" ]
+              }, {
+                "r" : "390",
+                "s" : [ {
+                  "value" : [ "NullList" ]
+                } ]
+              }, {
+                "value" : [ ")" ]
+              } ]
+            } ]
+          }
+        } ],
+        "expression" : {
+          "type" : "Length",
+          "localId" : "397",
+          "resultTypeName" : "{urn:hl7-org:elm-types:r1}Integer",
+          "annotation" : [ ],
+          "signature" : [ {
+            "type" : "ListTypeSpecifier",
+            "localId" : "398",
+            "annotation" : [ ],
+            "elementType" : {
+              "type" : "NamedTypeSpecifier",
+              "localId" : "399",
+              "name" : "{urn:hl7-org:elm-types:r1}Integer",
+              "annotation" : [ ]
+            }
+          } ],
+          "operand" : {
+            "type" : "ExpressionRef",
+            "localId" : "390",
+            "name" : "NullList",
+            "annotation" : [ ],
+            "resultTypeSpecifier" : {
+              "type" : "ListTypeSpecifier",
+              "localId" : "391",
+              "annotation" : [ ],
+              "elementType" : {
+                "type" : "NamedTypeSpecifier",
+                "localId" : "392",
                 "name" : "{urn:hl7-org:elm-types:r1}Integer",
                 "annotation" : [ ]
               }

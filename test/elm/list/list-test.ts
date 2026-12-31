@@ -2,6 +2,7 @@ import should from 'should';
 import setup from '../../setup';
 import { getLocalIdByPath } from '../../testHelpers';
 import { Decimal } from '../../../src/datatypes/decimal';
+import * as overloaded from '../../../src/elm/overloaded';
 const data = require('./data');
 
 describe('List', () => {
@@ -1026,6 +1027,23 @@ describe('Length', () => {
 
   it('should return zero for a null list', async function () {
     (await this.nullValue.exec(this.ctx)).should.equal(0);
+  });
+
+  it('should return zero for a null list reference', async function () {
+    should(await this.nullList.exec(this.ctx)).be.null();
+    (await this.nullListLength.exec(this.ctx)).should.equal(0);
+  });
+
+  it('should use the operand type for a null list when there is no signature', async function () {
+    const listType = { type: 'ListTypeSpecifier' };
+    const fromResultType = new overloaded.Length({
+      operand: { type: 'Null', resultTypeSpecifier: listType }
+    });
+    const fromAsType = new overloaded.Length({
+      operand: { type: 'As', operand: { type: 'Null' }, asTypeSpecifier: listType }
+    });
+    (await fromResultType.exec(this.ctx)).should.equal(0);
+    (await fromAsType.exec(this.ctx)).should.equal(0);
   });
 });
 

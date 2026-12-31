@@ -311,19 +311,21 @@ export class ProperContains extends Expression {
 }
 
 export class Length extends Expression {
+  signature?: { type: string }[];
+
   constructor(json: any) {
     super(json);
+    this.signature = json.signature;
   }
 
   async exec(ctx: Context) {
     const arg = await this.execArgs(ctx);
     if (arg != null) {
       return arg.length;
-    } else if ((this.arg as any).asTypeSpecifier.type === ELM_LIST_TYPE_SPECIFIER) {
-      return 0;
-    } else {
-      return null;
     }
+    const typeSpecifier =
+      this.signature?.[0] ?? this.arg?.resultTypeSpecifier ?? (this.arg as any)?.asTypeSpecifier;
+    return typeSpecifier?.type === ELM_LIST_TYPE_SPECIFIER ? 0 : null;
   }
 }
 

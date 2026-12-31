@@ -192,6 +192,16 @@ describe('Length', () => {
   it('should return null when string is null', async function () {
     should(await this.nullString.exec(this.ctx)).be.null();
   });
+
+  it('should return null when a string reference is null', async function () {
+    should(await this.nullStringReference.exec(this.ctx)).be.null();
+    should(await this.nullStringReferenceLength.exec(this.ctx)).be.null();
+  });
+
+  it('should return null when no operand type information is available', async function () {
+    const length = new overloaded.Length({ type: 'Length' });
+    should(await length.exec(this.ctx)).be.null();
+  });
 });
 
 describe('Upper', () => {
