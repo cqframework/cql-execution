@@ -123,7 +123,10 @@ export class StringLiteral extends Literal {
   }
 
   async exec(_ctx: Context) {
-    // TODO: Remove these replacements when CQL-to-ELM fixes bug: https://github.com/cqframework/clinical_quality_language/issues/82
-    return this.value.replace(/\\'/g, "'").replace(/\\"/g, '"');
+    // ELM stores the already-unescaped string. Current translators write the
+    // four-character value a\'b for the CQL literal 'a\\\'b'. Stripping a
+    // backslash before a quote here would change that value. The workaround
+    // for cqframework/clinical_quality_language#82 is no longer needed.
+    return this.value;
   }
 }
