@@ -155,12 +155,24 @@ describe('Equal', () => {
     should(await this.aLtB_Quantity_incompatible.exec(this.ctx)).be.null();
   });
 
-  it('should be true for 10mg:2dL = 15mg:3dL', async function () {
+  it('should be true for 10mg:2dL = 10mg:2dL', async function () {
     (await this.eqRatios.exec(this.ctx)).should.be.true();
   });
 
   it('should be false for 10mg:2dL = 15mg:4dL', async function () {
     (await this.uneqRatios.exec(this.ctx)).should.be.false();
+  });
+
+  it('should be false for 10mg:2dL = 15mg:3dL (same quotient, different numerator and denominator)', async function () {
+    (await this.sameQuotientRatios.exec(this.ctx)).should.be.false();
+  });
+
+  it('should be true for 1:8 = 1:8', async function () {
+    (await this.ratioEqualIsTrue.exec(this.ctx)).should.be.true();
+  });
+
+  it('should be false for 1:8 = 2:16', async function () {
+    (await this.ratioEqualIsFalse.exec(this.ctx)).should.be.false();
   });
 });
 
