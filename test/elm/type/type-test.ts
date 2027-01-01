@@ -232,6 +232,26 @@ describe('IsTupleType', () => {
   it('should correctly reject non-matching types', async function () {
     (await this.tupleOfDecimalsIsTupleOfIntegers.exec(this.ctx)).should.be.false();
   });
+
+  it('should reject tuples with missing or extra elements', function () {
+    const spec = {
+      type: 'TupleTypeSpecifier',
+      element: [
+        {
+          name: 'a',
+          elementType: { type: 'NamedTypeSpecifier', name: '{urn:hl7-org:elm-types:r1}Integer' }
+        },
+        {
+          name: 'b',
+          elementType: { type: 'NamedTypeSpecifier', name: '{urn:hl7-org:elm-types:r1}String' }
+        }
+      ]
+    };
+
+    this.ctx.matchesTypeSpecifier({ a: 1 }, spec).should.be.false();
+    this.ctx.matchesTypeSpecifier({ a: 1, b: 'x', c: true }, spec).should.be.false();
+    this.ctx.matchesTypeSpecifier({ a: 1, b: null }, spec).should.be.true();
+  });
 });
 
 describe('IsChoiceType', () => {
