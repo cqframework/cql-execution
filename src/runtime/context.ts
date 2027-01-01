@@ -334,7 +334,6 @@ export class Context {
   }
 
   matchesTupleTypeSpecifier(val: any, spec: any): boolean {
-    // TODO: Spec is not clear about exactly how tuples should be matched
     return (
       val != null &&
       typeof val === 'object' &&
@@ -345,9 +344,10 @@ export class Context {
       !val.isDateTime &&
       !val.isDate &&
       !val.isQuantity &&
+      Object.keys(val).length === spec.element.length &&
       spec.element.every(
         (x: any) =>
-          typeof val[x.name] === 'undefined' ||
+          Object.prototype.hasOwnProperty.call(val, x.name) &&
           this.matchesTypeSpecifier(val[x.name], x.elementType)
       )
     );
