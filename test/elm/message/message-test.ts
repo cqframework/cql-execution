@@ -1,4 +1,3 @@
-import should from 'should';
 import setup from '../../setup';
 const data = require('./data');
 import { Repository } from '../../../src/cql';
@@ -12,9 +11,8 @@ describe('Message', () => {
     this.ctx.messageListener = messageCollector;
   });
 
-  it('should always return the first argument as-is', async function () {
+  it('should return the source when the condition is false', async function () {
     (await this.oneOverTwo.exec(this.ctx)).should.equalDecimal(0.5);
-    should(await this.oneOverZero.exec(this.ctx)).be.null();
   });
 
   it('should not log a message when the condition is false', async function () {
@@ -22,8 +20,10 @@ describe('Message', () => {
     messageCollector.messages.length.should.equal(0);
   });
 
-  it('should log a message when the condition is true', async function () {
-    await this.oneOverZero.exec(this.ctx);
+  it('should log a message and stop evaluation when severity is Error', async function () {
+    await this.oneOverZero
+      .exec(this.ctx)
+      .should.be.rejectedWith(/DivideByZero: Cannot divide by zero/);
     messageCollector.messages.length.should.equal(1);
     messageCollector.messages[0].should.equal('Error: [DivideByZero] Cannot divide by zero (null)');
   });
@@ -38,9 +38,8 @@ describe('Retrieve', () => {
     this.ctx.messageListener = messageCollector;
   });
 
-  it('should always return the first argument as-is', async function () {
+  it('should return the source when the condition is false', async function () {
     (await this.oneOverTwo.exec(this.ctx)).should.equalDecimal(0.5);
-    should(await this.oneOverZero.exec(this.ctx)).be.null();
   });
 
   it('should not log a message when the condition is false', async function () {
@@ -48,8 +47,10 @@ describe('Retrieve', () => {
     messageCollector.messages.length.should.equal(0);
   });
 
-  it('should log a message when the condition is true', async function () {
-    await this.oneOverZero.exec(this.ctx);
+  it('should log a message and stop evaluation when severity is Error', async function () {
+    await this.oneOverZero
+      .exec(this.ctx)
+      .should.be.rejectedWith(/DivideByZero: Cannot divide by zero in included/);
     messageCollector.messages.length.should.equal(1);
     messageCollector.messages[0].should.equal(
       'Error: [DivideByZero] Cannot divide by zero in included (null)'
