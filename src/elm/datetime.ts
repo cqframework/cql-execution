@@ -163,11 +163,16 @@ export class TimeFrom extends Expression {
 
   async exec(ctx: Context) {
     const date = await this.execArgs(ctx);
-    if (date != null) {
-      return date.getTime();
-    } else {
+    if (date == null) {
       return null;
     }
+    if (date.hour != null && date.timezoneOffset != null) {
+      const executionOffset = ctx.getTimezoneOffset();
+      if (executionOffset != null && !date.timezoneOffset.equals(executionOffset)) {
+        return date.convertToTimezoneOffset(executionOffset).getTime();
+      }
+    }
+    return date.getTime();
   }
 }
 
