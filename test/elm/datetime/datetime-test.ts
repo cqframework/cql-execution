@@ -3,6 +3,7 @@ import setup from '../../setup';
 const data = require('./data');
 import * as DT from '../../../src/datatypes/datatypes';
 import { PatientContext } from '../../../src/cql';
+import { TimeFrom } from '../../../src/elm/datetime';
 import { Uncertainty } from '../../../src/datatypes/uncertainty';
 import { Decimal } from '../../../src/datatypes/decimal';
 
@@ -398,6 +399,7 @@ describe('DateFrom', () => {
 describe('TimeFrom', () => {
   beforeEach(function () {
     setup(this, data);
+    this.ctx.executionDateTime = DT.DateTime.parse('2012-04-01T12:00:00+01:00');
   });
 
   it('should return the time from a fully defined DateTime (and date should be lowest expressible date)', async function () {
@@ -411,6 +413,35 @@ describe('TimeFrom', () => {
     time.millisecond.should.equal(200);
     should(time.timezoneOffset).be.null();
   });
+
+  const offsetCases = [
+    {
+      description: 'normalize a UTC DateTime to a negative evaluation offset',
+      dateTime: '2012-04-01T00:00:00.000Z',
+      executionDateTime: '2012-04-01T12:00:00-07:00',
+      expectedTime: '17:00:00.000'
+    },
+    {
+      description: 'normalize to a fractional evaluation offset and preserve minute precision',
+      dateTime: '2012-04-01T20:27-03:30',
+      executionDateTime: '2012-04-01T12:00:00+05:45',
+      expectedTime: '05:42'
+    }
+  ];
+
+  for (const { description, dateTime, executionDateTime, expectedTime } of offsetCases) {
+    it(`should ${description}`, async function () {
+      const expression = new TimeFrom({
+        operand: { type: 'ExpressionRef', name: 'InputDateTime' }
+      });
+      this.ctx.set('InputDateTime', DT.DateTime.parse(dateTime));
+      this.ctx.executionDateTime = DT.DateTime.parse(executionDateTime);
+
+      const time = await expression.execute(this.ctx.childContext());
+      time.toString().should.equal(expectedTime);
+      should(time.timezoneOffset).be.null();
+    });
+  }
 
   it('should return the null time components from a date with no time', async function () {
     const noTime = await this.noTime.exec(this.ctx);
